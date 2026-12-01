@@ -7,6 +7,7 @@ import { getBostonJourneyEquivalence } from '@/lib/journeyEquivalents';
 import { getTrainingSplit } from '@/lib/trainingSplit';
 import { getSpotifyWindowLabel } from '@/lib/spotifyWindow';
 import HardcoverCard from '@/components/HardcoverCard';
+import LetterboxdCard from '@/components/LetterboxdCard';
 import DuolingoCard from '@/components/DuolingoCard';
 import Pinboard from '@/components/Pinboard';
 import MovementMap from '@/components/MovementMap';
@@ -97,6 +98,7 @@ export default function AboutSection({
   statsData = null,
   spotifyData = null,
   readingData = null,
+  filmData = null,
   duolingoData = null,
 }) {
   const stats = statsData;
@@ -269,6 +271,15 @@ export default function AboutSection({
               <HardcoverCard data={readingData} bare />
             </div>
           </PinCard>
+
+          {/* Letterboxd — renders nothing until the first film is logged */}
+          {filmData?.recentlyWatched?.length > 0 && (
+            <PinCard rotation={-1.3} pinColor="red" pinPosition="left">
+              <div className="paper rounded-sm border border-stone-200/80 p-4 dark:border-stone-700/80">
+                <LetterboxdCard data={filmData} />
+              </div>
+            </PinCard>
+          )}
 
           {/* Duolingo — sits under Reading in the left column */}
           <PinCard rotation={1.4} fastener="tape">
