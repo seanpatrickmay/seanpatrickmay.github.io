@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T21:07:11.128Z",
+  "generated_at": "2026-12-01T03:30:05.168Z",
   "time_range": "short_term",
   "artists": [
     {
@@ -8,14 +8,14 @@
       "url": "https://open.spotify.com/artist/6dBBpd1zW3iywDqNt0UVOk"
     },
     {
-      "name": "Keane",
-      "image": "https://i.scdn.co/image/ab6761610000f17841ad42c0fd1dabe8db013a7a",
-      "url": "https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz"
-    },
-    {
       "name": "The City of Prague Philharmonic Orchestra",
       "image": "https://i.scdn.co/image/ab6761610000f1788c6007c4950dd2361e50be9a",
       "url": "https://open.spotify.com/artist/2oQJQUIpJFFnfKvHJA0xBu"
+    },
+    {
+      "name": "P!nk",
+      "image": "https://i.scdn.co/image/ab6761610000f1787bbad89a61061304ec842588",
+      "url": "https://open.spotify.com/artist/1KCSPY1glIKqW2TotWuXOR"
     },
     {
       "name": "François-Joël Thiollier",
@@ -33,24 +33,24 @@
       "url": "https://open.spotify.com/artist/2GPLowDuIzf10Ju8mFunge"
     },
     {
-      "name": "Omar Apollo",
-      "image": "https://i.scdn.co/image/ab6761610000f178ae8080a07532b843b42acec1",
-      "url": "https://open.spotify.com/artist/5FxD8fkQZ6KcsSYupDVoSO"
-    },
-    {
       "name": "Stromae",
       "image": "https://i.scdn.co/image/ab6761610000f178cc129f1c9b5047760d66aae2",
       "url": "https://open.spotify.com/artist/5j4HeCoUlzhfWtjAfM1acR"
     },
     {
-      "name": "Alexandre Tharaud",
-      "image": "https://i.scdn.co/image/ab6761610000f178c9ecbdc6f1732b27ad284ad9",
-      "url": "https://open.spotify.com/artist/5HG9Eg7Ik8ZuNtMyGYTxLG"
+      "name": "Omar Apollo",
+      "image": "https://i.scdn.co/image/ab6761610000f178ae8080a07532b843b42acec1",
+      "url": "https://open.spotify.com/artist/5FxD8fkQZ6KcsSYupDVoSO"
     },
     {
-      "name": "Justin Timberlake",
-      "image": "https://i.scdn.co/image/ab6761610000f1787a5cfe2597665a3d160e805e",
-      "url": "https://open.spotify.com/artist/31TPClRtHm23RisEBtV3X7"
+      "name": "Malcolm Todd",
+      "image": "https://i.scdn.co/image/ab6761610000f1789f6f7c2d12975d2a4b3a0fd8",
+      "url": "https://open.spotify.com/artist/7eKkW1zo5uzW8kUntiiBvz"
+    },
+    {
+      "name": "Frank Ocean",
+      "image": "https://i.scdn.co/image/ab6761610000f178ee3123e593174208f9754fab",
+      "url": "https://open.spotify.com/artist/2h93pZq0e7k5yf4dywlkpM"
     }
   ],
   "genres": [
@@ -60,43 +60,37 @@
     },
     {
       "name": "orchestral",
-      "share": 73
-    },
-    {
-      "name": "impressionism",
-      "share": 20
-    },
-    {
-      "name": "classical piano",
-      "share": 20
+      "share": 79
     },
     {
       "name": "bedroom pop",
-      "share": 18
+      "share": 17
+    },
+    {
+      "name": "impressionism",
+      "share": 16
+    },
+    {
+      "name": "classical piano",
+      "share": 16
     },
     {
       "name": "french pop",
-      "share": 7
+      "share": 8
     }
   ],
   "tracks": [
     {
-      "name": "Everybody's Changing",
-      "artist": "Keane",
-      "image": "https://i.scdn.co/image/ab67616d00001e02045d0a38105fbe7bde43c490",
-      "url": "https://open.spotify.com/track/5hkdfA87RZvNaxl6XiveOA"
+      "name": "How Far We've Come",
+      "artist": "Matchbox Twenty",
+      "image": "https://i.scdn.co/image/ab67616d00001e02f98ea6feb7227c326dc3efe4",
+      "url": "https://open.spotify.com/track/6FYuXs13pZOuTPYJZODbRs"
     },
     {
       "name": "Washing Machine Heart",
       "artist": "Mitski",
       "image": "https://i.scdn.co/image/ab67616d00001e02c428f67b4a9b7e1114dfc117",
       "url": "https://open.spotify.com/track/3jjsRKEsF42ccXf8kWR3nu"
-    },
-    {
-      "name": "12 Songs, Op. 21: V. Lilacs (Transcr. Rachmaninoff for Solo Piano)",
-      "artist": "Sergei Rachmaninoff, Sergei Babayan",
-      "image": "https://i.scdn.co/image/ab67616d00001e0207ec93581ad7b16b666165b6",
-      "url": "https://open.spotify.com/track/4ObQ0m7VUtrgdEwpFeCKua"
     },
     {
       "name": "2 Arabesques, L. 66: No. 1 in E Major",
@@ -129,16 +123,22 @@
       "url": "https://open.spotify.com/track/6JyihARD2zGUa4uB4NfQiv"
     },
     {
-      "name": "How Far We've Come",
-      "artist": "Matchbox Twenty",
-      "image": "https://i.scdn.co/image/ab67616d00001e02f98ea6feb7227c326dc3efe4",
-      "url": "https://open.spotify.com/track/6FYuXs13pZOuTPYJZODbRs"
+      "name": "Sonatine, M. 40: Modéré",
+      "artist": "Maurice Ravel, François-Joël Thiollier",
+      "image": "https://i.scdn.co/image/ab67616d00001e025bd122bb40c5aa65f2890544",
+      "url": "https://open.spotify.com/track/1bGzFerVd4nodyZRcXD7wp"
     },
     {
-      "name": "Etudes symphoniques (Symphonic Etudes), Op. 13, Adagio and Allegro brillante: Variation 11 [arr. P.I. Tchaikovsky for orchestra]",
-      "artist": "Robert Schumann, Seattle Symphony Orchestra, Gerard Schwarz",
-      "image": "https://i.scdn.co/image/ab67616d00001e020bff48e1d92ee2513c78833f",
-      "url": "https://open.spotify.com/track/0u60Tzq3rzE10vqvJqVGZA"
+      "name": "Just Give Me a Reason (feat. Nate Ruess)",
+      "artist": "P!nk, Nate Ruess",
+      "image": "https://i.scdn.co/image/ab67616d00001e0224a1ac503b55e6eef9a7bb8c",
+      "url": "https://open.spotify.com/track/1mKXFLRA179hdOWQBwUk9e"
+    },
+    {
+      "name": "Best Friend (feat. Doja Cat)",
+      "artist": "Saweetie, Doja Cat",
+      "image": "https://i.scdn.co/image/ab67616d00001e02c547aeca467bfa366aef1bce",
+      "url": "https://open.spotify.com/track/20BOju91NaEFK5Py4VJ2pp"
     }
   ]
 }
