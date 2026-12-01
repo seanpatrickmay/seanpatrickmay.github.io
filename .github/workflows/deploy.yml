@@ -16,6 +16,7 @@ on:
   workflow_run:
     workflows:
       - "Update Hardcover data"
+      - "Update Letterboxd data"
       - "Update Spotify data"
       - "Update Garmin stats.json"
       - "Update Duolingo data"

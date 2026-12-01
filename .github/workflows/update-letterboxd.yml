@@ -1,0 +1,46 @@
+name: Update Letterboxd data
+
+on:
+  schedule:
+    - cron: "16 13 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "update-letterboxd"
+  cancel-in-progress: true
+
+jobs:
+  update:
+    # The username is a repo variable (Settings → Secrets and variables →
+    # Actions → Variables), not a secret: the feed is public. Unset, this skips.
+    if: vars.LETTERBOXD_USER != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch Letterboxd diary
+        env:
+          LETTERBOXD_USER: ${{ vars.LETTERBOXD_USER }}
+        run: node scripts/update_letterboxd.mjs
+
+      - name: Commit & push changes
+        run: |
+          set -euo pipefail
+          if [[ -n "$(git status --porcelain public/letterboxd.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/letterboxd.json
+            git commit -m "chore(letterboxd): daily refresh"
+            git push
+          else
+            echo "No changes to commit."
+          fi
