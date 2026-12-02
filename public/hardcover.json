@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T03:46:41.867Z",
+  "generated_at": "2026-12-02T11:44:59.300Z",
   "currentlyReading": [
     {
       "title": "The Gate of the Feral Gods",
@@ -11,17 +11,17 @@
       "dateRead": null,
       "published": "2021",
       "numPages": 586,
-      "progress": 0.64,
+      "progress": 0.689,
       "imageUrl": "https://assets.hardcover.app/book/446722/d1291f60-f505-4b74-836d-09d70ac5ad05.jpg",
       "bookId": "446722",
       "link": "https://hardcover.app/books/the-gate-of-the-feral-gods",
-      "lastRead": "2026-11-30T06:20:43.359Z"
+      "lastRead": "2026-12-02T06:22:25.003Z"
     },
     {
       "title": "A Game of Thrones",
       "author": "George R.R. Martin",
       "rating": 0,
-      "avgRating": 4.42,
+      "avgRating": 4.43,
       "dateAdded": "2026-03-07T00:00:00.000Z",
       "dateStarted": "2026-11-05T00:00:00.000Z",
       "dateRead": null,
@@ -37,7 +37,7 @@
       "title": "Les Misérables",
       "author": "Victor Hugo",
       "rating": 0,
-      "avgRating": 4.24,
+      "avgRating": 4.25,
       "dateAdded": "2026-11-05T00:00:00.000Z",
       "dateStarted": "2026-09-13T00:00:00.000Z",
       "dateRead": null,
@@ -236,7 +236,7 @@
       "title": "Pet Sematary",
       "author": "Stephen King",
       "rating": 4.5,
-      "avgRating": 3.98,
+      "avgRating": 3.97,
       "dateAdded": "2026-05-29T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-06-11T00:00:00.000Z",
@@ -1354,6 +1354,14 @@
       {
         "day": "2026-11-30",
         "pages": 35
+      },
+      {
+        "day": "2026-12-01",
+        "pages": 23
+      },
+      {
+        "day": "2026-12-02",
+        "pages": 6
       }
     ]
   }
