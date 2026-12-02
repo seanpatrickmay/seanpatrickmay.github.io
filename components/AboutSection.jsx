@@ -1,6 +1,7 @@
 import TopTracks from '@/components/TopTracks';
 import TopArtists from '@/components/TopArtists';
 import GenresCard from '@/components/GenresCard';
+import PodcastsCard from '@/components/PodcastsCard';
 import Section from '@/components/ui/Section';
 import BarSparkline from '@/components/ui/BarSparkline';
 import { getBostonJourneyEquivalence } from '@/lib/journeyEquivalents';
@@ -268,6 +269,19 @@ export default function AboutSection({
               />
             </div>
           </PinCard>
+
+          {/* Podcasts — from Audiobookshelf, in the same feed; only once there is a show */}
+          {listening?.podcasts?.length > 0 && (
+            <PinCard rotation={0.9} pinColor="yellow" pinPosition="left">
+              <div className="paper rounded-sm border border-stone-200/80 p-4 dark:border-stone-700/80">
+                <PodcastsCard
+                  podcasts={listening.podcasts}
+                  generatedAt={listening.generated_at}
+                  staleness={listening._staleness}
+                />
+              </div>
+            </PinCard>
+          )}
 
           {/* Hardcover */}
           <PinCard rotation={1} pinColor="green">
