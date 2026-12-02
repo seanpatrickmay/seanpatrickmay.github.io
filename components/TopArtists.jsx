@@ -5,6 +5,7 @@ export default function TopArtists({ artists = [], ...props }) {
     id: artist.name || `artist-${index}`,
     title: artist.name,
     image: artist.image,
+    placeholder: '♪',
   }));
 
   return (

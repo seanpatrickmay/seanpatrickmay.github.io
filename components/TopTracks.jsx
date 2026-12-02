@@ -5,6 +5,7 @@ export default function TopTracks({ tracks = [], ...props }) {
     id: `${t.name}-${t.artist}-${index}`,
     title: `${t.name} – ${t.artist}`,
     image: t.image,
+    placeholder: '♪',
   }));
 
   return (
