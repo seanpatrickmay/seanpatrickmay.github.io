@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T03:30:05.168Z",
+  "generated_at": "2026-12-02T11:32:35.368Z",
   "time_range": "short_term",
   "artists": [
     {
@@ -43,14 +43,14 @@
       "url": "https://open.spotify.com/artist/5FxD8fkQZ6KcsSYupDVoSO"
     },
     {
-      "name": "Malcolm Todd",
-      "image": "https://i.scdn.co/image/ab6761610000f1789f6f7c2d12975d2a4b3a0fd8",
-      "url": "https://open.spotify.com/artist/7eKkW1zo5uzW8kUntiiBvz"
+      "name": "Daft Punk",
+      "image": "https://i.scdn.co/image/ab6761610000f178d3aa7cc0e419b6c459b08e8e",
+      "url": "https://open.spotify.com/artist/4tZwfgrHOc3mvqYlEYSvVi"
     },
     {
-      "name": "Frank Ocean",
-      "image": "https://i.scdn.co/image/ab6761610000f178ee3123e593174208f9754fab",
-      "url": "https://open.spotify.com/artist/2h93pZq0e7k5yf4dywlkpM"
+      "name": "Tame Impala",
+      "image": "https://i.scdn.co/image/ab6761610000f178e412a782245eb20d9626c601",
+      "url": "https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb"
     }
   ],
   "genres": [
@@ -87,6 +87,12 @@
       "url": "https://open.spotify.com/track/6FYuXs13pZOuTPYJZODbRs"
     },
     {
+      "name": "Mirrors",
+      "artist": "Justin Timberlake",
+      "image": "https://i.scdn.co/image/ab67616d00001e0256d5fb0cc9cec001d8ae0c8c",
+      "url": "https://open.spotify.com/track/4rHZZAmHpZrA3iH5zx8frV"
+    },
+    {
       "name": "Washing Machine Heart",
       "artist": "Mitski",
       "image": "https://i.scdn.co/image/ab67616d00001e02c428f67b4a9b7e1114dfc117",
@@ -111,10 +117,10 @@
       "url": "https://open.spotify.com/track/7dJN4NWQuqCjWwIT3UwOps"
     },
     {
-      "name": "Mirrors",
-      "artist": "Justin Timberlake",
-      "image": "https://i.scdn.co/image/ab67616d00001e0256d5fb0cc9cec001d8ae0c8c",
-      "url": "https://open.spotify.com/track/4rHZZAmHpZrA3iH5zx8frV"
+      "name": "So Cold",
+      "artist": "Balu Brigada",
+      "image": "https://i.scdn.co/image/ab67616d00001e021fc8017bbf246da18b953789",
+      "url": "https://open.spotify.com/track/2SGyf0hCuB81F85cHXuRjl"
     },
     {
       "name": "Swan Lake (Suite), Op. 20a, TH.219: I. Scene - Swan Theme",
@@ -123,22 +129,16 @@
       "url": "https://open.spotify.com/track/6JyihARD2zGUa4uB4NfQiv"
     },
     {
+      "name": "Forwards",
+      "artist": "Still Woozy",
+      "image": "https://i.scdn.co/image/ab67616d00001e0238e2ac6ca22c8d1f4d781137",
+      "url": "https://open.spotify.com/track/3UkG12ln6ZxSaqF1tOYVoE"
+    },
+    {
       "name": "Sonatine, M. 40: Modéré",
       "artist": "Maurice Ravel, François-Joël Thiollier",
       "image": "https://i.scdn.co/image/ab67616d00001e025bd122bb40c5aa65f2890544",
       "url": "https://open.spotify.com/track/1bGzFerVd4nodyZRcXD7wp"
-    },
-    {
-      "name": "Just Give Me a Reason (feat. Nate Ruess)",
-      "artist": "P!nk, Nate Ruess",
-      "image": "https://i.scdn.co/image/ab67616d00001e0224a1ac503b55e6eef9a7bb8c",
-      "url": "https://open.spotify.com/track/1mKXFLRA179hdOWQBwUk9e"
-    },
-    {
-      "name": "Best Friend (feat. Doja Cat)",
-      "artist": "Saweetie, Doja Cat",
-      "image": "https://i.scdn.co/image/ab67616d00001e02c547aeca467bfa366aef1bce",
-      "url": "https://open.spotify.com/track/20BOju91NaEFK5Py4VJ2pp"
     }
   ]
 }
