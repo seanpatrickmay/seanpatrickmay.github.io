@@ -7,7 +7,6 @@ import { getBostonJourneyEquivalence } from '@/lib/journeyEquivalents';
 import { getTrainingSplit } from '@/lib/trainingSplit';
 import { getSpotifyWindowLabel } from '@/lib/spotifyWindow';
 import HardcoverCard from '@/components/HardcoverCard';
-import DuolingoCard from '@/components/DuolingoCard';
 import LanguageProgressCard from '@/components/LanguageProgressCard';
 import { normalizeLke } from '@/lib/lkeProgress';
 import Pinboard from '@/components/Pinboard';
@@ -99,7 +98,6 @@ export default function AboutSection({
   statsData = null,
   spotifyData = null,
   readingData = null,
-  duolingoData = null,
   lkeData = null,
 }) {
   // Null when nothing is shared (or the feed is missing or malformed), so the
@@ -276,14 +274,7 @@ export default function AboutSection({
             </div>
           </PinCard>
 
-          {/* Duolingo — sits under Reading in the left column */}
-          <PinCard rotation={1.4} fastener="tape">
-            <div className="rounded-sm paper border border-stone-200/80 p-4 dark:border-stone-700/80">
-              <DuolingoCard data={duolingoData} bare />
-            </div>
-          </PinCard>
-
-          {/* Language progress — only when the engine shares at least one language */}
+          {/* Language progress — replaces the old Duolingo card; only when the engine shares at least one language */}
           {lkeProgress && (
             <PinCard rotation={-1.2} pinColor="green" pinPosition="right">
               <div className="rounded-sm paper border border-stone-200/80 p-4 dark:border-stone-700/80">

@@ -18,7 +18,6 @@ on:
       - "Update Hardcover data"
       - "Update Spotify data"
       - "Update Garmin stats.json"
-      - "Update Duolingo data"
       - "Update language progress"
       - "Update wiki stats"
     types: [ completed ]
