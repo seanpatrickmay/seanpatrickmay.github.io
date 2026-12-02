@@ -1,0 +1,46 @@
+name: Update language progress
+
+# Reads the language engine's public, read-only progress route (opt-in per
+# language on the engine side; no token or secret involved). An empty list is
+# a valid answer. A failed fetch or a wrong shape exits non-zero and keeps the
+# last-good file.
+
+on:
+  schedule:
+    - cron: "41 13 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "update-lke"
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch language progress
+        run: node scripts/update_lke.mjs
+
+      - name: Commit & push changes
+        run: |
+          set -euo pipefail
+          if [[ -n "$(git status --porcelain public/lke.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/lke.json
+            git commit -m "chore(lke): daily refresh"
+            git push
+          else
+            echo "No changes to commit."
+          fi
