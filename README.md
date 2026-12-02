@@ -17,7 +17,7 @@ Static-exported personal portfolio built with Next.js and deployed to GitHub Pag
 - Tailwind CSS
 - GitHub Pages
 - Python for Garmin ingestion
-- Node.js scripts for Spotify refresh and asset cleanup
+- Node.js scripts for the listening refresh and asset cleanup
 
 ## Repository layout
 
@@ -26,9 +26,9 @@ Static-exported personal portfolio built with Next.js and deployed to GitHub Pag
 - `public/projects.json` project catalog that drives the portfolio UI
 - `public/experience.json` and `public/other-work.json` supporting resume-style sections
 - `public/stats.json` generated Garmin activity summary
-- `public/spotify.json` generated Spotify top artists and tracks
+- `public/listening.json` (+ `public/listening/` artwork) generated top artists, tracks, genres and podcasts
 - `scripts/update_stats.py` Garmin refresh script
-- `scripts/update_spotify.mjs` Spotify refresh script
+- `scripts/update_listening.mjs` listening refresh script (Jellyfin plays + Audiobookshelf podcasts)
 - `.github/workflows/` deployment and scheduled refresh jobs
 
 ## Local development
@@ -76,20 +76,19 @@ If a project is missing from `public/projects.json`, it does not appear on the s
 Two scheduled refresh jobs keep the site data current:
 
 - Garmin stats refresh writes `public/stats.json`
-- Spotify refresh writes `public/spotify.json`
+- Listening refresh writes `public/listening.json`, from this Mac's media server via launchd (`scripts/listening-local/`)
 
 Local execution:
 
 ```bash
 python3 scripts/update_stats.py
-node scripts/update_spotify.mjs
+node scripts/update_listening.mjs
 ```
 
-The Garmin script expects cached Garmin tokens or valid credentials in the environment. The Spotify script expects:
+The Garmin script expects cached Garmin tokens or valid credentials in the environment. The listening script expects:
 
-- `SPOTIFY_CLIENT_ID`
-- `SPOTIFY_CLIENT_SECRET`
-- `SPOTIFY_REFRESH_TOKEN`
+- `JELLYFIN_API_KEY` (and `JELLYFIN_URL`, default `http://localhost:8096`; Jellyfin needs the Playback Reporting plugin)
+- `ABS_TOKEN`, an Audiobookshelf API key (and `ABS_URL`, default `http://localhost:13378`); podcasts are skipped without it
 
 ## Deployment
 
@@ -97,7 +96,7 @@ The site is deployed as a static export through GitHub Pages.
 
 - `.github/workflows/deploy.yml` builds and deploys the site
 - `.github/workflows/update-stats.yml` refreshes `public/stats.json`
-- `.github/workflows/update-spotify.yml` refreshes `public/spotify.json`
+- `scripts/listening-local/install.sh` installs the launchd job that refreshes `public/listening.json`
 
 Any push to `main` triggers a fresh static build and deploy.
 
@@ -105,7 +104,7 @@ Any push to `main` triggers a fresh static build and deploy.
 
 - Project metadata is still maintained manually in `public/projects.json`
 - There is no automated GitHub-to-portfolio sync yet
-- Spotify and Garmin widgets depend on external credentials and scheduled workflows
+- Listening and Garmin widgets depend on external credentials and scheduled jobs; listening only refreshes while this Mac is awake
 - There is no formal test suite in this repo today
 
 ## Next documentation upgrades

@@ -12,7 +12,8 @@ on:
     branches: ["main"]
     paths-ignore:
       - "public/stats.json"
-      - "public/spotify.json"
+      - "public/listening.json"
+      - "public/listening/**"
       - "public/hardcover.json"
       - "public/lke.json"
   pull_request:

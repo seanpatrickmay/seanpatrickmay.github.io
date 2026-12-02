@@ -41,7 +41,7 @@ spotify-local/
 # === Don’t ignore lockfile or stats ===
 !package-lock.json
 !public/stats.json
-!public/spotify.json
+!public/listening.json
 
 # Local-only notes (not part of the site)
 IDEAS.md

@@ -74,7 +74,7 @@ export async function getStaticProps() {
     props: {
       boardProjects: boardProps(projects),
       statsData: trimStats(readFeed('stats.json')),
-      spotifyData: readFeed('spotify.json'),
+      listeningData: readFeed('listening.json'),
       readingData: readFeed('hardcover.json'),
       lkeData: readFeed('lke.json'),
       filmData: trimLetterboxd(readFeed('letterboxd.json')),
@@ -95,7 +95,7 @@ const links = {
 };
 
 
-export default function Home({ boardProjects, statsData, spotifyData, readingData, filmData, lkeData, timeline, buildYear }) {
+export default function Home({ boardProjects, statsData, listeningData, readingData, filmData, lkeData, timeline, buildYear }) {
   return (
     <>
       <Head>
@@ -132,7 +132,7 @@ export default function Home({ boardProjects, statsData, spotifyData, readingDat
 
           <AboutSection
             statsData={statsData}
-            spotifyData={spotifyData}
+            listeningData={listeningData}
             readingData={readingData}
             lkeData={lkeData}
             filmData={filmData}
