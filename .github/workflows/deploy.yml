@@ -17,7 +17,6 @@ on:
     workflows:
       - "Update Hardcover data"
       - "Update Letterboxd data"
-      - "Update Spotify data"
       - "Update Garmin stats.json"
       - "Update language progress"
       - "Update wiki stats"

@@ -6,9 +6,8 @@ import StaleBadge from '@/components/ui/StaleBadge';
  * The about section already had four horizontal bar charts; a fifth read as
  * filler. The board metaphor the page is built on — pushpins, polaroids, a
  * shelf rail — suits sized-and-rotated labels far better, and a sticker cloud
- * carries relative weight without pretending to a precision this data does not
- * have (Spotify exposes no per-user genre listening time; weight is derived
- * from where the artists carrying a genre sit in the top-artists ranking).
+ * carries relative weight without pretending to a precision it does not need
+ * (weight is each genre's share of my genre-tagged plays).
  *
  * Everything here is a pure function of `share`, so the layout is identical on
  * the server and the client — no randomness, no hydration mismatch.
@@ -37,7 +36,7 @@ function sizeFor(share) {
   return 12 + t * 18;
 }
 
-export default function SpotifyGenresCard({ genres = [], window: windowLabel, staleness }) {
+export default function GenresCard({ genres = [], window: windowLabel, staleness }) {
   if (!genres.length) return null;
 
   return (
@@ -66,7 +65,7 @@ export default function SpotifyGenresCard({ genres = [], window: windowLabel, st
                 fontSize: `${sizeFor(genre.share).toFixed(1)}px`,
                 transform: `rotate(${TILTS[i % TILTS.length]}deg)`,
               }}
-              title={`${genre.name} — ${genre.share}% of my top genre's weight`}
+              title={`${genre.name} — ${genre.share}% of my tagged plays`}
             >
               {genre.name}
             </span>

@@ -1,0 +1,141 @@
+{
+  "generated_at": "2026-12-02T06:23:47.050Z",
+  "window_days": 28,
+  "plays": 15,
+  "artists": [
+    {
+      "name": "Madeon",
+      "image": "/listening/640d38425c40.jpg",
+      "plays": 1
+    },
+    {
+      "name": "Cleveland Orchestra. Christoph von Dohnányi, conductor",
+      "image": null,
+      "plays": 1
+    },
+    {
+      "name": "Choeur de Chambre de Namur",
+      "image": "/listening/153bdd01b9e5.jpg",
+      "plays": 1
+    },
+    {
+      "name": "Wiener Philharmoniker, Carlos Kleiber",
+      "image": null,
+      "plays": 1
+    },
+    {
+      "name": "Gerhard Husch, Hans Udo Muller",
+      "image": "/listening/07b4b2e25b50.jpg",
+      "plays": 1
+    },
+    {
+      "name": "Keith Jarrett",
+      "image": "/listening/634945775c46.jpg",
+      "plays": 1
+    },
+    {
+      "name": "Philadelphia Orchestra - Hermann Scherchen",
+      "image": null,
+      "plays": 1
+    },
+    {
+      "name": "Samuel Barber",
+      "image": "/listening/5f5f3add25e8.jpg",
+      "plays": 1
+    },
+    {
+      "name": "Antonio Vivaldi",
+      "image": "/listening/d1b23943a7f9.jpg",
+      "plays": 1
+    },
+    {
+      "name": "Khatia Buniatishvili",
+      "image": "/listening/3b854cd5e57b.jpg",
+      "plays": 1
+    }
+  ],
+  "tracks": [
+    {
+      "name": "Pop Culture",
+      "artist": "Madeon",
+      "image": "/listening/3c391c02c0f1.jpg",
+      "plays": 1
+    },
+    {
+      "name": "Symfonie č. 9 e-moll «Z Nového světa», Op. 95: II. Largo",
+      "artist": "Cleveland Orchestra. Christoph von Dohnányi, conductor",
+      "image": null,
+      "plays": 1
+    },
+    {
+      "name": "Requiem in D Minor, K. 626 (Paris 1804 Version): VIII. Lacrimosa",
+      "artist": "Choeur de Chambre de Namur",
+      "image": "/listening/812c829e745f.jpg",
+      "plays": 1
+    },
+    {
+      "name": "Symphonie Nr. 4 e-Moll, Op. 98: I. Allegro non troppo",
+      "artist": "Wiener Philharmoniker, Carlos Kleiber",
+      "image": null,
+      "plays": 1
+    },
+    {
+      "name": "Der Lindenbaum",
+      "artist": "Gerhard Husch, Hans Udo Muller",
+      "image": "/listening/6baa9cd7b81e.jpg",
+      "plays": 1
+    },
+    {
+      "name": "Aria",
+      "artist": "Keith Jarrett",
+      "image": "/listening/5778ddc17fc2.jpg",
+      "plays": 1
+    },
+    {
+      "name": "IV. Adagietto (Sehr langsam)",
+      "artist": "Philadelphia Orchestra - Hermann Scherchen",
+      "image": null,
+      "plays": 1
+    },
+    {
+      "name": "Adagio for String, Op. 11",
+      "artist": "Samuel Barber",
+      "image": null,
+      "plays": 1
+    },
+    {
+      "name": "The Four Seasons: Summer: Concerto in G minor, op. 8 no. 2, RV 315: III. Presto",
+      "artist": "Antonio Vivaldi",
+      "image": "/listening/620f3b839ecb.jpg",
+      "plays": 1
+    },
+    {
+      "name": "Piano Concerto No. 2 in C Minor, Op. 18: I. Moderato",
+      "artist": "Khatia Buniatishvili",
+      "image": "/listening/127bb9a61fca.jpg",
+      "plays": 1
+    }
+  ],
+  "genres": [
+    {
+      "name": "classical",
+      "plays": 9,
+      "share": 90
+    },
+    {
+      "name": "rock",
+      "plays": 1,
+      "share": 10
+    }
+  ],
+  "podcasts": [
+    {
+      "title": "The Rest Is History",
+      "author": "Goalhanger",
+      "image": "/listening/1902cfdabac2.jpg",
+      "episode": "723. The Charge of the Light Brigade: Crushing the Russians (Part 3)",
+      "progress": 0,
+      "listened_on": "2026-12-01"
+    }
+  ]
+}

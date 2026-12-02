@@ -25,7 +25,7 @@ const PUBLIC_DIR = resolve(__dirname, '..', 'public');
 const FEEDS = [
   { file: 'stats.json', label: 'Garmin training', maxAgeDays: 10 },
   { file: 'hardcover.json', label: 'Hardcover reading', maxAgeDays: 10 },
-  { file: 'spotify.json', label: 'Spotify top 10', maxAgeDays: 10 },
+  { file: 'listening.json', label: 'Listening (Jellyfin + Audiobookshelf)', maxAgeDays: 10 },
   { file: 'lke.json', label: 'Language progress', maxAgeDays: 10 },
   { file: 'wikis.json', label: 'Code wiki stats', maxAgeDays: 10 },
   // Optional until the first diary entry is logged: no file yet is not an outage.

@@ -1,11 +1,10 @@
-import SpotifyTopTracks from '@/components/SpotifyTopTracks';
-import SpotifyTopArtists from '@/components/SpotifyTopArtists';
-import SpotifyGenresCard from '@/components/SpotifyGenresCard';
+import TopTracks from '@/components/TopTracks';
+import TopArtists from '@/components/TopArtists';
+import GenresCard from '@/components/GenresCard';
 import Section from '@/components/ui/Section';
 import BarSparkline from '@/components/ui/BarSparkline';
 import { getBostonJourneyEquivalence } from '@/lib/journeyEquivalents';
 import { getTrainingSplit } from '@/lib/trainingSplit';
-import { getSpotifyWindowLabel } from '@/lib/spotifyWindow';
 import HardcoverCard from '@/components/HardcoverCard';
 import LanguageProgressCard from '@/components/LanguageProgressCard';
 import { normalizeLke } from '@/lib/lkeProgress';
@@ -97,7 +96,7 @@ function SportSplit({ split }) {
 
 export default function AboutSection({
   statsData = null,
-  spotifyData = null,
+  listeningData = null,
   readingData = null,
   lkeData = null,
   filmData = null,
@@ -106,7 +105,7 @@ export default function AboutSection({
   // pinned card is not rendered at all rather than shown empty.
   const lkeProgress = normalizeLke(lkeData);
   const stats = statsData;
-  const spotify = spotifyData;
+  const listening = listeningData;
   const combined = stats?.stats?.combined;
   const weeklySeries = Array.isArray(combined?.weekly?.series) ? combined.weekly.series : [];
 
@@ -124,7 +123,8 @@ export default function AboutSection({
 
   const generatedAt = stats?.generated_at ? new Date(stats.generated_at) : new Date();
   const sportSplit = getTrainingSplit(stats);
-  const spotifyWindow = getSpotifyWindowLabel(spotify?.time_range);
+  // Plays from my own music server (Jellyfin), counted over a rolling window.
+  const listeningWindow = `last ${Math.round((listening?.window_days ?? 28) / 7)} weeks`;
 
   const totalKmLabel = weeklySeries.length ? KM_FORMAT.format(Math.round(totalKm8w)) : '—';
   const totalKmRounded = weeklySeries.length ? Math.round(totalKm8w) : null;
@@ -247,24 +247,24 @@ export default function AboutSection({
                 <div className="text-[10px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
                   🎵 top artists{' '}
                   <span className="font-medium normal-case tracking-normal text-slate-500 dark:text-slate-400">
-                    · {spotifyWindow}
+                    · {listeningWindow}
                   </span>
                 </div>
-                <StaleBadge staleness={spotify?._staleness} />
+                <StaleBadge staleness={listening?._staleness} />
               </div>
               <div className="mt-2">
-                <SpotifyTopArtists artists={spotify?.artists ?? []} visibleCount={7} />
+                <TopArtists artists={listening?.artists ?? []} visibleCount={7} />
               </div>
             </div>
           </PinCard>
 
-          {/* Top Genres — derived from the same artist ranking above it */}
+          {/* Top Genres — from the same plays as the artists above it */}
           <PinCard rotation={-1.1} pinColor="green" pinPosition="right">
             <div className="paper rounded-sm border border-stone-200/80 p-4 dark:border-stone-700/80">
-              <SpotifyGenresCard
-                genres={spotify?.genres ?? []}
-                window={spotifyWindow}
-                staleness={spotify?._staleness}
+              <GenresCard
+                genres={listening?.genres ?? []}
+                window={listeningWindow}
+                staleness={listening?._staleness}
               />
             </div>
           </PinCard>
@@ -301,13 +301,13 @@ export default function AboutSection({
                 <div className="text-[10px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
                   🎧 top tracks{' '}
                   <span className="font-medium normal-case tracking-normal text-slate-500 dark:text-slate-400">
-                    · {spotifyWindow}
+                    · {listeningWindow}
                   </span>
                 </div>
-                <StaleBadge staleness={spotify?._staleness} />
+                <StaleBadge staleness={listening?._staleness} />
               </div>
               <div className="mt-2">
-                <SpotifyTopTracks tracks={spotify?.tracks ?? []} visibleCount={7} />
+                <TopTracks tracks={listening?.tracks ?? []} visibleCount={7} />
               </div>
             </div>
           </PinCard>
