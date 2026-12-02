@@ -59,6 +59,14 @@ function trimStats(data) {
 }
 
 
+// The diary in letterboxd.json is the history the refresh script merges into;
+// the card only renders the derived fields, so it stays out of the page.
+function trimLetterboxd(data) {
+  if (!data) return data;
+  const { diary, ...rest } = data;
+  return rest;
+}
+
 export async function getStaticProps() {
   // A broken board fails the build instead of quietly dropping a card.
   assertValidBoard(projects);
@@ -69,6 +77,7 @@ export async function getStaticProps() {
       spotifyData: readFeed('spotify.json'),
       readingData: readFeed('hardcover.json'),
       lkeData: readFeed('lke.json'),
+      filmData: trimLetterboxd(readFeed('letterboxd.json')),
       timeline: splitTimeline(Date.now()),
       // Resolved at build time like the rest: `new Date()` at render time
       // disagrees between the prerendered HTML and the client on Jan 1.
@@ -86,7 +95,7 @@ const links = {
 };
 
 
-export default function Home({ boardProjects, statsData, spotifyData, readingData, lkeData, timeline, buildYear }) {
+export default function Home({ boardProjects, statsData, spotifyData, readingData, filmData, lkeData, timeline, buildYear }) {
   return (
     <>
       <Head>
@@ -126,6 +135,7 @@ export default function Home({ boardProjects, statsData, spotifyData, readingDat
             spotifyData={spotifyData}
             readingData={readingData}
             lkeData={lkeData}
+            filmData={filmData}
           />
 
           <MapSection />

@@ -28,6 +28,8 @@ const FEEDS = [
   { file: 'spotify.json', label: 'Spotify top 10', maxAgeDays: 10 },
   { file: 'lke.json', label: 'Language progress', maxAgeDays: 10 },
   { file: 'wikis.json', label: 'Code wiki stats', maxAgeDays: 10 },
+  // Optional until the first diary entry is logged: no file yet is not an outage.
+  { file: 'letterboxd.json', label: 'Letterboxd films', maxAgeDays: 10, optional: true },
 ];
 
 const warnOnly = process.argv.includes('--warn');
@@ -49,6 +51,7 @@ for (const feed of FEEDS) {
     generatedAt = JSON.parse(readFileSync(path, 'utf8')).generated_at ?? null;
     if (!generatedAt) problem = 'no generated_at field';
   } catch (err) {
+    if (err.code === 'ENOENT' && feed.optional) continue;
     problem = err.code === 'ENOENT' ? 'file missing' : `unreadable (${err.message})`;
   }
 

@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-11-11T00:25:21.164Z",
+  "generated_at": "2026-12-01T03:46:41.867Z",
   "currentlyReading": [
     {
-      "title": "Carl's Doomsday Scenario",
+      "title": "The Gate of the Feral Gods",
       "author": "Matt Dinniman",
       "rating": 0,
-      "avgRating": 4.37,
-      "dateAdded": "2026-11-07T00:00:00.000Z",
-      "dateStarted": "2026-11-06T00:00:00.000Z",
+      "avgRating": 4.42,
+      "dateAdded": "2026-11-14T00:00:00.000Z",
+      "dateStarted": "2026-11-14T00:00:00.000Z",
       "dateRead": null,
       "published": "2021",
-      "numPages": 386,
-      "progress": 0.979,
-      "imageUrl": "https://assets.hardcover.app/editions/31292760/6676682478410345.jpg",
-      "bookId": "446680",
-      "link": "https://hardcover.app/books/carls-doomsday-scenario",
-      "lastRead": "2026-11-10T05:36:22.228Z"
+      "numPages": 586,
+      "progress": 0.64,
+      "imageUrl": "https://assets.hardcover.app/book/446722/d1291f60-f505-4b74-836d-09d70ac5ad05.jpg",
+      "bookId": "446722",
+      "link": "https://hardcover.app/books/the-gate-of-the-feral-gods",
+      "lastRead": "2026-11-30T06:20:43.359Z"
     },
     {
       "title": "A Game of Thrones",
@@ -37,7 +37,7 @@
       "title": "Les Misérables",
       "author": "Victor Hugo",
       "rating": 0,
-      "avgRating": 4.23,
+      "avgRating": 4.24,
       "dateAdded": "2026-11-05T00:00:00.000Z",
       "dateStarted": "2026-09-13T00:00:00.000Z",
       "dateRead": null,
@@ -53,7 +53,7 @@
       "title": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
       "rating": 0,
-      "avgRating": 4.39,
+      "avgRating": 4.38,
       "dateAdded": "2026-03-11T00:00:00.000Z",
       "dateStarted": "2026-03-16T00:00:00.000Z",
       "dateRead": null,
@@ -68,9 +68,39 @@
   ],
   "recentlyRead": [
     {
+      "title": "The Dungeon Anarchist's Cookbook",
+      "author": "Matt Dinniman",
+      "rating": 4,
+      "avgRating": 4.28,
+      "dateAdded": "2026-11-11T00:00:00.000Z",
+      "dateStarted": "2026-11-10T00:00:00.000Z",
+      "dateRead": "2026-11-14T00:00:00.000Z",
+      "published": "2021",
+      "numPages": 534,
+      "progress": null,
+      "imageUrl": "https://assets.hardcover.app/editions/31335055/1112010445054463.jpg",
+      "bookId": "446730",
+      "link": "https://hardcover.app/books/the-dungeon-anarchists-cookbook"
+    },
+    {
+      "title": "Carl's Doomsday Scenario",
+      "author": "Matt Dinniman",
+      "rating": 4.5,
+      "avgRating": 4.37,
+      "dateAdded": "2026-11-07T00:00:00.000Z",
+      "dateStarted": null,
+      "dateRead": "2026-11-10T00:00:00.000Z",
+      "published": "2021",
+      "numPages": 386,
+      "progress": null,
+      "imageUrl": "https://assets.hardcover.app/editions/31292760/6676682478410345.jpg",
+      "bookId": "446680",
+      "link": "https://hardcover.app/books/carls-doomsday-scenario"
+    },
+    {
       "title": "Dungeon Crawler Carl",
       "author": "Matt Dinniman",
-      "rating": 0,
+      "rating": 4.5,
       "avgRating": 4.34,
       "dateAdded": "2026-11-05T00:00:00.000Z",
       "dateStarted": null,
@@ -85,8 +115,8 @@
     {
       "title": "The Perks of Being a Wallflower",
       "author": "Stephen Chbosky",
-      "rating": 5,
-      "avgRating": 4.09,
+      "rating": 4,
+      "avgRating": 4.1,
       "dateAdded": "2026-11-05T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-10-16T00:00:00.000Z",
@@ -100,8 +130,8 @@
     {
       "title": "Blood Meridian: Or the Evening Redness in the West",
       "author": "Cormac McCarthy",
-      "rating": 4,
-      "avgRating": 4.05,
+      "rating": 3.5,
+      "avgRating": 4.04,
       "dateAdded": "2026-03-07T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-09-29T00:00:00.000Z",
@@ -121,7 +151,7 @@
       "dateStarted": null,
       "dateRead": "2026-09-20T00:00:00.000Z",
       "published": "1925",
-      "numPages": 231,
+      "numPages": 312,
       "progress": null,
       "imageUrl": "https://assets.hardcover.app/external_data/25858891/f85f9c97ba14076d8c208a81d47a80d13b53f292.jpeg",
       "bookId": "29886",
@@ -130,8 +160,8 @@
     {
       "title": "The Obscene Bird of Night",
       "author": "José Donoso",
-      "rating": 4,
-      "avgRating": 4.53,
+      "rating": 3.5,
+      "avgRating": 4.36,
       "dateAdded": "2026-11-05T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-09-19T00:00:00.000Z",
@@ -145,8 +175,8 @@
     {
       "title": "A Clockwork Orange",
       "author": "Anthony Burgess",
-      "rating": 4,
-      "avgRating": 3.97,
+      "rating": 4.5,
+      "avgRating": 3.98,
       "dateAdded": "2026-11-05T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-09-14T00:00:00.000Z",
@@ -161,7 +191,7 @@
       "title": "Lonesome Dove",
       "author": "Larry McMurtry",
       "rating": 4,
-      "avgRating": 4.64,
+      "avgRating": 4.65,
       "dateAdded": "2026-04-27T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-08-25T00:00:00.000Z",
@@ -175,7 +205,7 @@
     {
       "title": "The Two Towers",
       "author": "J.R.R. Tolkien",
-      "rating": 4,
+      "rating": 3.5,
       "avgRating": 4.47,
       "dateAdded": "2026-05-12T00:00:00.000Z",
       "dateStarted": null,
@@ -190,8 +220,8 @@
     {
       "title": "The Picture of Dorian Gray",
       "author": "Oscar Wilde",
-      "rating": 4,
-      "avgRating": 4.02,
+      "rating": 3.5,
+      "avgRating": 4.03,
       "dateAdded": "2026-03-09T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-07-10T00:00:00.000Z",
@@ -205,8 +235,8 @@
     {
       "title": "Pet Sematary",
       "author": "Stephen King",
-      "rating": 5,
-      "avgRating": 3.97,
+      "rating": 4.5,
+      "avgRating": 3.98,
       "dateAdded": "2026-05-29T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-06-11T00:00:00.000Z",
@@ -216,41 +246,11 @@
       "imageUrl": "https://assets.hardcover.app/edition/15687505/9e53948f056beddf735adeb51c56319d220ebbc4.jpeg",
       "bookId": "385850",
       "link": "https://hardcover.app/books/pet-sematary"
-    },
-    {
-      "title": "The Fellowship of the Ring",
-      "author": "J.R.R. Tolkien",
-      "rating": 5,
-      "avgRating": 4.42,
-      "dateAdded": "2026-05-12T00:00:00.000Z",
-      "dateStarted": null,
-      "dateRead": "2026-05-12T00:00:00.000Z",
-      "published": "1937",
-      "numPages": 527,
-      "progress": null,
-      "imageUrl": "https://assets.hardcover.app/editions/30399426/1253339946037508.jpeg",
-      "bookId": "139773",
-      "link": "https://hardcover.app/books/the-fellowship-of-the-ring"
-    },
-    {
-      "title": "The Hobbit, or There and Back Again",
-      "author": "J.R.R. Tolkien",
-      "rating": 5,
-      "avgRating": 4.31,
-      "dateAdded": "2026-03-07T00:00:00.000Z",
-      "dateStarted": null,
-      "dateRead": "2026-04-28T00:00:00.000Z",
-      "published": "1937",
-      "numPages": 365,
-      "progress": null,
-      "imageUrl": "https://assets.hardcover.app/edition/16193290/af6c35a5-087b-4f9a-a72d-4435e80c36af.jpg",
-      "bookId": "2459845",
-      "link": "https://hardcover.app/books/the-hobbit"
     }
   ],
-  "totalPages": 9014,
-  "yearPagesRead": 7346,
-  "yearBooksRead": 17,
+  "totalPages": 10015,
+  "yearPagesRead": 8347,
+  "yearBooksRead": 19,
   "profileUrl": "https://hardcover.app/@seanmay",
   "activity": {
     "start": "2026-03-01",
@@ -493,27 +493,27 @@
       },
       {
         "day": "2026-04-29",
-        "pages": 4
+        "pages": 92
       },
       {
         "day": "2026-04-30",
-        "pages": 4
+        "pages": 92
       },
       {
         "day": "2026-05-01",
-        "pages": 4
+        "pages": 92
       },
       {
         "day": "2026-05-02",
-        "pages": 4
+        "pages": 92
       },
       {
         "day": "2026-05-03",
-        "pages": 4
+        "pages": 92
       },
       {
         "day": "2026-05-04",
-        "pages": 4
+        "pages": 92
       },
       {
         "day": "2026-05-05",
@@ -545,7 +545,7 @@
       },
       {
         "day": "2026-05-12",
-        "pages": 537
+        "pages": 10
       },
       {
         "day": "2026-05-13",
@@ -829,283 +829,283 @@
       },
       {
         "day": "2026-07-22",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-07-23",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-07-24",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-07-25",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-07-26",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-07-27",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-07-28",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-07-29",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-07-30",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-07-31",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-01",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-02",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-03",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-04",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-05",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-06",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-07",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-08",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-09",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-10",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-11",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-12",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-13",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-14",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-15",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-16",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-17",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-18",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-19",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-20",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-21",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-22",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-23",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-24",
-        "pages": 28
+        "pages": 29
       },
       {
         "day": "2026-08-25",
-        "pages": 45
+        "pages": 46
       },
       {
         "day": "2026-08-26",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-08-27",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-08-28",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-08-29",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-08-30",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-08-31",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-09-01",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-09-02",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-09-03",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-09-04",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-09-05",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-09-06",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-09-07",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-09-08",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-09-09",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-09-10",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-09-11",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-09-12",
-        "pages": 24
+        "pages": 26
       },
       {
         "day": "2026-09-13",
-        "pages": 152
+        "pages": 153
       },
       {
         "day": "2026-09-14",
-        "pages": 152
+        "pages": 174
       },
       {
         "day": "2026-09-15",
-        "pages": 32
+        "pages": 54
       },
       {
         "day": "2026-09-16",
-        "pages": 32
+        "pages": 54
       },
       {
         "day": "2026-09-17",
-        "pages": 32
+        "pages": 54
       },
       {
         "day": "2026-09-18",
-        "pages": 32
+        "pages": 54
       },
       {
         "day": "2026-09-19",
-        "pages": 32
+        "pages": 54
       },
       {
         "day": "2026-09-20",
-        "pages": 15
+        "pages": 37
       },
       {
         "day": "2026-09-21",
-        "pages": 11
+        "pages": 32
       },
       {
         "day": "2026-09-22",
-        "pages": 11
+        "pages": 32
       },
       {
         "day": "2026-09-23",
-        "pages": 11
+        "pages": 32
       },
       {
         "day": "2026-09-24",
-        "pages": 11
+        "pages": 32
       },
       {
         "day": "2026-09-25",
-        "pages": 11
+        "pages": 32
       },
       {
         "day": "2026-09-26",
-        "pages": 11
+        "pages": 32
       },
       {
         "day": "2026-09-27",
-        "pages": 11
+        "pages": 32
       },
       {
         "day": "2026-09-28",
-        "pages": 11
+        "pages": 32
       },
       {
         "day": "2026-09-29",
-        "pages": 11
+        "pages": 32
       },
       {
         "day": "2026-09-30",
@@ -1157,23 +1157,23 @@
       },
       {
         "day": "2026-10-12",
-        "pages": 11
+        "pages": 59
       },
       {
         "day": "2026-10-13",
-        "pages": 11
+        "pages": 59
       },
       {
         "day": "2026-10-14",
-        "pages": 11
+        "pages": 59
       },
       {
         "day": "2026-10-15",
-        "pages": 11
+        "pages": 59
       },
       {
         "day": "2026-10-16",
-        "pages": 11
+        "pages": 59
       },
       {
         "day": "2026-10-17",
@@ -1273,7 +1273,87 @@
       },
       {
         "day": "2026-11-10",
-        "pages": 85
+        "pages": 120
+      },
+      {
+        "day": "2026-11-11",
+        "pages": 27
+      },
+      {
+        "day": "2026-11-12",
+        "pages": 198
+      },
+      {
+        "day": "2026-11-13",
+        "pages": 224
+      },
+      {
+        "day": "2026-11-14",
+        "pages": 44
+      },
+      {
+        "day": "2026-11-15",
+        "pages": 12
+      },
+      {
+        "day": "2026-11-16",
+        "pages": 12
+      },
+      {
+        "day": "2026-11-17",
+        "pages": 12
+      },
+      {
+        "day": "2026-11-18",
+        "pages": 9
+      },
+      {
+        "day": "2026-11-19",
+        "pages": 9
+      },
+      {
+        "day": "2026-11-20",
+        "pages": 32
+      },
+      {
+        "day": "2026-11-21",
+        "pages": 32
+      },
+      {
+        "day": "2026-11-22",
+        "pages": 32
+      },
+      {
+        "day": "2026-11-23",
+        "pages": 32
+      },
+      {
+        "day": "2026-11-24",
+        "pages": 6
+      },
+      {
+        "day": "2026-11-25",
+        "pages": 88
+      },
+      {
+        "day": "2026-11-26",
+        "pages": 9
+      },
+      {
+        "day": "2026-11-27",
+        "pages": 9
+      },
+      {
+        "day": "2026-11-28",
+        "pages": 9
+      },
+      {
+        "day": "2026-11-29",
+        "pages": 9
+      },
+      {
+        "day": "2026-11-30",
+        "pages": 35
       }
     ]
   }

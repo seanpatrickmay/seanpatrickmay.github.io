@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-11-10T20:11:01.891Z",
+  "generated_at": "2026-12-01T03:30:05.168Z",
   "time_range": "short_term",
   "artists": [
     {
-      "name": "Dominic Fike",
-      "image": "https://i.scdn.co/image/ab6761610000f178c674a77fa82d00bcecf1a794",
-      "url": "https://open.spotify.com/artist/6USv9qhCn6zfxlBQIYJ9qs"
+      "name": "Czech Symphony Orchestra",
+      "image": "https://i.scdn.co/image/ab6761610000f178eec722d94eb271cb0e72b813",
+      "url": "https://open.spotify.com/artist/6dBBpd1zW3iywDqNt0UVOk"
     },
     {
-      "name": "Cesária Evora",
-      "image": "https://i.scdn.co/image/ab6761610000f17819ef99eadb0dc66816089006",
-      "url": "https://open.spotify.com/artist/0Nks3cFWU2a7rooAlFQYgn"
+      "name": "The City of Prague Philharmonic Orchestra",
+      "image": "https://i.scdn.co/image/ab6761610000f1788c6007c4950dd2361e50be9a",
+      "url": "https://open.spotify.com/artist/2oQJQUIpJFFnfKvHJA0xBu"
     },
     {
-      "name": "Keane",
-      "image": "https://i.scdn.co/image/ab6761610000f17841ad42c0fd1dabe8db013a7a",
-      "url": "https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz"
+      "name": "P!nk",
+      "image": "https://i.scdn.co/image/ab6761610000f1787bbad89a61061304ec842588",
+      "url": "https://open.spotify.com/artist/1KCSPY1glIKqW2TotWuXOR"
     },
     {
       "name": "François-Joël Thiollier",
@@ -23,104 +23,104 @@
       "url": "https://open.spotify.com/artist/6iYKdlSq42Em0z7knC3rgM"
     },
     {
+      "name": "Metaphysical Sound Therapy",
+      "image": "https://i.scdn.co/image/ab6761610000f178c8bb91af200c8413d57b33f6",
+      "url": "https://open.spotify.com/artist/7I5oBYT7bD3CPyZcQTUk1p"
+    },
+    {
+      "name": "Brainy",
+      "image": "https://i.scdn.co/image/ab6761610000f178b15b863d6b972cc6b0818241",
+      "url": "https://open.spotify.com/artist/2GPLowDuIzf10Ju8mFunge"
+    },
+    {
       "name": "Stromae",
       "image": "https://i.scdn.co/image/ab6761610000f178cc129f1c9b5047760d66aae2",
       "url": "https://open.spotify.com/artist/5j4HeCoUlzhfWtjAfM1acR"
     },
     {
-      "name": "Coldplay",
-      "image": "https://i.scdn.co/image/ab6761610000f1781ba8fc5f5c73e7e9313cc6eb",
-      "url": "https://open.spotify.com/artist/4gzpq5DPGxSnKTe4SA8HAU"
+      "name": "Omar Apollo",
+      "image": "https://i.scdn.co/image/ab6761610000f178ae8080a07532b843b42acec1",
+      "url": "https://open.spotify.com/artist/5FxD8fkQZ6KcsSYupDVoSO"
     },
     {
-      "name": "Daft Punk",
-      "image": "https://i.scdn.co/image/ab6761610000f178d3aa7cc0e419b6c459b08e8e",
-      "url": "https://open.spotify.com/artist/4tZwfgrHOc3mvqYlEYSvVi"
+      "name": "Malcolm Todd",
+      "image": "https://i.scdn.co/image/ab6761610000f1789f6f7c2d12975d2a4b3a0fd8",
+      "url": "https://open.spotify.com/artist/7eKkW1zo5uzW8kUntiiBvz"
     },
     {
-      "name": "Maroon 5",
-      "image": "https://i.scdn.co/image/ab6761610000f178f8349dfb619a7f842242de77",
-      "url": "https://open.spotify.com/artist/04gDigrS5kc9YWfZHwBETP"
-    },
-    {
-      "name": "Remi Wolf",
-      "image": "https://i.scdn.co/image/ab6761610000f178a9dae97c76ed2b476d75a1b1",
-      "url": "https://open.spotify.com/artist/0NB5HROxc8dDBXpkIi1v3d"
-    },
-    {
-      "name": "Zedd",
-      "image": "https://i.scdn.co/image/ab6761610000f178eefa05f0b8fcafd4beb19d31",
-      "url": "https://open.spotify.com/artist/2qxJFvFYMEDqd7ui6kSAcq"
+      "name": "Frank Ocean",
+      "image": "https://i.scdn.co/image/ab6761610000f178ee3123e593174208f9754fab",
+      "url": "https://open.spotify.com/artist/2h93pZq0e7k5yf4dywlkpM"
     }
   ],
   "genres": [
     {
-      "name": "fado",
+      "name": "classical",
       "share": 100
     },
     {
-      "name": "classical",
-      "share": 75
+      "name": "orchestral",
+      "share": 79
+    },
+    {
+      "name": "bedroom pop",
+      "share": 17
     },
     {
       "name": "impressionism",
-      "share": 67
+      "share": 16
     },
     {
       "name": "classical piano",
-      "share": 67
-    },
-    {
-      "name": "pop",
-      "share": 54
+      "share": 16
     },
     {
       "name": "french pop",
-      "share": 40
+      "share": 8
     }
   ],
   "tracks": [
     {
-      "name": "Problem Child",
-      "artist": "brakence",
-      "image": "https://i.scdn.co/image/ab67616d00001e02155d39be706095403e6a365d",
-      "url": "https://open.spotify.com/track/6bTsje5dpsVHLixQfgPXaY"
+      "name": "How Far We've Come",
+      "artist": "Matchbox Twenty",
+      "image": "https://i.scdn.co/image/ab67616d00001e02f98ea6feb7227c326dc3efe4",
+      "url": "https://open.spotify.com/track/6FYuXs13pZOuTPYJZODbRs"
     },
     {
-      "name": "12 Songs, Op. 21: V. Lilacs (Transcr. Rachmaninoff for Solo Piano)",
-      "artist": "Sergei Rachmaninoff, Sergei Babayan",
-      "image": "https://i.scdn.co/image/ab67616d00001e0207ec93581ad7b16b666165b6",
-      "url": "https://open.spotify.com/track/4ObQ0m7VUtrgdEwpFeCKua"
+      "name": "Washing Machine Heart",
+      "artist": "Mitski",
+      "image": "https://i.scdn.co/image/ab67616d00001e02c428f67b4a9b7e1114dfc117",
+      "url": "https://open.spotify.com/track/3jjsRKEsF42ccXf8kWR3nu"
     },
     {
-      "name": "Everybody's Changing",
-      "artist": "Keane",
-      "image": "https://i.scdn.co/image/ab67616d00001e02045d0a38105fbe7bde43c490",
-      "url": "https://open.spotify.com/track/5hkdfA87RZvNaxl6XiveOA"
+      "name": "2 Arabesques, L. 66: No. 1 in E Major",
+      "artist": "Claude Debussy, François-Joël Thiollier",
+      "image": "https://i.scdn.co/image/ab67616d00001e0271141466a3b7054ba14a28de",
+      "url": "https://open.spotify.com/track/5RWwCMjt9hZ5e9gJASIjuU"
     },
     {
-      "name": "WALLFLOWER",
-      "artist": "Dominic Fike",
-      "image": "https://i.scdn.co/image/ab67616d00001e027a5456ace4c059df03b973ee",
-      "url": "https://open.spotify.com/track/20cre5t6pqsZPCF794uJpT"
+      "name": "Shostakovich / Arr. Atovmyan: Suite from the Gadfly, Op. 97a: VIII. Romance",
+      "artist": "Dmitri Shostakovich, Tasmin Little, Piers Lane",
+      "image": "https://i.scdn.co/image/ab67616d00001e0216904029c31ca50916e3116a",
+      "url": "https://open.spotify.com/track/7c8EKQLv5ld1uWm1BdGqds"
     },
     {
-      "name": "Formidable",
-      "artist": "Stromae",
-      "image": "https://i.scdn.co/image/ab67616d00001e02ab580fab750cc9baf0d52b5c",
-      "url": "https://open.spotify.com/track/2AMysGXOe0zzZJMtH3Nizb"
+      "name": "Useless",
+      "artist": "Omar Apollo",
+      "image": "https://i.scdn.co/image/ab67616d00001e026e06e45ecdc297ddaea115e4",
+      "url": "https://open.spotify.com/track/7dJN4NWQuqCjWwIT3UwOps"
     },
     {
-      "name": "Viva La Vida",
-      "artist": "Coldplay",
-      "image": "https://i.scdn.co/image/ab67616d00001e02e21cc1db05580b6f2d2a3b6e",
-      "url": "https://open.spotify.com/track/1mea3bSkSGXuIRvnydlB5b"
+      "name": "Mirrors",
+      "artist": "Justin Timberlake",
+      "image": "https://i.scdn.co/image/ab67616d00001e0256d5fb0cc9cec001d8ae0c8c",
+      "url": "https://open.spotify.com/track/4rHZZAmHpZrA3iH5zx8frV"
     },
     {
-      "name": "Etudes symphoniques (Symphonic Etudes), Op. 13, Adagio and Allegro brillante: Variation 11 [arr. P.I. Tchaikovsky for orchestra]",
-      "artist": "Robert Schumann, Seattle Symphony Orchestra, Gerard Schwarz",
-      "image": "https://i.scdn.co/image/ab67616d00001e020bff48e1d92ee2513c78833f",
-      "url": "https://open.spotify.com/track/0u60Tzq3rzE10vqvJqVGZA"
+      "name": "Swan Lake (Suite), Op. 20a, TH.219: I. Scene - Swan Theme",
+      "artist": "Pyotr Ilyich Tchaikovsky, Czech Symphony Orchestra, Michaela Rózsa Růžičková",
+      "image": "https://i.scdn.co/image/ab67616d00001e0233c0a204f83265f8a8629137",
+      "url": "https://open.spotify.com/track/6JyihARD2zGUa4uB4NfQiv"
     },
     {
       "name": "Sonatine, M. 40: Modéré",

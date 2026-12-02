@@ -9,6 +9,7 @@ import { getSpotifyWindowLabel } from '@/lib/spotifyWindow';
 import HardcoverCard from '@/components/HardcoverCard';
 import LanguageProgressCard from '@/components/LanguageProgressCard';
 import { normalizeLke } from '@/lib/lkeProgress';
+import LetterboxdCard from '@/components/LetterboxdCard';
 import Pinboard from '@/components/Pinboard';
 import MovementMap from '@/components/MovementMap';
 import PinCard from '@/components/PinCard';
@@ -99,6 +100,7 @@ export default function AboutSection({
   spotifyData = null,
   readingData = null,
   lkeData = null,
+  filmData = null,
 }) {
   // Null when nothing is shared (or the feed is missing or malformed), so the
   // pinned card is not rendered at all rather than shown empty.
@@ -273,6 +275,15 @@ export default function AboutSection({
               <HardcoverCard data={readingData} bare />
             </div>
           </PinCard>
+
+          {/* Letterboxd — renders nothing until the first film is logged */}
+          {filmData?.recentlyWatched?.length > 0 && (
+            <PinCard rotation={-1.3} pinColor="red" pinPosition="left">
+              <div className="paper rounded-sm border border-stone-200/80 p-4 dark:border-stone-700/80">
+                <LetterboxdCard data={filmData} />
+              </div>
+            </PinCard>
+          )}
 
           {/* Language progress — replaces the old Duolingo card; only when the engine shares at least one language */}
           {lkeProgress && (
