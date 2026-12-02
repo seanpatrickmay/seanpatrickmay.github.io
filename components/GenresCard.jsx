@@ -53,7 +53,7 @@ export default function GenresCard({ genres = [], window: windowLabel, staleness
           className="h-28 w-28 flex-none drop-shadow-md motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:rotate-[25deg]"
         >
           {/* rim: keeps the disc's edge visible on the dark card */}
-          <circle cx="60" cy="60" r="58.5" strokeWidth="1" className="fill-stone-900 stroke-stone-700 dark:fill-zinc-800 dark:stroke-zinc-500" />
+          <circle cx="60" cy="60" r="58.5" strokeWidth="1" className="fill-stone-900 stroke-stone-700 dark:fill-zinc-700 dark:stroke-zinc-400" />
           {GROOVES.map(r => (
             <circle key={r} cx="60" cy="60" r={r} fill="none" strokeWidth="0.7" className="stroke-white/15 dark:stroke-white/20" />
           ))}
