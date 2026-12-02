@@ -37,7 +37,7 @@ export default function GenresCard({ genres = [], window: windowLabel, staleness
     <div>
       <div className="flex items-baseline justify-between gap-2">
         <div className="text-[10px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-          🎚️ top genres{' '}
+          💿 top genres{' '}
           <span className="font-medium normal-case tracking-normal text-slate-500 dark:text-slate-400">
             · {windowLabel}
           </span>
@@ -45,19 +45,20 @@ export default function GenresCard({ genres = [], window: windowLabel, staleness
         <StaleBadge staleness={staleness} />
       </div>
 
-      <div className="mt-3 flex items-center gap-4">
+      <div className="mt-2 flex items-center gap-4">
         <svg
           viewBox="0 0 120 120"
           role="img"
           aria-label={`Share of my plays by genre: ${summary}`}
           className="h-28 w-28 flex-none drop-shadow-md motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:rotate-[25deg]"
         >
-          <circle cx="60" cy="60" r="59" className="fill-stone-900 dark:fill-black" />
+          {/* rim: keeps the disc's edge visible on the dark card */}
+          <circle cx="60" cy="60" r="58.5" strokeWidth="1" className="fill-stone-900 stroke-stone-700 dark:fill-zinc-800 dark:stroke-zinc-500" />
           {GROOVES.map(r => (
-            <circle key={r} cx="60" cy="60" r={r} fill="none" strokeWidth="0.6" className="stroke-white/10" />
+            <circle key={r} cx="60" cy="60" r={r} fill="none" strokeWidth="0.7" className="stroke-white/15 dark:stroke-white/20" />
           ))}
           {/* sheen across the grooves */}
-          <path d="M60 4 A56 56 0 0 1 108 32" fill="none" strokeWidth="5" strokeLinecap="round" className="stroke-white/10" />
+          <path d="M60 4 A56 56 0 0 1 108 32" fill="none" strokeWidth="5" strokeLinecap="round" className="stroke-white/15" />
           <g transform="rotate(-90 60 60)">
             {segments.map((seg, i) => (
               <circle
@@ -74,7 +75,7 @@ export default function GenresCard({ genres = [], window: windowLabel, staleness
             ))}
           </g>
           <circle cx="60" cy="60" r="13" className="fill-stone-100 dark:fill-stone-800" />
-          <circle cx="60" cy="60" r="2.4" className="fill-stone-900 dark:fill-black" />
+          <circle cx="60" cy="60" r="2.4" className="fill-stone-900 dark:fill-zinc-950" />
         </svg>
 
         <ol className="min-w-0 flex-1 space-y-1.5">
@@ -102,7 +103,7 @@ export default function GenresCard({ genres = [], window: windowLabel, staleness
         </ol>
       </div>
 
-      <p className="mt-3 text-[10px] text-slate-500 dark:text-slate-400">
+      <p className="mt-2 text-[10px] text-slate-500 dark:text-slate-400">
         share of what i played on my own music server
       </p>
     </div>
