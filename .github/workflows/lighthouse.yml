@@ -14,7 +14,7 @@ on:
       - "public/stats.json"
       - "public/spotify.json"
       - "public/hardcover.json"
-      - "public/duolingo.json"
+      - "public/lke.json"
   pull_request:
     branches: ["main"]
   workflow_dispatch: {}

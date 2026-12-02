@@ -26,7 +26,7 @@ const FEEDS = [
   { file: 'stats.json', label: 'Garmin training', maxAgeDays: 10 },
   { file: 'hardcover.json', label: 'Hardcover reading', maxAgeDays: 10 },
   { file: 'spotify.json', label: 'Spotify top 10', maxAgeDays: 10 },
-  { file: 'duolingo.json', label: 'Duolingo progress', maxAgeDays: 10 },
+  { file: 'lke.json', label: 'Language progress', maxAgeDays: 10 },
   { file: 'wikis.json', label: 'Code wiki stats', maxAgeDays: 10 },
   // Optional until the first diary entry is logged: no file yet is not an outage.
   { file: 'letterboxd.json', label: 'Letterboxd films', maxAgeDays: 10, optional: true },

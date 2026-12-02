@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-02T06:03:21.906Z",
+  "v": 1,
+  "as_of": "2026-12-02",
+  "languages": [
+    {
+      "code": "fr",
+      "label": "French",
+      "units_total": 12,
+      "units_done": 0,
+      "current": {
+        "seq": 1,
+        "title": "Hello",
+        "stage": "A1"
+      },
+      "items_total": 389,
+      "items_known": 0,
+      "last_step_on": "2026-12-01"
+    },
+    {
+      "code": "zh",
+      "label": "Mandarin",
+      "units_total": 12,
+      "units_done": 0,
+      "current": {
+        "seq": 1,
+        "title": "Hello",
+        "stage": "A1"
+      },
+      "items_total": 363,
+      "items_known": 0,
+      "last_step_on": null
+    },
+    {
+      "code": "de",
+      "label": "German",
+      "units_total": 12,
+      "units_done": 0,
+      "current": {
+        "seq": 1,
+        "title": "Hello",
+        "stage": "A1"
+      },
+      "items_total": 390,
+      "items_known": 0,
+      "last_step_on": null
+    },
+    {
+      "code": "es",
+      "label": "Spanish",
+      "units_total": 12,
+      "units_done": 0,
+      "current": {
+        "seq": 1,
+        "title": "Hello",
+        "stage": "A1"
+      },
+      "items_total": 375,
+      "items_known": 0,
+      "last_step_on": null
+    }
+  ]
+}

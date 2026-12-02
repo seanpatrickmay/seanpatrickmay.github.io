@@ -76,8 +76,8 @@ export async function getStaticProps() {
       statsData: trimStats(readFeed('stats.json')),
       spotifyData: readFeed('spotify.json'),
       readingData: readFeed('hardcover.json'),
+      lkeData: readFeed('lke.json'),
       filmData: trimLetterboxd(readFeed('letterboxd.json')),
-      duolingoData: readFeed('duolingo.json'),
       timeline: splitTimeline(Date.now()),
       // Resolved at build time like the rest: `new Date()` at render time
       // disagrees between the prerendered HTML and the client on Jan 1.
@@ -95,7 +95,7 @@ const links = {
 };
 
 
-export default function Home({ boardProjects, statsData, spotifyData, readingData, filmData, duolingoData, timeline, buildYear }) {
+export default function Home({ boardProjects, statsData, spotifyData, readingData, filmData, lkeData, timeline, buildYear }) {
   return (
     <>
       <Head>
@@ -134,8 +134,8 @@ export default function Home({ boardProjects, statsData, spotifyData, readingDat
             statsData={statsData}
             spotifyData={spotifyData}
             readingData={readingData}
+            lkeData={lkeData}
             filmData={filmData}
-            duolingoData={duolingoData}
           />
 
           <MapSection />

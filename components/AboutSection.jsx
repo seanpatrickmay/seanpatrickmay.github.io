@@ -7,8 +7,9 @@ import { getBostonJourneyEquivalence } from '@/lib/journeyEquivalents';
 import { getTrainingSplit } from '@/lib/trainingSplit';
 import { getSpotifyWindowLabel } from '@/lib/spotifyWindow';
 import HardcoverCard from '@/components/HardcoverCard';
+import LanguageProgressCard from '@/components/LanguageProgressCard';
+import { normalizeLke } from '@/lib/lkeProgress';
 import LetterboxdCard from '@/components/LetterboxdCard';
-import DuolingoCard from '@/components/DuolingoCard';
 import Pinboard from '@/components/Pinboard';
 import MovementMap from '@/components/MovementMap';
 import PinCard from '@/components/PinCard';
@@ -98,9 +99,12 @@ export default function AboutSection({
   statsData = null,
   spotifyData = null,
   readingData = null,
+  lkeData = null,
   filmData = null,
-  duolingoData = null,
 }) {
+  // Null when nothing is shared (or the feed is missing or malformed), so the
+  // pinned card is not rendered at all rather than shown empty.
+  const lkeProgress = normalizeLke(lkeData);
   const stats = statsData;
   const spotify = spotifyData;
   const combined = stats?.stats?.combined;
@@ -281,12 +285,14 @@ export default function AboutSection({
             </PinCard>
           )}
 
-          {/* Duolingo — sits under Reading in the left column */}
-          <PinCard rotation={1.4} fastener="tape">
-            <div className="rounded-sm paper border border-stone-200/80 p-4 dark:border-stone-700/80">
-              <DuolingoCard data={duolingoData} bare />
-            </div>
-          </PinCard>
+          {/* Language progress — replaces the old Duolingo card; only when the engine shares at least one language */}
+          {lkeProgress && (
+            <PinCard rotation={-1.2} pinColor="green" pinPosition="right">
+              <div className="rounded-sm paper border border-stone-200/80 p-4 dark:border-stone-700/80">
+                <LanguageProgressCard data={lkeData} bare />
+              </div>
+            </PinCard>
+          )}
 
           {/* Top Tracks — own card */}
           <PinCard rotation={-0.8} pinColor="yellow" pinPosition="left">
