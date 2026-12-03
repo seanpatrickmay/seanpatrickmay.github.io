@@ -1,5 +1,4 @@
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { Languages } from 'lucide-react';
+import Card, { CardTitle } from '@/components/ui/Card';
 import StaleBadge from '@/components/ui/StaleBadge';
 import { normalizeLke } from '@/lib/lkeProgress';
 
@@ -14,19 +13,14 @@ export default function LanguageProgressCard({ data = null, bare = false }) {
 
   const content = (
     <div>
-      <div className="flex items-baseline justify-between gap-2">
-        <div className="text-[10px] font-semibold uppercase tracking-widest text-indigo-700 dark:text-indigo-300/80">
-          language course
-        </div>
-        <StaleBadge staleness={data?._staleness} />
-      </div>
+      <CardTitle action={<StaleBadge staleness={data?._staleness} />}>Language course</CardTitle>
 
-      <ul className="mt-3 space-y-3.5">
+      <ul className="space-y-4">
         {view.languages.map(lang => (
           <li key={lang.key} data-language-row>
-            <div className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate font-medium text-stone-700 dark:text-stone-200">{lang.label}</span>
-              <span className="shrink-0 tabular-nums text-stone-500 dark:text-stone-400">{lang.unitsLabel}</span>
+            <div className="flex items-baseline justify-between gap-2 text-xs">
+              <span className="truncate font-medium text-ink">{lang.label}</span>
+              <span className="shrink-0 tabular-nums text-ink-faint">{lang.unitsLabel}</span>
             </div>
 
             {lang.hasBar && (
@@ -47,15 +41,15 @@ export default function LanguageProgressCard({ data = null, bare = false }) {
             )}
 
             {(lang.currentTitle || lang.allDone) && (
-              <div className="mt-1 break-words text-[11px] text-stone-600 dark:text-stone-300">
+              <div className="mt-1 break-words text-xs text-ink-muted">
                 {lang.allDone ? (
-                  'all loaded units done'
+                  'All loaded units done'
                 ) : (
                   <>
-                    <span className="text-stone-500 dark:text-stone-400">now: </span>
+                    <span className="text-ink-faint">Now: </span>
                     {lang.currentTitle}
                     {lang.currentStage && (
-                      <span className="ml-1 rounded bg-indigo-50 px-1 py-px text-[9px] font-semibold text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-200">
+                      <span className="ml-1 rounded bg-indigo-50 px-1 py-px text-xs font-semibold text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-200">
                         {lang.currentStage}
                       </span>
                     )}
@@ -65,7 +59,7 @@ export default function LanguageProgressCard({ data = null, bare = false }) {
             )}
 
             {(lang.wordsLabel || lang.lastLabel) && (
-              <div className="mt-0.5 text-[10px] text-stone-500 dark:text-stone-400">
+              <div className="mt-0.5 text-xs text-ink-faint">
                 {[lang.wordsLabel, lang.lastLabel].filter(Boolean).join(' · ')}
               </div>
             )}
@@ -78,11 +72,6 @@ export default function LanguageProgressCard({ data = null, bare = false }) {
   if (bare) return content;
 
   return (
-    <Card className="bg-white/70 shadow-sm dark:bg-slate-900/60">
-      <CardHeader>
-        <CardTitle icon={Languages}>Languages</CardTitle>
-      </CardHeader>
-      <CardContent>{content}</CardContent>
-    </Card>
+    <Card>{content}</Card>
   );
 }

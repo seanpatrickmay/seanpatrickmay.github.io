@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import TextLink from '@/components/ui/TextLink';
 
 /**
  * Where a number or a figure comes from: a link when there is something to
@@ -10,21 +10,17 @@ import { ArrowUpRight } from 'lucide-react';
  * all read "paper · Table 3". `about` names what each one backs, so a
  * screen reader hears three different links.
  */
-const TONE = 'text-stone-600 dark:text-stone-300';
-
 export default function Source({ source, about, className = '' }) {
-  if (!source?.href) return <span className={`${TONE} ${className}`}>{source?.label}</span>;
+  if (!source?.href) return <span className={`text-ink-muted ${className}`}>{source?.label}</span>;
   return (
-    <a
+    <TextLink
       href={source.href}
-      target="_blank"
-      rel="noopener noreferrer"
+      external
       data-source=""
-      className={`${TONE} rounded-sm underline decoration-stone-400/70 underline-offset-2 [overflow-wrap:anywhere] hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:text-teal-400 ${className}`}
+      className={`[overflow-wrap:anywhere] ${className}`}
     >
       {source.label}
-      <ArrowUpRight className="ml-0.5 inline h-3 w-3 align-[-1px]" aria-hidden="true" />
-      <span className="sr-only">{about ? `, the source for ${about}` : ''} (opens in new tab)</span>
-    </a>
+      {about && <span className="sr-only">, the source for {about}</span>}
+    </TextLink>
   );
 }

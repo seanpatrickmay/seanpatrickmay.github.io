@@ -1,6 +1,6 @@
 export default function Section({ id, title, icon, children, className = '', ...props }) {
   const Icon = icon;
-  const sectionClassName = `section-container py-6 scroll-mt-36 lg:scroll-mt-16 ${className}`.trim();
+  const sectionClassName = `section-container py-6 scroll-mt-36 lg:scroll-mt-20 ${className}`.trim();
 
   return (
     <section id={id} className={sectionClassName} {...props}>

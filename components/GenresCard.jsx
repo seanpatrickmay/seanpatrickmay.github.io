@@ -1,3 +1,4 @@
+import { CardTitle } from '@/components/ui/Card';
 import StaleBadge from '@/components/ui/StaleBadge';
 import { CIRC, GROOVES, LABEL_R, LABEL_W, ringSegments } from '@/lib/listeningDisplay';
 
@@ -17,8 +18,9 @@ import { CIRC, GROOVES, LABEL_R, LABEL_W, ringSegments } from '@/lib/listeningDi
 
 // Bright enough to read on the black disc in either theme; ordered so the
 // leader gets the strongest colour. stroke-* for the ring, bg-* for the legend.
+// No teal: teal means clickable, and this is a chart.
 const COLORS = [
-  { stroke: 'stroke-teal-400', bg: 'bg-teal-400' },
+  { stroke: 'stroke-sky-400', bg: 'bg-sky-400' },
   { stroke: 'stroke-amber-300', bg: 'bg-amber-300' },
   { stroke: 'stroke-rose-400', bg: 'bg-rose-400' },
   { stroke: 'stroke-indigo-400', bg: 'bg-indigo-400' },
@@ -35,17 +37,12 @@ export default function GenresCard({ genres = [], window: windowLabel, staleness
 
   return (
     <div>
-      <div className="flex items-baseline justify-between gap-2">
-        <div className="text-[10px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-          💿 top genres{' '}
-          <span className="font-medium normal-case tracking-normal text-slate-500 dark:text-slate-400">
-            · {windowLabel}
-          </span>
-        </div>
-        <StaleBadge staleness={staleness} />
-      </div>
+      <CardTitle action={<StaleBadge staleness={staleness} />}>
+        Top genres{' '}
+        <span className="text-sm font-normal text-ink-muted">· {windowLabel}</span>
+      </CardTitle>
 
-      <div className="mt-2 flex items-center gap-4">
+      <div className="flex items-center gap-4">
         <svg
           viewBox="0 0 120 120"
           role="img"
@@ -86,15 +83,15 @@ export default function GenresCard({ genres = [], window: windowLabel, staleness
                 className={[
                   'min-w-0 flex-1 truncate',
                   i === 0
-                    ? 'text-sm font-semibold text-slate-900 dark:text-white'
-                    : 'text-xs text-slate-700 dark:text-slate-300',
+                    ? 'text-sm font-semibold text-ink'
+                    : 'text-xs text-ink-muted',
                 ].join(' ')}
                 title={`${genre.name}: ${genre.plays} ${genre.plays === 1 ? 'play' : 'plays'}`}
               >
                 {cap(genre.name)}
               </span>
               <span
-                className={`flex-none tabular-nums ${i === 0 ? 'text-sm font-semibold text-slate-900 dark:text-white' : 'text-xs text-slate-500 dark:text-slate-400'}`}
+                className={`flex-none tabular-nums ${i === 0 ? 'text-sm font-semibold text-ink' : 'text-xs text-ink-faint'}`}
               >
                 {genre.share}%
               </span>
@@ -103,8 +100,8 @@ export default function GenresCard({ genres = [], window: windowLabel, staleness
         </ol>
       </div>
 
-      <p className="mt-2 text-[10px] text-slate-500 dark:text-slate-400">
-        share of what i played on my own music server
+      <p className="mt-2 text-xs text-ink-faint">
+        Share of what I played on my own music server
       </p>
     </div>
   );

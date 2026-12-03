@@ -28,6 +28,7 @@ const FEEDS = [
   { file: 'listening.json', label: 'Listening (Jellyfin + Audiobookshelf)', maxAgeDays: 10 },
   { file: 'lke.json', label: 'Language progress', maxAgeDays: 10 },
   { file: 'wikis.json', label: 'Code wiki stats', maxAgeDays: 10 },
+  { file: 'github.json', label: 'GitHub activity', maxAgeDays: 10 },
   // Optional until the first diary entry is logged: no file yet is not an outage.
   { file: 'letterboxd.json', label: 'Letterboxd films', maxAgeDays: 10, optional: true },
 ];

@@ -1,7 +1,7 @@
 import PinCard from '@/components/PinCard';
+import { PIN_HEX, pinAt } from '@/lib/pins';
 
 const ENTRY_ROTATIONS = [-0.8, 0.6, -0.5, 0.9, -0.7, 0.4];
-const ENTRY_PIN_COLORS = ['red', 'blue', 'green', 'yellow', 'teal'];
 
 export default function MapEntryList({ pins = [], activePin, onEntryClick, onEntryHover }) {
   return (
@@ -25,7 +25,7 @@ export default function MapEntryList({ pins = [], activePin, onEntryClick, onEnt
           <PinCard
             key={`${pin.org}-${i}`}
             rotation={ENTRY_ROTATIONS[i % ENTRY_ROTATIONS.length]}
-            pinColor={ENTRY_PIN_COLORS[i % ENTRY_PIN_COLORS.length]}
+            pinColor={pinAt(i)}
           >
             <button
               type="button"
@@ -33,12 +33,12 @@ export default function MapEntryList({ pins = [], activePin, onEntryClick, onEnt
               onMouseEnter={() => onEntryHover(pin)}
               onMouseLeave={() => onEntryHover(null)}
               className={[
-                'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500',
+                'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-all duration-200',
                 isActive
                   ? 'paper border-2 shadow-sm'
-                  : 'paper border border-stone-200 hover:border-stone-300 hover:shadow-sm dark:border-stone-700 dark:hover:border-stone-600',
+                  : 'paper border border-line hover:border-ink-faint hover:shadow-sm',
               ].join(' ')}
-              style={isActive ? { borderColor: { red: '#ef4444', blue: '#3b82f6', green: '#22c55e', yellow: '#eab308', teal: '#14b8a6' }[ENTRY_PIN_COLORS[i % ENTRY_PIN_COLORS.length]] } : undefined}
+              style={isActive ? { borderColor: PIN_HEX[pinAt(i)] } : undefined}
             >
               {/* Real logo wins over the emoji placeholder — matching
                   ExperienceItem — so orgs that have one actually show it.
@@ -55,15 +55,15 @@ export default function MapEntryList({ pins = [], activePin, onEntryClick, onEnt
                   {pin.emoji}
                 </span>
               ) : (
-                <span className="flex h-7 w-7 items-center justify-center rounded-md bg-stone-100 text-xs font-bold text-stone-500 flex-shrink-0 dark:bg-stone-700 dark:text-stone-400">
+                <span className="flex h-7 w-7 items-center justify-center rounded-md bg-line/50 text-xs font-bold text-ink-muted flex-shrink-0">
                   {pin.org.charAt(0)}
                 </span>
               )}
               <div className="flex-1 min-w-0">
-                <div className="text-sm font-semibold text-stone-900 dark:text-stone-100 truncate">
+                <div className="text-sm font-semibold text-ink truncate">
                   {pin.org}
                 </div>
-                <div className="text-xs text-stone-500 dark:text-stone-400 truncate">
+                <div className="text-xs text-ink-muted truncate">
                   {pin.role}{locationLabel ? ` · ${locationLabel}` : ''}
                   {pin.period ? ` · ${pin.period}` : ''}
                 </div>
@@ -71,7 +71,7 @@ export default function MapEntryList({ pins = [], activePin, onEntryClick, onEnt
               {isActive && (
                 <span
                   className="h-2 w-2 rounded-full flex-shrink-0"
-                  style={{ backgroundColor: { red: '#ef4444', blue: '#3b82f6', green: '#22c55e', yellow: '#eab308', teal: '#14b8a6' }[ENTRY_PIN_COLORS[i % ENTRY_PIN_COLORS.length]] }}
+                  style={{ backgroundColor: PIN_HEX[pinAt(i)] }}
                 />
               )}
             </button>

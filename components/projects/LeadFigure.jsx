@@ -1,4 +1,4 @@
-import PinCard from '@/components/PinCard';
+import Card from '@/components/ui/Card';
 import CoverArt from '@/components/projects/CoverArt';
 import LogBarChart from '@/components/projects/LogBarChart';
 import Source from '@/components/projects/Source';
@@ -16,7 +16,6 @@ import { figureKind } from '@/lib/deepDive';
  * Both sit in the first screen, so both load eagerly.
  */
 const FRAME = 'mx-auto w-full max-w-3xl';
-const EDGE = 'rounded-sm border border-stone-200/80 dark:border-stone-700/80';
 
 export default function LeadFigure({ project }) {
   const { leadFigure: fig, coverArt, coverImage } = project;
@@ -27,8 +26,8 @@ export default function LeadFigure({ project }) {
   if (kind === 'lead') {
     return (
       <div data-section="figure" className={FRAME}>
-        <PinCard rotation={-0.5} pinColor="red">
-          <figure data-lead-figure="" className={`paper ${EDGE} p-2 pb-3`}>
+        <Card rotation={-0.5} pin="red">
+          <figure data-lead-figure="">
             {fig.chart ? (
               <LogBarChart chart={fig.chart} label={fig.alt} />
             ) : (
@@ -42,11 +41,11 @@ export default function LeadFigure({ project }) {
               />
             )}
             <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-1 pt-2">
-              <span className="font-hand text-lg leading-tight text-stone-700 dark:text-stone-200">{fig.caption}</span>
+              <span className="font-hand text-lg leading-tight text-ink-muted">{fig.caption}</span>
               <Source source={fig.source} about={`the figure: ${fig.caption}`} className="text-xs" />
             </figcaption>
           </figure>
-        </PinCard>
+        </Card>
       </div>
     );
   }
@@ -54,8 +53,8 @@ export default function LeadFigure({ project }) {
   if (kind === null) return null;
   return (
     <div data-section="figure" data-cover-fallback="" className={FRAME}>
-      <PinCard rotation={-0.7} pinColor="red">
-        <div className={`aspect-[3/1] overflow-hidden ${EDGE}`}>
+      <Card flush rotation={-0.7} pin="red">
+        <div className="aspect-[3/1] overflow-hidden rounded-sm">
           {kind === 'motif' ? (
             <CoverArt motif={coverArt.motif} showLine={false} />
           ) : (
@@ -69,7 +68,7 @@ export default function LeadFigure({ project }) {
             />
           )}
         </div>
-      </PinCard>
+      </Card>
     </div>
   );
 }

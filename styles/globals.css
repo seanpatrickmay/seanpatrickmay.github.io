@@ -2,6 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+/* --- Design tokens ------------------------------------------------------
+   The one palette, as RGB channels so Tailwind can add alpha
+   (`text-ink/80`). tailwind.config.js maps these to `ink`, `line`, `accent`,
+   `paper` and `stamp`; components use those names, not raw hex.
+   Teal is `accent` and means "you can click this": links, buttons, focus.
+   Nothing decorative is teal. */
+:root {
+  --ink: 28 25 23;          /* stone-900: headings and body */
+  --ink-muted: 87 83 78;    /* stone-600: secondary text, 7:1 on paper */
+  --ink-faint: 120 113 108; /* stone-500: captions, 4.6:1 on paper */
+  --line: 214 211 209;      /* stone-300: borders and rules */
+  --paper: 253 252 249;
+  --stamp: 68 64 60;        /* stone-700: section stamps, chart ink */
+  --accent: 17 94 89;       /* teal-800: links and buttons, 7:1 on paper */
+  --accent-hover: 19 78 74; /* teal-900 */
+}
+:root.dark {
+  --ink: 250 250 249;
+  --ink-muted: 214 211 209;
+  --ink-faint: 168 162 158;
+  --line: 68 64 60;
+  --paper: 28 25 23;
+  --stamp: 214 211 209;
+  --accent: 94 234 212;     /* teal-300: 11:1 on dark paper */
+  --accent-hover: 153 246 228;
+}
+
+/* Every link, button and disclosure gets the same visible focus ring.
+   :where() keeps this at zero specificity, so a component that styles its
+   own focus still wins. */
+@layer base {
+  :where(a, button, summary, input, select, textarea, [role='button'], [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -42,37 +80,35 @@ body { @apply min-h-screen bg-gradient-to-b from-white via-slate-50/80 to-stone-
 :root.dark { color-scheme: dark; }
 .dark body { @apply min-h-screen bg-gradient-to-b from-slate-950 to-slate-900 text-slate-100; }
 .dark .card { @apply bg-slate-900 border-slate-800; box-shadow: 0 1px 3px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.18); }
-.dark .badge { @apply bg-slate-800 text-slate-100; }
 
 /* Shared */
 .card { box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06); }
-.badge { @apply inline-flex items-center px-3 py-1 rounded-full text-sm bg-slate-100; }
-.pill { @apply px-3 py-2 rounded-full; transition: transform 0.15s ease; }
+/* In the components layer so a utility in className (px-0, h-9) overrides
+   the defaults here. Outside a layer they beat every utility. */
+@layer components {
+.pill { @apply inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition; }
 .pill:hover { transform: translateY(-1px); }
 @media (prefers-reduced-motion: reduce) { .pill:hover { transform: none; } }
+/* Primary: white on teal-800 is 7:1; in dark, teal-950 ink on teal-300. */
 .pill-accent {
-  @apply pill inline-flex items-center gap-2 font-medium border border-transparent shadow-sm transition-colors;
-  /* white on teal-600 is 3.55:1, under AA for normal text; teal-700 is ~5:1 */
-  @apply bg-teal-700 text-white hover:bg-teal-800;
-  /* Same problem in dark, worse: white on teal-500 is 2.5:1. Keep the bright
-     pill and flip the ink instead — teal-950 on teal-400 is ~8:1. */
-  @apply dark:bg-teal-400 dark:text-teal-950 dark:hover:bg-teal-300;
-  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400;
-  @apply dark:focus-visible:outline-teal-300;
+  @apply pill border border-transparent bg-accent text-white shadow-sm hover:bg-accent-hover;
+  @apply dark:text-teal-950;
 }
 .pill-outline {
-  @apply pill inline-flex items-center gap-2 font-medium border shadow-sm transition-colors;
-  @apply border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300;
-  @apply dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:border-slate-500;
-  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400;
-  @apply dark:focus-visible:outline-white/70;
+  @apply pill border border-accent/50 bg-paper text-accent shadow-sm hover:border-accent hover:bg-accent/5;
 }
 .pill-ghost {
-  @apply pill inline-flex items-center gap-2 font-medium border border-transparent transition-colors;
-  @apply bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900;
-  @apply dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white;
-  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400;
-  @apply dark:focus-visible:outline-white/70;
+  @apply pill border border-transparent bg-transparent text-accent hover:bg-accent/10;
+}
+/* A filter that stays on or off. State shows as a tick and a filled chip, not
+   colour alone. */
+.chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium transition;
+  @apply border-line bg-paper text-ink-muted hover:border-accent hover:text-accent;
+}
+.chip[aria-pressed='true'] {
+  @apply border-ink bg-ink text-paper hover:border-ink hover:text-paper;
+}
 }
 /* Widened when the sidebar stopped being a full-height column — the page
    below the hero now has the room. */
@@ -236,10 +272,7 @@ body { @apply min-h-screen bg-gradient-to-b from-white via-slate-50/80 to-stone-
   gap: 0.6rem;
   padding: 0.3rem 0.95rem 0.35rem;
   transform: rotate(-1.2deg);
-  color: #0f766e;
-}
-.dark .stamp {
-  color: #5eead4;
+  color: rgb(var(--stamp));
 }
 .stamp::before,
 .stamp::after {
@@ -393,3 +426,91 @@ body { @apply min-h-screen bg-gradient-to-b from-white via-slate-50/80 to-stone-
   letter-spacing: -0.015em;
 }
 
+
+/* --- Hero ---------------------------------------------------------------
+   The entrance borrows the board's materials: a polaroid, sticky notes, a
+   highlighter pass and pen strokes that draw themselves in once. */
+.polaroid {
+  @apply bg-white p-3 pb-2 dark:bg-stone-100;
+}
+.polaroid p { color: #57534e; }
+
+.sticky-note {
+  position: relative;
+  color: #44403c;
+  background: linear-gradient(165deg, #fff3a8 0%, #fde68a 100%);
+  transform: rotate(var(--note-rotate, 0deg));
+  box-shadow: 2px 6px 12px rgba(60, 45, 20, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-wrap: balance;
+}
+/* The curl: a corner lifting off the board. */
+.sticky-note::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(315deg, transparent 50%, rgba(180, 140, 40, 0.28) 50%, rgba(255, 246, 190, 0.9) 100%);
+}
+.sticky-note:hover {
+  transform: rotate(var(--note-rotate, 0deg)) translateY(-3px);
+  box-shadow: 4px 12px 20px rgba(60, 45, 20, 0.2);
+}
+.dark .sticky-note {
+  color: #fffbeb;
+  background: linear-gradient(165deg, #7c6528 0%, #6b5621 100%);
+  outline: 1px solid rgba(254, 243, 199, 0.14);
+  box-shadow: 2px 6px 14px rgba(0, 0, 0, 0.45);
+}
+.dark .sticky-note::after {
+  background: linear-gradient(315deg, transparent 50%, rgba(0, 0, 0, 0.35) 50%, rgba(160, 134, 66, 0.95) 100%);
+}
+
+/* A highlighter pass: ragged at both ends, wraps with the text. */
+.marker {
+  padding: 0 0.2em;
+  margin: 0 -0.05em;
+  border-radius: 0.3em 0.6em 0.4em 0.7em;
+  background: linear-gradient(100deg, rgba(253, 224, 71, 0) 0%, rgba(253, 224, 71, 0.75) 3%, rgba(253, 224, 71, 0.5) 50%, rgba(253, 224, 71, 0.7) 96%, rgba(253, 224, 71, 0) 100%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.dark .marker {
+  border-radius: 0.15em 0.5em 0.2em 0.6em;
+  background: linear-gradient(100deg, rgba(250, 204, 21, 0) 0%, rgba(250, 204, 21, 0.3) 3%, rgba(250, 204, 21, 0.22) 50%, rgba(250, 204, 21, 0.3) 96%, rgba(250, 204, 21, 0) 100%);
+}
+
+/* Pen strokes draw in once. pathLength is not set, so a generous dash covers
+   any of these short paths. */
+.hero-draw {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: hero-draw 0.9s 0.35s ease-out forwards;
+}
+.hero-draw--late { animation-delay: 0.9s; }
+@keyframes hero-draw { to { stroke-dashoffset: 0; } }
+
+/* Cards land on the board: dropped from a little above, settling flat. */
+.hero-drop { animation: hero-drop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes hero-drop {
+  from { opacity: 0; transform: translateY(-18px) scale(1.04); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-draw { animation: none; stroke-dashoffset: 0; }
+  .hero-drop { animation: none; }
+  .sticky-note, .sticky-note:hover { transform: none; transition: none; }
+}
+.motion-paused .hero-draw { animation: none !important; stroke-dashoffset: 0; }
+.motion-paused .hero-drop { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+/* Emoji like the graduation cap are near-black and vanish on the dark card. */
+.dark .hero-timeline li > span[aria-hidden] {
+  border-radius: 9999px;
+  background: rgba(245, 240, 230, 0.7);
+  padding: 0 1px;
+  line-height: 1.25;
+}

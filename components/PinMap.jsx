@@ -7,6 +7,7 @@ import {
   Marker,
   Line,
 } from 'react-simple-maps';
+import { PIN_HEX, pinAt } from '@/lib/pins';
 import { toMapCoords, isWorldInset } from '@/lib/mapData';
 import { MAP_WIDTH, computeProjection } from '@/lib/mapProjection';
 import {
@@ -32,17 +33,8 @@ function coordsOf(pin) {
 const US_TOPO = 'https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json';
 const WORLD_TOPO = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
 
-const PIN_COLOR_HEX = {
-  red: '#ef4444',
-  blue: '#3b82f6',
-  green: '#22c55e',
-  yellow: '#eab308',
-  teal: '#14b8a6',
-};
-const PIN_COLOR_CYCLE = ['red', 'blue', 'green', 'yellow', 'teal'];
-
 function pinColorForIndex(i) {
-  return PIN_COLOR_HEX[PIN_COLOR_CYCLE[i % PIN_COLOR_CYCLE.length]];
+  return PIN_HEX[pinAt(i)];
 }
 
 // `useInset: false` keeps everything on one map. The movement category wants
@@ -74,6 +66,69 @@ function getInsetPins(pins, useInset = true) {
     }
   }
   return result;
+}
+
+// The snapshot windows' viewBox. Small, so a dot sized for the main map
+// still reads at 200px across rather than shrinking to a speck.
+const WINDOW_FRAME = { width: 240, minHeight: 90, maxHeight: 170 };
+
+/**
+ * A far-off cluster as a small map taped over the main one: a snapshot
+ * stuck to the chart, so the main map can fit the East Coast instead of
+ * spending most of itself on the Atlantic.
+ */
+function SnapshotWindow({ win, activePin, onHover, onClick }) {
+  const projection = useMemo(
+    () => computeProjection(win.pins.map(coordsOf).filter(Boolean), WINDOW_FRAME),
+    [win.pins],
+  );
+  const id = `win-${win.id}`;
+  return (
+    <div className={`pin-card relative ${win.className ?? ''}`} style={{ '--pin-rotate': `${win.rotate ?? -2}deg` }}>
+      <div
+        aria-hidden="true"
+        className="tape absolute -top-2.5 left-1/2 z-10 h-5 w-14"
+        style={{ transform: 'translateX(-50%) rotate(3deg)' }}
+      />
+      <div className="paper p-1.5 pb-0 shadow-md">
+        <div className="plain-frame overflow-hidden">
+          <ComposableMap
+            projection="geoMercator"
+            projectionConfig={{ center: projection.center, scale: projection.scale }}
+            width={WINDOW_FRAME.width}
+            height={projection.height}
+            style={{ width: '100%', height: 'auto', display: 'block' }}
+          >
+            <ChartDefs id={id} wobble={0.5} />
+            <ChartWater id={id} width={WINDOW_FRAME.width} height={projection.height} variant="plain" />
+            <g filter={`url(#${id}-ink)`}>
+              <Geographies geography={WORLD_TOPO}>
+                {({ geographies }) =>
+                  geographies.map((geo) => (
+                    <Geography key={geo.rsmKey} geography={geo} className={LAND_PLAIN} strokeWidth={0.5} style={GEO_STYLE} />
+                  ))
+                }
+              </Geographies>
+            </g>
+            {[...win.pins]
+              .sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0))
+              .map((pin, i) => (
+                <PinMarker
+                  key={`${pin.org}-${i}`}
+                  pin={pin}
+                  isActive={activePin && activePin.org === pin.org && activePin.location === pin.location}
+                  onHover={onHover}
+                  onClick={onClick}
+                  scale={projection.scale}
+                  color={pinColorForIndex(pin._origIndex ?? i)}
+                />
+              ))}
+          </ComposableMap>
+        </div>
+        <p className="text-center font-hand text-xs leading-5 text-ink-muted sm:text-base sm:leading-6">{win.label}</p>
+      </div>
+    </div>
+  );
 }
 
 function ThreadPath({ pins }) {
@@ -111,7 +166,7 @@ function ThreadPath({ pins }) {
  * says "planted here" in a way a dot does not. The movement map keeps dots,
  * because forty-four flags would be a hedge.
  */
-function FlagMarker({ pin, isActive, onHover, onClick, color = '#ef4444' }) {
+function FlagMarker({ pin, isActive, onHover, onClick, color = PIN_HEX.red }) {
   const coords = coordsOf(pin);
   if (!coords) return null;
 
@@ -151,7 +206,7 @@ function FlagMarker({ pin, isActive, onHover, onClick, color = '#ef4444' }) {
   );
 }
 
-function PinMarker({ pin, isActive, onHover, onClick, scale = 2000, color = '#ef4444' }) {
+function PinMarker({ pin, isActive, onHover, onClick, scale = 2000, color = PIN_HEX.red }) {
   const coords = coordsOf(pin);
   if (!coords) return null;
 
@@ -222,8 +277,22 @@ export default function PinMap({
   // Flags suit a handful of labelled places in chronological order; dots
   // sized by count suit forty-four of them in no order at all.
   markerStyle = 'dot',
+  // Snapshot windows: [{ id, label, match([lon, lat]) }]. Pins a window
+  // matches leave the main map, which then fits only what is left.
+  windows = [],
 }) {
-  const mainPins = useMemo(() => getMainPins(pins, useInset), [pins, useInset]);
+  const allMainPins = useMemo(() => getMainPins(pins, useInset), [pins, useInset]);
+  const windowed = useMemo(
+    () =>
+      windows
+        .map((w) => ({ ...w, pins: allMainPins.filter((p) => coordsOf(p) && w.match(coordsOf(p))) }))
+        .filter((w) => w.pins.length > 0),
+    [windows, allMainPins],
+  );
+  const mainPins = useMemo(
+    () => allMainPins.filter((p) => !windowed.some((w) => w.pins.includes(p))),
+    [allMainPins, windowed],
+  );
   const insetPins = useMemo(() => getInsetPins(pins, useInset), [pins, useInset]);
   const projection = useMemo(
     () => computeProjection(mainPins.map(coordsOf).filter(Boolean)),
@@ -394,17 +463,17 @@ export default function PinMap({
               : 'translate(-50%, -100%)',
           }}
         >
-          <div className="bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-600 rounded-md px-2.5 py-1.5 shadow-lg text-center whitespace-nowrap">
-            <div className="text-[11px] font-bold text-stone-900 dark:text-stone-100 leading-tight">
+          <div className="bg-paper border border-line rounded-md px-2.5 py-1.5 shadow-lg text-center whitespace-nowrap">
+            <div className="text-xs font-bold text-ink leading-tight">
               {tooltip.pin.org}
             </div>
-            <div className="text-[10px] text-stone-500 dark:text-stone-400 leading-tight">
+            <div className="text-xs text-ink-faint leading-tight">
               {tooltip.pin.location}
             </div>
             {/* When, not just where — the entry list below already says it, but
                 the tooltip is what you read while scanning the map. */}
             {tooltip.pin.period && (
-              <div className="text-[10px] text-stone-500 dark:text-stone-400 leading-tight">
+              <div className="text-xs text-ink-faint leading-tight">
                 {tooltip.pin.period}
               </div>
             )}
@@ -412,10 +481,24 @@ export default function PinMap({
         </div>
       )}
 
+      {windowed.length > 0 && (
+        <div className="absolute bottom-2 right-2 flex items-end gap-2 sm:bottom-3 sm:right-3 sm:gap-3">
+          {windowed.map((win) => (
+            <SnapshotWindow
+              key={win.id}
+              win={win}
+              activePin={activePin}
+              onHover={handlePinHover}
+              onClick={handlePinClick}
+            />
+          ))}
+        </div>
+      )}
+
       {/* World inset */}
       {insetPins.length > 0 && (
         <div className="chart-frame absolute bottom-3 right-3 h-28 w-40 overflow-hidden rounded-lg shadow-sm">
-          <div className="absolute left-2 top-1 z-10 font-display text-[9px] uppercase tracking-[0.2em] text-[#8a7047] dark:text-[#4d94a3]">
+          <div className="absolute left-2 top-1 z-10 font-display text-xs text-ink-muted">
             world
           </div>
           <ComposableMap
@@ -467,7 +550,7 @@ export default function PinMap({
             )}
             {/* US anchor dot (Boston area) */}
             <Marker coordinates={[-71, 42.3]}>
-              <circle r={2.5} fill="#ef4444" stroke="white" strokeWidth={0.8} opacity={0.7} />
+              <circle r={2.5} fill={PIN_HEX.red} stroke="white" strokeWidth={0.8} opacity={0.7} />
             </Marker>
             {insetPins.map((pin, i) => {
               const coords = coordsOf(pin);
@@ -479,7 +562,7 @@ export default function PinMap({
                   <text
                     textAnchor="middle"
                     y={-8}
-                    className="fill-stone-600 dark:fill-stone-300"
+                    className="fill-ink-muted"
                     style={{ fontSize: 6, fontWeight: 600 }}
                   >
                     {pin.location}

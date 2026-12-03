@@ -245,6 +245,51 @@ function EyeMotif() {
   );
 }
 
+/** An e-reader page, a few of its words swapped into another language, one
+    tapped open into a card. */
+function EreaderMotif() {
+  return (
+    <svg viewBox="0 0 140 84" aria-hidden="true" className="h-full w-full">
+      <g {...STROKE}>
+        <rect x="22" y="4" width="56" height="76" rx="6" />
+        <rect x="28" y="10" width="44" height="58" rx="1.5" strokeWidth="1" opacity="0.6" />
+        {[18, 26, 34, 42, 50, 58].map(y => (
+          <path key={y} d={`M32 ${y} H68`} strokeWidth="1" opacity="0.5" />
+        ))}
+        {/* The swapped words: heavier, boxed, the way the plugin marks them. */}
+        <rect x="44" y="22" width="14" height="7" rx="1.5" fill="currentColor" fillOpacity="0.18" strokeWidth="1.4" />
+        <rect x="34" y="46" width="12" height="7" rx="1.5" fill="currentColor" fillOpacity="0.18" strokeWidth="1.4" />
+        <path d="M58 25.5 C74 24 80 26 90 28" strokeWidth="1" strokeDasharray="2 3" />
+        <rect x="90" y="16" width="40" height="30" rx="3" />
+        <path d="M97 25 H118" />
+        <path d="M97 33 H123 M97 39 H113" strokeWidth="1" opacity="0.55" />
+      </g>
+    </svg>
+  );
+}
+
+/** Forgetting curves: memory decays between reviews, and each review resets
+    it higher and makes the next decay slower. */
+function MemoryMotif() {
+  return (
+    <svg viewBox="0 0 140 84" aria-hidden="true" className="h-full w-full">
+      <g {...STROKE}>
+        <path d="M12 8 V74 H130" strokeWidth="1" opacity="0.55" />
+        <path d="M14 14 C20 40 26 56 34 62" />
+        <path d="M34 14 C44 34 52 46 62 52" />
+        <path d="M62 14 C76 26 88 34 102 40" />
+        <path d="M102 14 C112 18 120 22 128 25" />
+        {[34, 62, 102].map(x => (
+          <path key={x} d={`M${x} 62 V14`} strokeWidth="1" strokeDasharray="2 3" opacity="0.6" />
+        ))}
+        {[14, 34, 62, 102].map(x => (
+          <circle key={x} cx={x} cy="14" r="3" fill="currentColor" fillOpacity="0.25" />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
 export const MOTIFS = {
   pipeline: PipelineMotif,
   lanes: LanesMotif,
@@ -256,6 +301,8 @@ export const MOTIFS = {
   browser: BrowserMotif,
   wiki: WikiMotif,
   eye: EyeMotif,
+  ereader: EreaderMotif,
+  memory: MemoryMotif,
 };
 
 // The names live in lib/motifs.js, so the pure deep-dive rules can share

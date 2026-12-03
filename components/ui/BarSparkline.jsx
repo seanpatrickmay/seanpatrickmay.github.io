@@ -23,7 +23,7 @@ export default function BarSparkline({
   className = "",
   formatter,
   labels = [],
-  labelClassName = "text-xs text-slate-500",
+  labelClassName = "text-xs text-ink-faint",
   labelOrientation = "horizontal",
 }) {
   const containerRef = useRef(null);

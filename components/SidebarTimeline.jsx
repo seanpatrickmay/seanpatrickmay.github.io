@@ -10,7 +10,7 @@ export default function SidebarTimeline({ label, entries = [] }) {
 
   return (
     <div>
-      <div className="text-xs font-semibold lowercase tracking-wide text-slate-500 dark:text-slate-300">
+      <div className="text-xs font-semibold text-ink-muted">
         {label}
       </div>
       <ul className="mt-3 space-y-2">
@@ -41,11 +41,11 @@ export default function SidebarTimeline({ label, entries = [] }) {
                   and "SDE Co-op" alone says nothing about where. Shown even
                   when there is a wordmark — the logo reads as decoration next
                   to the other entries' names, not as the name itself. */}
-              <div className="font-medium text-slate-900 dark:text-slate-100">
+              <div className="font-medium text-ink">
                 {entry.href ? (
                   <a
                     href={entry.href}
-                    className="underline decoration-slate-300 underline-offset-2 transition hover:text-teal-700 hover:decoration-teal-500 dark:decoration-slate-600 dark:hover:text-teal-400"
+                    className="text-accent underline decoration-accent/40 underline-offset-2 transition hover:text-accent-hover hover:decoration-current"
                   >
                     {entry.org}
                   </a>
@@ -54,10 +54,10 @@ export default function SidebarTimeline({ label, entries = [] }) {
                 )}
               </div>
               {entry.role && (
-                <div className="text-xs text-slate-600 dark:text-slate-300">{entry.role}</div>
+                <div className="text-xs text-ink-muted">{entry.role}</div>
               )}
               {entry.detail?.length > 0 && (
-                <div className="text-xs text-slate-500 dark:text-slate-400">
+                <div className="text-xs text-ink-faint">
                   {entry.detail.join(' · ')}
                 </div>
               )}

@@ -20,7 +20,7 @@ const QUALITY = 80;
 const only = new Set(process.argv.slice(2));
 
 const projects = JSON.parse(await readFile(path.join(ROOT, 'public/projects.json'), 'utf8'));
-// One entry per file: LecteurAide's lead figure is its cover.
+// One entry per file: a lead figure can be the same image as its cover.
 const images = new Map();
 for (const p of projects) {
   for (const img of [p.coverImage, p.leadFigure]) {
