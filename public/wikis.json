@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T11:55:08.693Z",
+  "generated_at": "2026-12-03T15:59:58.531Z",
   "wikis": {
     "life-dashboard": {
       "url": "https://seanpatrickmay.me/wiki/life-dashboard/",
@@ -37,41 +37,7 @@
           "href": "https://seanpatrickmay.me/wiki/life-dashboard/wiki/ai-digest/"
         }
       ],
-      "fetchedAt": "2026-12-02T11:55:08.693Z"
-    },
-    "lecteuraide": {
-      "url": "https://seanpatrickmay.me/wiki/lecteuraide/",
-      "exportedAt": "2026-10-09T04:19:02.840Z",
-      "head": "a9ffb3b",
-      "features": 3,
-      "citedClaims": 49,
-      "citations": 71,
-      "commits": 8,
-      "span": {
-        "first": "2025-09",
-        "last": "2025-11"
-      },
-      "authorship": {
-        "solo": true
-      },
-      "languages": [
-        "Python",
-        "TypeScript",
-        "JavaScript"
-      ],
-      "highlights": [
-        {
-          "id": "content-processing",
-          "title": "Content processing",
-          "href": "https://seanpatrickmay.me/wiki/lecteuraide/wiki/content-processing/"
-        },
-        {
-          "id": "book-management",
-          "title": "Book management",
-          "href": "https://seanpatrickmay.me/wiki/lecteuraide/wiki/book-management/"
-        }
-      ],
-      "fetchedAt": "2026-12-02T11:55:08.693Z"
+      "fetchedAt": "2026-12-03T15:59:58.531Z"
     },
     "pokerml": {
       "url": "https://seanpatrickmay.me/wiki/pokerml/",
@@ -109,7 +75,7 @@
           "href": "https://seanpatrickmay.me/wiki/pokerml/wiki/interactive-play/"
         }
       ],
-      "fetchedAt": "2026-12-02T11:55:08.693Z"
+      "fetchedAt": "2026-12-03T15:59:58.531Z"
     },
     "repowiki": {
       "url": "https://seanpatrickmay.me/wiki/repowiki/",
@@ -146,7 +112,7 @@
           "href": "https://seanpatrickmay.me/wiki/repowiki/wiki/link-verification/"
         }
       ],
-      "fetchedAt": "2026-12-02T11:55:08.693Z"
+      "fetchedAt": "2026-12-03T15:59:58.531Z"
     },
     "alphasettler": {
       "url": "https://seanpatrickmay.me/wiki/alphasettler/",
@@ -184,7 +150,7 @@
           "href": "https://seanpatrickmay.me/wiki/alphasettler/wiki/network-training/"
         }
       ],
-      "fetchedAt": "2026-12-02T11:55:08.693Z"
+      "fetchedAt": "2026-12-03T15:59:58.531Z"
     },
     "rototext": {
       "url": "https://seanpatrickmay.me/wiki/rototext/",
@@ -222,7 +188,7 @@
           "href": "https://seanpatrickmay.me/wiki/rototext/wiki/scene-rendering/"
         }
       ],
-      "fetchedAt": "2026-12-02T11:55:08.693Z"
+      "fetchedAt": "2026-12-03T15:59:58.531Z"
     }
   }
 }
