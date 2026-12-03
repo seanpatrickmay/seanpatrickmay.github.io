@@ -63,14 +63,14 @@ export default function Hero({ links, timeline = { current: [], past: [] } }) {
               Recent work includes an AI tutoring platform, a quant research data pipeline and a Catan engine in Rust.
             </p>
 
-            <p className="animate-fade-up mt-6 max-w-2xl text-pretty text-base leading-relaxed text-ink-muted [animation-delay:280ms]">
+            <p className="animate-fade-up mt-6 max-w-2xl text-pretty min-[1400px]:max-w-xl text-base leading-relaxed text-ink-muted [animation-delay:280ms]">
               I&apos;m finishing a B.S. in Computer Science and Mathematics at Northeastern this December, and in
               February 2027 I join Capital One&apos;s Technology Development Program in New York. Before that I built an
               agentic AI tutoring platform at NExT Consulting and interned as a software engineer at Capital One, and I
               currently do quant research at NU Systematic Alpha.
             </p>
 
-            <div className="animate-fade-up mt-7 flex flex-wrap gap-3 [animation-delay:340ms]">
+            <div className="animate-fade-up mt-7 flex flex-wrap gap-2 [animation-delay:340ms]">
               <Button href="/projects/" variant="primary" icon={LayoutGrid}>
                 View projects
               </Button>
@@ -91,9 +91,9 @@ export default function Hero({ links, timeline = { current: [], past: [] } }) {
 
           {/* The collage: a taped polaroid and a pinned note of what i'm up to. */}
           <div className="order-2 min-[1400px]:order-none min-[1400px]:col-span-5 min-[1400px]:col-start-8 min-[1400px]:row-start-1 min-[1400px]:pt-6">
-            <div className="relative flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:justify-start sm:pl-2 min-[1400px]:justify-center min-[1400px]:pl-0 min-[1400px]:pr-4">
-              <div className="hero-drop flex-none [animation-delay:200ms]">
-                <PinCard rotation={-4} fastener="tape" className="polaroid w-48 sm:w-52 min-[1400px]:w-56">
+            <div className="relative flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:justify-start sm:pl-2 min-[1400px]:justify-end min-[1400px]:pl-0">
+              <div className="hero-drop flex-none [animation-delay:200ms] sm:self-center">
+                <PinCard rotation={-4} fastener="tape" className="polaroid w-48 sm:w-52">
                   <img
                     src="/images/headshot.webp"
                     alt="Sean P. May"
@@ -101,11 +101,15 @@ export default function Hero({ links, timeline = { current: [], past: [] } }) {
                     height={400}
                     className="aspect-square w-full object-cover object-top"
                   />
-                  <p className="mt-2 text-balance text-center font-hand text-xl">Boston → New York, Feb 2027</p>
+                  <p className="mt-2 text-center font-hand text-xl leading-tight">
+                    Boston → New York
+                    <br />
+                    Feb 2027
+                  </p>
                 </PinCard>
               </div>
 
-              <div className="hero-drop w-full max-w-xs [animation-delay:320ms] sm:-ml-4 sm:mt-10 sm:min-w-0 sm:max-w-md sm:flex-1 min-[1400px]:mt-14 min-[1400px]:w-72 min-[1400px]:flex-none">
+              <div className="hero-drop w-full max-w-xs [animation-delay:320ms] sm:-ml-4 sm:mt-10 sm:min-w-0 sm:max-w-md sm:flex-1 min-[1400px]:mt-14 min-[1400px]:w-64 min-[1400px]:flex-none">
                 <Card rotation={1.5} pin="blue" className="relative z-10" paperClassName="hero-timeline space-y-4 text-sm text-ink-muted">
                   <SidebarTimeline label="Next" entries={timeline.next ?? []} />
                   <SidebarTimeline label="Now" entries={timeline.current} />
