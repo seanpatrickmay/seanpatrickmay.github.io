@@ -16,8 +16,8 @@
       "SAM",
       "PostgreSQL"
     ],
-    "oneLiner": "serverless pipeline syncing 175,000+ job postings a day from 6 ATS platforms across 61% of the S&P 500 into Postgres and an S3/Athena lake — for under $15 a month",
-    "cardDescription": "infrastructure-as-code job-posting pipeline: 6 ATS adapters, SQS self-continuation past the Lambda 15-minute ceiling and Lambda timeouts driven from ~37 per cycle to zero",
+    "oneLiner": "Serverless pipeline syncing 175,000+ job postings a day from 6 ATS platforms across 61% of the S&P 500 into Postgres and an S3/Athena lake — for under $15 a month",
+    "cardDescription": "Infrastructure-as-code job-posting pipeline: 6 ATS adapters, SQS self-continuation past the Lambda 15-minute ceiling and Lambda timeouts driven from ~37 per cycle to zero",
     "languages": [
       "Python",
       "SQL"
@@ -28,22 +28,22 @@
     ],
     "showcaseTag": "Data Engineering",
     "showcaseTech": "AWS Lambda",
-    "overview": "an alternative-data pipeline for equity research: it tracks hiring as a signal by scraping job postings from the applicant-tracking systems that big companies actually run on. everything is infrastructure-as-code under AWS SAM, and the whole thing runs for less than a streaming subscription. the interesting engineering is not the scraping, it is surviving Lambda's 15-minute wall without dropping work.",
+    "overview": "An alternative-data pipeline for equity research: it tracks hiring as a signal by scraping job postings from the applicant-tracking systems that big companies actually run on. Everything is infrastructure-as-code under AWS SAM, and the whole thing runs for less than a streaming subscription. The interesting engineering is not the scraping, it is surviving Lambda's 15-minute wall without dropping work.",
     "whatIBuilt": [
-      "per-ATS adapters (Ashby, Lever, Phenom, SmartRecruiters, SuccessFactors, Oracle Cloud) behind one shared runner",
-      "an SQS self-continuation loop so a worker that runs out of clock commits what it has and re-enqueues itself",
+      "Per-ATS adapters (Ashby, Lever, Phenom, SmartRecruiters, SuccessFactors, Oracle Cloud) behind one shared runner",
+      "An SQS self-continuation loop so a worker that runs out of clock commits what it has and re-enqueues itself",
       "EventBridge scheduling, CloudWatch alarms on source degradation and Alembic-managed Postgres schema",
-      "an S3/Athena lake for the historical snapshots the Postgres tables do not keep"
+      "An S3/Athena lake for the historical snapshots the Postgres tables do not keep"
     ],
     "howItWorks": [
-      "a dispatcher fans companies out to per-ATS scrape jobs on SQS",
-      "each worker runs against a time budget, fetching 16 pages concurrently",
-      "when the budget runs out it commits progress and re-enqueues its own cursor, so nothing is lost at the 15-minute ceiling",
-      "rows land in Postgres for querying and in S3 for Athena over the history"
+      "A dispatcher fans companies out to per-ATS scrape jobs on SQS",
+      "Each worker runs against a time budget, fetching 16 pages concurrently",
+      "When the budget runs out it commits progress and re-enqueues its own cursor, so nothing is lost at the 15-minute ceiling",
+      "Rows land in Postgres for querying and in S3 for Athena over the history"
     ],
     "nextSteps": [
-      "more ATS coverage",
-      "backfill the lake further"
+      "More ATS coverage",
+      "Backfill the lake further"
     ],
     "coverArt": {
       "motif": "pipeline",
@@ -51,7 +51,7 @@
     },
     "gallery": [],
     "links": [],
-    "linksNote": "private repo — NU Systematic Alpha",
+    "linksNote": "Private repo — NU Systematic Alpha",
     "board": {
       "cluster": "run",
       "size": "big",
@@ -66,23 +66,23 @@
     "metrics": [
       {
         "value": "175,000+",
-        "label": "job postings synced a day",
+        "label": "Job postings synced a day",
         "source": {
-          "label": "self-reported, private repo"
+          "label": "Self-reported, private repo"
         }
       },
       {
         "value": "61%",
-        "label": "of the S&P 500 covered by six applicant-tracking platforms",
+        "label": "Of the S&P 500 covered by six applicant-tracking platforms",
         "source": {
-          "label": "self-reported, private repo"
+          "label": "Self-reported, private repo"
         }
       },
       {
         "value": "~37 to 0",
         "label": "Lambda timeouts per cycle, before and after time budgets and SQS self-continuation",
         "source": {
-          "label": "self-reported, private repo"
+          "label": "Self-reported, private repo"
         }
       }
     ]
@@ -103,8 +103,8 @@
       "Redis",
       "ECS Fargate"
     ],
-    "oneLiner": "event-driven core of a 7-engineer multi-agent system that scores delivery risk across concurrent consulting engagements from 32 GitHub, Slack, Linear and Notion webhook types",
-    "cardDescription": "multi-agent project monitoring — per-project Redis locks and timestamp-scored queues keep each project's events ordered while projects analyse concurrently",
+    "oneLiner": "Event-driven core of a 7-engineer multi-agent system that scores delivery risk across concurrent consulting engagements from 32 GitHub, Slack, Linear and Notion webhook types",
+    "cardDescription": "Multi-agent project monitoring — per-project Redis locks and timestamp-scored queues keep each project's events ordered while projects analyse concurrently",
     "languages": [
       "Python",
       "TypeScript"
@@ -115,31 +115,31 @@
     ],
     "showcaseTag": "AI/ML",
     "showcaseTech": "LangGraph",
-    "overview": "consulting engagements go wrong quietly — a stalled Linear board, a channel that went silent, a PR nobody reviewed. this ingests all of it from Notion, Slack, Linear and GitHub and turns it into a prioritised risk briefing. i owned the event-driven core underneath it.",
+    "overview": "Consulting engagements go wrong quietly — a stalled Linear board, a channel that went silent, a PR nobody reviewed. This ingests all of it from Notion, Slack, Linear and GitHub and turns it into a prioritised risk briefing. I owned the event-driven core underneath it.",
     "whatIBuilt": [
-      "the ingest worker, the part every webhook passes through before any agent sees it",
-      "the concurrency model, which was the hard part: ordering has to hold inside a project without serialising across projects",
-      "retry backoff and dead-letter handling, so a follow-up fetch that fails is retried and then parked rather than lost"
+      "The ingest worker, the part every webhook passes through before any agent sees it",
+      "The concurrency model, which was the hard part: ordering has to hold inside a project without serialising across projects",
+      "Retry backoff and dead-letter handling, so a follow-up fetch that fails is retried and then parked rather than lost"
     ],
     "howItWorks": [
       "FastAPI validates the HMAC signature, extracts metadata, enqueues and returns 200 immediately",
-      "webhook payloads are sparse, so a worker fetches the actual content from each platform's API",
-      "each project gets its own Redis lock and a queue scored by event timestamp",
-      "agents score the signals and the dashboard surfaces prioritised risk"
+      "Webhook payloads are sparse, so a worker fetches the actual content from each platform's API",
+      "Each project gets its own Redis lock and a queue scored by event timestamp",
+      "Agents score the signals and the dashboard surfaces prioritised risk"
     ],
     "nextSteps": [],
     "coverArt": {
       "motif": "lanes",
-      "line": "ordered within, parallel across"
+      "line": "Ordered within, parallel across"
     },
     "gallery": [],
     "links": [],
-    "linksNote": "private repo — NExT Consulting",
+    "linksNote": "Private repo — NExT Consulting",
     "board": {
       "cluster": "run",
       "size": "small",
       "order": 3,
-      "line": "multi-agent project monitoring · LangGraph"
+      "line": "Multi-agent project monitoring · LangGraph"
     },
     "artifacts": [
       {
@@ -147,13 +147,13 @@
         "text": "NExT Consulting"
       }
     ],
-    "credits": "on a team of 7 engineers",
+    "credits": "On a team of 7 engineers",
     "metrics": [
       {
         "value": "32",
-        "label": "webhook types handled by the ingest worker",
+        "label": "Webhook types handled by the ingest worker",
         "source": {
-          "label": "self-reported, private repo"
+          "label": "Self-reported, private repo"
         }
       }
     ]
@@ -174,8 +174,8 @@
       "Lighthouse CI",
       "D3 / TopoJSON"
     ],
-    "oneLiner": "this site. four live data feeds, four years of Garmin plotted on a map and every page drawn as paper — all of it static HTML on GitHub Pages with no backend",
-    "cardDescription": "my portfolio — live Garmin, listening, Hardcover and language-progress feeds, hand-drawn project covers and two maps built from four years of activity data",
+    "oneLiner": "This site. Four live data feeds, four years of Garmin plotted on a map and every page drawn as paper — all of it static HTML on GitHub Pages with no backend",
+    "cardDescription": "My portfolio — live Garmin, listening, Hardcover and language-progress feeds, hand-drawn project covers and two maps built from four years of activity data",
     "languages": [
       "JavaScript",
       "Python"
@@ -187,23 +187,23 @@
     "showcaseTech": "Next.js",
     "overview": "A static-exported Next.js site that still feels current, because scheduled workflows write fresh JSON into the repo rather than a server answering at request time. The look is a scrapbook: kraft board, pinned paper, rubber-stamped headings and project covers drawn as index cards in SVG so they cost nothing and follow dark mode.",
     "whatIBuilt": [
-      "a static Next.js export with a home page, a project wall and a page per project, all driven from one projects.json",
-      "scheduled GitHub Actions that refresh Garmin, listening (from my own media server), Hardcover and language progress into committed JSON, with a data-loss guard so a failed fetch never blanks a card",
-      "two maps from the same projection code: an aged nautical chart with flags for work and study, and plotting paper with weighted dots for everywhere I've run, ridden or skied",
-      "a Lighthouse CI gate that fails the build on accessibility, SEO or best-practices regressions, and warns rather than fails on performance because runner load is noisy"
+      "A static Next.js export with a home page, a project wall and a page per project, all driven from one projects.json",
+      "Scheduled GitHub Actions that refresh Garmin, listening (from my own media server), Hardcover and language progress into committed JSON, with a data-loss guard so a failed fetch never blanks a card",
+      "Two maps from the same projection code: an aged nautical chart with flags for work and study, and plotting paper with weighted dots for everywhere I've run, ridden or skied",
+      "A Lighthouse CI gate that fails the build on accessibility, SEO or best-practices regressions, and warns rather than fails on performance because runner load is noisy"
     ],
     "howItWorks": [
-      "scheduled workflows fetch each feed and commit JSON into public/",
-      "a one-off local script pages the full Garmin history, resolves each place from its own GPS and writes only a coarse per-place centroid",
-      "pages import that JSON at build time, so every route is static HTML",
+      "Scheduled workflows fetch each feed and commit JSON into public/",
+      "A one-off local script pages the full Garmin history, resolves each place from its own GPS and writes only a coarse per-place centroid",
+      "Pages import that JSON at build time, so every route is static HTML",
       "GitHub Pages serves the built output"
     ],
     "nextSteps": [
-      "per-project OG images, rendered from the same SVG covers at build time"
+      "Per-project OG images, rendered from the same SVG covers at build time"
     ],
     "coverArt": {
       "motif": "browser",
-      "line": "you're looking at it"
+      "line": "You're looking at it"
     },
     "gallery": [],
     "links": [
@@ -221,7 +221,7 @@
     "metrics": [
       {
         "value": "1,751",
-        "label": "garmin activities logged, the history behind the movement map",
+        "label": "Garmin activities logged, the history behind the movement map",
         "source": {
           "label": "public/activity-places.json",
           "href": "https://github.com/seanpatrickmay/seanpatrickmay.github.io/blob/main/public/activity-places.json"
@@ -229,7 +229,7 @@
       },
       {
         "value": "0.95",
-        "label": "the Lighthouse accessibility score every page CI audits must clear",
+        "label": "The Lighthouse accessibility score every page CI audits must clear",
         "source": {
           "label": "lighthouserc.json",
           "href": "https://github.com/seanpatrickmay/seanpatrickmay.github.io/blob/main/lighthouserc.json"
@@ -237,7 +237,7 @@
       }
     ],
     "findings": [
-      "the Garmin feed is the one that breaks: Garmin rate-limits datacenter IPs, so history is refreshed by hand from a laptop and the page shows a staleness badge instead of pretending"
+      "The Garmin feed is the one that breaks: Garmin rate-limits datacenter IPs, so history is refreshed by hand from a laptop and the page shows a staleness badge instead of pretending"
     ]
   },
   {
@@ -256,9 +256,9 @@
       "TypeScript",
       "OpenAI"
     ],
-    "oneLiner": "my personal command center — it reads my iMessages, syncs my calendar, generates AI todos, tracks Garmin biometrics, and the whole thing is wrapped in a Monet-inspired pixel art UI",
-    "featuredDescription": "personal command center: auto iMessage ingestion, calendar + project integration, AI-generated todos and biometric tracking",
-    "cardDescription": "auto iMessage ingestion, calendar sync, AI-generated todos and Garmin biometrics in a pixel art Monet theme",
+    "oneLiner": "My personal command center — it reads my iMessages, syncs my calendar, generates AI todos, tracks Garmin biometrics, and the whole thing is wrapped in a Monet-inspired pixel art UI",
+    "featuredDescription": "Personal command center: auto iMessage ingestion, calendar + project integration, AI-generated todos and biometric tracking",
+    "cardDescription": "Auto iMessage ingestion, calendar sync, AI-generated todos and Garmin biometrics in a pixel art Monet theme",
     "languages": [
       "Python",
       "TypeScript"
@@ -270,19 +270,19 @@
     ],
     "showcaseTag": "Agentic AI",
     "showcaseTech": "PostgreSQL",
-    "overview": "life-dashboard is basically a self-hosted personal OS. it auto-ingests my imessage conversations, syncs calendar events, tracks active projects and generates AI-driven todos and daily briefings. the whole thing is rendered in this pixel art monet theme that shifts with time of day, and garmin biometrics give me a wellness baseline alongside the productivity stuff. the public link is best treated as a hosted demo entry point; the screenshot walkthrough below is the reliable public-safe view.",
+    "overview": "Life-Dashboard is basically a self-hosted personal OS. It auto-ingests my iMessage conversations, syncs calendar events, tracks active projects and generates AI-driven todos and daily briefings. The whole thing is rendered in this pixel art Monet theme that shifts with time of day, and Garmin biometrics give me a wellness baseline alongside the productivity stuff. The public link is best treated as a hosted demo entry point; the screenshot walkthrough below is the reliable public-safe view.",
     "whatIBuilt": [
-      "fastapi backend that handles imessage ingestion, calendar sync, project tracking, todo generation and pulling garmin biometrics",
-      "react/vite frontend for the daily briefing, todo management, calendar view, project status and chatting with the assistant",
-      "postgres data model for messages, calendar events, projects, todos, biometrics and AI-generated insights",
-      "scale-to-zero AWS CDK deployment that brought hosting from about $10/month to under $2/month"
+      "FastAPI backend that handles iMessage ingestion, calendar sync, project tracking, todo generation and pulling Garmin biometrics",
+      "React/Vite frontend for the daily briefing, todo management, calendar view, project status and chatting with the assistant",
+      "Postgres data model for messages, calendar events, projects, todos, biometrics and AI-generated insights",
+      "Scale-to-zero AWS CDK deployment that brought hosting from about $10/month to under $2/month"
     ],
     "findings": [
-      "guest mode exists in the app code, but the portfolio cannot repair hosted auth or redirect behavior from this repository; this page keeps the live link and pairs it with verified screenshots instead of promising the demo will always open cleanly"
+      "Guest mode exists in the app code, but the portfolio cannot repair hosted auth or redirect behavior from this repository; this page keeps the live link and pairs it with verified screenshots instead of promising the demo will always open cleanly"
     ],
     "nextSteps": [
-      "add tighter evals for how relevant and well-prioritized the AI-generated todos actually are",
-      "pull in deeper git activity and PR status for the project integration"
+      "Add tighter evals for how relevant and well-prioritized the AI-generated todos actually are",
+      "Pull in deeper git activity and PR status for the project integration"
     ],
     "coverImage": {
       "src": "/projects/life-dashboard/life-dashboard-cover.webp",
@@ -311,9 +311,9 @@
     "metrics": [
       {
         "value": "<$2/mo",
-        "label": "hosting after moving to a scale-to-zero CDK stack",
+        "label": "Hosting after moving to a scale-to-zero CDK stack",
         "source": {
-          "label": "published resume",
+          "label": "Published resume",
           "href": "/resume.pdf"
         }
       }
@@ -326,7 +326,7 @@
     "artifacts": [
       {
         "kind": "polaroid",
-        "text": "it's live",
+        "text": "It's live",
         "href": "https://lifedashboard.tech",
         "label": "Life-Dashboard, live",
         "image": "/projects/life-dashboard/life-dashboard-cover-480.webp"
@@ -337,7 +337,7 @@
       "width": 1200,
       "height": 660,
       "alt": "Screenshot of Life-Dashboard's body view on guest demo data: a readiness score of 78 out of 100 with a one-line coaching note, a morning briefing and HRV, resting heart rate, sleep and training load each scored out of ten, on a pixel-art pond.",
-      "caption": "guest-mode body view screenshot, the reliable public walkthrough when the hosted guest link is finicky",
+      "caption": "Guest-mode body view screenshot, the reliable public walkthrough when the hosted guest link is finicky",
       "source": {
         "label": "docs/screenshots",
         "href": "https://github.com/seanpatrickmay/Life-Dashboard/blob/main/docs/screenshots/body-desktop.png"
@@ -367,9 +367,9 @@
       "Computer Vision",
       "HTML"
     ],
-    "oneLiner": "two PyTorch CNNs — first one finds your hand in the frame, second one counts how many fingers you're holding up. trained on a dataset i annotated myself",
-    "featuredDescription": "two-stage CV pipeline: find the hand, then count the fingers. custom dataset and a Flask demo",
-    "cardDescription": "two-stage CV pipeline: find the hand, then count the fingers. custom dataset and a Flask demo",
+    "oneLiner": "Two PyTorch CNNs — first one finds your hand in the frame, second one counts how many fingers you're holding up. Trained on a dataset I annotated myself",
+    "featuredDescription": "Two-stage CV pipeline: find the hand, then count the fingers. Custom dataset and a Flask demo",
+    "cardDescription": "Two-stage CV pipeline: find the hand, then count the fingers. Custom dataset and a Flask demo",
     "languages": [
       "Python"
     ],
@@ -380,25 +380,25 @@
     ],
     "showcaseTag": "Computer Vision",
     "showcaseTech": "PyTorch",
-    "overview": "this is a two-stage perception project, first it detects a hand region in an image, then classifies how many fingers are raised. i built the whole thing from the annotation tooling through training to a flask demo you can actually interact with.",
+    "overview": "This is a two-stage perception project, first it detects a hand region in an image, then classifies how many fingers are raised. I built the whole thing from the annotation tooling through training to a Flask demo you can actually interact with.",
     "whatIBuilt": [
-      "pytorch models for hand-box detection and digit-count classification",
-      "annotation tooling and notebooks for training and evaluation",
-      "flask inference server and browser-facing prediction flow"
+      "PyTorch models for hand-box detection and digit-count classification",
+      "Annotation tooling and notebooks for training and evaluation",
+      "Flask inference server and browser-facing prediction flow"
     ],
     "howItWorks": [
-      "capture or upload an image",
-      "predict a hand bounding box from the full frame",
-      "crop the detected region and run digit classification",
-      "return the predicted count through the flask API"
+      "Capture or upload an image",
+      "Predict a hand bounding box from the full frame",
+      "Crop the detected region and run digit classification",
+      "Return the predicted count through the Flask API"
     ],
     "nextSteps": [
-      "clean up dependencies for easier reproducible setup",
-      "capture an inference demo GIF showing hand detection through digit classification"
+      "Clean up dependencies for easier reproducible setup",
+      "Capture an inference demo GIF showing hand detection through digit classification"
     ],
     "coverArt": {
       "motif": "hand",
-      "line": "finds the hand, counts fingers"
+      "line": "Finds the hand, counts fingers"
     },
     "gallery": [],
     "links": [
@@ -426,7 +426,7 @@
       "React"
     ],
     "oneLiner": "ConvGRU-U-Net that predicts where a wildfire spreads over the next hour. F1 0.929 on four held-out California fires, from 38 channels fused out of GOES, VIIRS, MODIS, fire weather and terrain",
-    "cardDescription": "wildfire spread prediction — a ConvGRU-U-Net with CBAM attention on a 38-channel satellite fusion, at F1 0.929 against a 0.832 logistic-regression baseline",
+    "cardDescription": "Wildfire spread prediction — a ConvGRU-U-Net with CBAM attention on a 38-channel satellite fusion, at F1 0.929 against a 0.832 logistic-regression baseline",
     "languages": [
       "Python",
       "TypeScript",
@@ -441,25 +441,25 @@
     "showcaseTech": "PyTorch",
     "overview": "Six generations of model for one question: given where a fire is now, where will it be in an hour? This was a three-person research project with Aidan D'Alonzo and Ethan Meid; the final system is FireSpreadNet, a ConvGRU-U-Net with CBAM attention over a 38-channel stack of satellite, weather and terrain data, trained on eight California fires.",
     "whatIBuilt": [
-      "a data pipeline that pulls GOES fire detections through Earth Engine, masks cloud with DQF and fuses VIIRS and MODIS, GRIDMET weather and 3DEP terrain into training arrays",
+      "A data pipeline that pulls GOES fire detections through Earth Engine, masks cloud with DQF and fuses VIIRS and MODIS, GRIDMET weather and 3DEP terrain into training arrays",
       "FireSpreadNet: a ConvGRU-U-Net with CBAM attention that predicts a whole next-frame fire image from a sequence, trained with focal + Tversky loss",
-      "an XGBoost per-pixel classifier and a logistic-regression baseline, so the neural network has to justify itself against something simpler",
-      "a 6-stage ablation harness that adds one feature group at a time and keeps only what moves F2",
-      "a React and FastAPI viewer that plays a fire back hour by hour against the model's prediction"
+      "An XGBoost per-pixel classifier and a logistic-regression baseline, so the neural network has to justify itself against something simpler",
+      "A 6-stage ablation harness that adds one feature group at a time and keeps only what moves F2",
+      "A React and FastAPI viewer that plays a fire back hour by hour against the model's prediction"
     ],
     "howItWorks": [
       "Earth Engine exports GOES fire detections for a fire's bounding box, hour by hour",
-      "a 7-stage label pipeline cleans the raw detections — majority-vote smoothing over 5 frames is what turned a noisy signal into a learnable one",
+      "A 7-stage label pipeline cleans the raw detections — majority-vote smoothing over 5 frames is what turned a noisy signal into a learnable one",
       "prev_fire_state[t] is defined as labels[t-1], which removes temporal leakage by construction rather than by remembering to shift a column",
-      "the ConvGRU-U-Net consumes a 6-frame sequence and predicts the next frame in full"
+      "The ConvGRU-U-Net consumes a 6-frame sequence and predicts the next frame in full"
     ],
     "nextSteps": [
-      "generalise past California — every fire in the training set shares a fuel and terrain regime",
-      "calibrate the probabilities, so the output can drive a decision rather than a picture"
+      "Generalise past California — every fire in the training set shares a fuel and terrain regime",
+      "Calibrate the probabilities, so the output can drive a decision rather than a picture"
     ],
     "coverArt": {
       "motif": "satellite",
-      "line": "predicts the next hour of a fire"
+      "line": "Predicts the next hour of a fire"
     },
     "gallery": [],
     "links": [
@@ -484,7 +484,7 @@
         "kind": "paper",
         "text": "Hourly Wildfire Spread Prediction",
         "href": "/projects/wildfire-modeling/hourly-wildfire-spread-prediction.pdf",
-        "label": "the wildfire paper (PDF)"
+        "label": "The wildfire paper (PDF)"
       }
     ],
     "leadFigure": {
@@ -492,19 +492,19 @@
       "width": 1740,
       "height": 920,
       "alt": "Three maps of the Creek Fire at hour 186: the previous hour, the next hour as observed and the model's prediction of it. Orange is fire that persisted, blue is new fire, yellow is fire that went out; the predicted spread around the main cluster roughly follows the observed one.",
-      "caption": "creek fire, hour 186: last hour, what happened, what the model said",
+      "caption": "Creek Fire, hour 186: last hour, what happened, what the model said",
       "source": {
-        "label": "paper, page 16",
+        "label": "Paper, page 16",
         "href": "/projects/wildfire-modeling/hourly-wildfire-spread-prediction.pdf#page=17"
       }
     },
-    "credits": "with Aidan D'Alonzo & Ethan Meid",
+    "credits": "With Aidan D'Alonzo & Ethan Meid",
     "metrics": [
       {
         "value": "0.928",
         "label": "F2, recall-weighted, on four fires the model never saw",
         "source": {
-          "label": "paper · Table 2",
+          "label": "Paper · Table 2",
           "href": "/projects/wildfire-modeling/hourly-wildfire-spread-prediction.pdf#page=15"
         }
       },
@@ -512,7 +512,7 @@
         "value": "0.929",
         "label": "F1, equal-weight, against 0.884 for XGBoost on the same features",
         "source": {
-          "label": "paper · Table 3",
+          "label": "Paper · Table 3",
           "href": "/projects/wildfire-modeling/hourly-wildfire-spread-prediction.pdf#page=15"
         }
       },
@@ -520,13 +520,13 @@
         "value": "+0.180",
         "label": "F1 gained from fixing the labels and features, with the model unchanged",
         "source": {
-          "label": "paper · Table 3",
+          "label": "Paper · Table 3",
           "href": "/projects/wildfire-modeling/hourly-wildfire-spread-prediction.pdf#page=15"
         }
       }
     ],
     "findings": [
-      "fire state alone carries most of XGBoost's feature importance: spread is strongly autocorrelated, so any honest model has to beat that prior",
+      "Fire state alone carries most of XGBoost's feature importance: spread is strongly autocorrelated, so any honest model has to beat that prior",
       "F2 rather than F1 as the target, because missing a fire costs more than a false alarm"
     ]
   },
@@ -545,7 +545,7 @@
       "CFR+"
     ],
     "oneLiner": "CFR+ solver for heads-up no limit — k-means card abstraction, 100K iterations of external sampling and a web UI where you can play the bot and see its ranges live",
-    "cardDescription": "poker solver with 100K iterations of CFR+, card bucketing and a web app with live 13x13 range heatmaps",
+    "cardDescription": "Poker solver with 100K iterations of CFR+, card bucketing and a web app with live 13x13 range heatmaps",
     "languages": [
       "Python"
     ],
@@ -555,19 +555,19 @@
     ],
     "showcaseTag": "Game Theory",
     "showcaseTech": "CFR+",
-    "overview": "this is a heads-up no-limit hold'em solver built on CFR+ and external sampling monte carlo. it trains over a card and bet-size abstraction, then serves the converged strategy through a fastapi web app where you can play against the bot and see its 13x13 range grid in real time.",
+    "overview": "This is a heads-up no-limit hold'em solver built on CFR+ and external sampling Monte Carlo. It trains over a card and bet-size abstraction, then serves the converged strategy through a FastAPI web app where you can play against the bot and see its 13x13 range grid in real time.",
     "whatIBuilt": [
       "CFR+ trainer with external sampling MCCFR, immutable game states and per-iteration bucket caching for speed",
-      "card abstraction: heads-up, all 169 preflop hands keep a bucket of their own; flop and turn hands are clustered by earth mover's distance over where their strength can go, and river hands by OCHS, strength against clusters of opponent hands",
-      "action abstraction with 75%, 100% and 175% pot preflop, up to five geometric sizes postflop from a small blocking bet to an overbet, fold/check/call, all-in and a 4-raise-per-street cap",
-      "fastapi server with session management, bot inference and a 13x13 range grid API for the frontend"
+      "Card abstraction: heads-up, all 169 preflop hands keep a bucket of their own; flop and turn hands are clustered by earth mover's distance over where their strength can go, and river hands by OCHS, strength against clusters of opponent hands",
+      "Action abstraction with 75%, 100% and 175% pot preflop, up to five geometric sizes postflop from a small blocking bet to an overbet, fold/check/call, all-in and a 4-raise-per-street cap",
+      "FastAPI server with session management, bot inference and a 13x13 range grid API for the frontend"
     ],
     "nextSteps": [
-      "expand action abstraction with more bet sizings and raise depths"
+      "Expand action abstraction with more bet sizings and raise depths"
     ],
     "coverArt": {
       "motif": "range-grid",
-      "line": "play it, watch its range update"
+      "line": "Play it, watch its range update"
     },
     "gallery": [],
     "links": [
@@ -610,7 +610,7 @@
       "Swing"
     ],
     "oneLiner": "Reversi on a hex grid — 48-class MVC architecture with cube coordinates, composable AI strategies and a full adapter layer for plugging in third-party code",
-    "cardDescription": "hex Reversi with composable AI strategies, cube-coordinate geometry and adapter-pattern integration for third-party providers",
+    "cardDescription": "Hex Reversi with composable AI strategies, cube-coordinate geometry and adapter-pattern integration for third-party providers",
     "languages": [
       "Java"
     ],
@@ -620,21 +620,21 @@
     ],
     "showcaseTag": "Game Theory",
     "showcaseTech": "Swing",
-    "overview": "hex reversi is an extensible reversi/othello implementation on a hexagonal grid. the main emphasis is software design, clean MVC separation, adapters for different play modes and modular AI strategies you can mix and match. built with one collaborator for a course on object-oriented design; the repo lives on their account.",
+    "overview": "Hex Reversi is an extensible Reversi/Othello implementation on a hexagonal grid. The main emphasis is software design, clean MVC separation, adapters for different play modes and modular AI strategies you can mix and match. Built with one collaborator for a course on object-oriented design; the repo lives on their account.",
     "whatIBuilt": [
-      "hex-grid reversi engine with configurable board shapes and starting states",
+      "Hex-grid Reversi engine with configurable board shapes and starting states",
       "MVC architecture with GUI + text views and a controller layer",
-      "strategies composed with a TryTwo combinator: corners, then avoid-near-corners, then minimax, then capture-max"
+      "Strategies composed with a TryTwo combinator: corners, then avoid-near-corners, then minimax, then capture-max"
     ],
     "howItWorks": [
-      "represent the board on an odd-r hex coordinate system",
-      "validate moves and apply flips according to reversi rules",
-      "run players (human/AI) through a controller loop",
-      "plug different strategies into the AI player"
+      "Represent the board on an odd-r hex coordinate system",
+      "Validate moves and apply flips according to Reversi rules",
+      "Run players (human/AI) through a controller loop",
+      "Plug different strategies into the AI player"
     ],
     "nextSteps": [
-      "add stronger evaluation heuristics and time controls",
-      "improve UI polish and strategy visualization"
+      "Add stronger evaluation heuristics and time controls",
+      "Improve UI polish and strategy visualization"
     ],
     "coverArt": {
       "motif": "hex",
@@ -648,7 +648,7 @@
         "kind": "repo"
       }
     ],
-    "credits": "with Akul Sethi; repository hosted under collaborator's account"
+    "credits": "With Akul Sethi; repository hosted under collaborator's account"
   },
   {
     "title": "Linux Shell (C)",
@@ -663,7 +663,7 @@
       "Concurrency",
       "Data Structures"
     ],
-    "oneLiner": "custom shell in 793 lines of C — recursive piping at arbitrary depth, I/O redirection and a hand-rolled dynamic vector for tokenization",
+    "oneLiner": "Custom shell in 793 lines of C — recursive piping at arbitrary depth, I/O redirection and a hand-rolled dynamic vector for tokenization",
     "cardDescription": "793-line C shell with recursive piping, I/O redirection, quote-aware tokenizer and 5 built-in commands",
     "languages": [
       "C"
@@ -674,29 +674,29 @@
     ],
     "showcaseTag": "Concurrency",
     "showcaseTech": "C",
-    "overview": "a custom shell written in C with command execution, piping, redirection and signal handling. the focus is on process control and getting correctness right under typical shell behaviors. built for a systems course, so the source stays private — the details below are the writeup rather than a link.",
+    "overview": "A custom shell written in C with command execution, piping, redirection and signal handling. The focus is on process control and getting correctness right under typical shell behaviors. Built for a systems course, so the source stays private — the details below are the writeup rather than a link.",
     "whatIBuilt": [
-      "recursive pipe chaining for pipelines of any depth, via right-to-left parsing and fork/dup2, plus I/O redirection",
-      "signal handling and process orchestration",
-      "built-in commands (source, prev, cd, help, verbose toggle)"
+      "Recursive pipe chaining for pipelines of any depth, via right-to-left parsing and fork/dup2, plus I/O redirection",
+      "Signal handling and process orchestration",
+      "Built-in commands (source, prev, cd, help, verbose toggle)"
     ],
     "howItWorks": [
-      "parse input into commands and pipeline segments",
-      "fork/exec child processes and wire pipes between them",
-      "apply redirections and handle signals",
-      "track history for built-ins like prev"
+      "Parse input into commands and pipeline segments",
+      "Fork/exec child processes and wire pipes between them",
+      "Apply redirections and handle signals",
+      "Track history for built-ins like prev"
     ],
     "nextSteps": [
-      "add job control (fg/bg) if i feel like it",
-      "harden parsing for edge cases and quoting rules"
+      "Add job control (fg/bg) if I feel like it",
+      "Harden parsing for edge cases and quoting rules"
     ],
     "coverArt": {
       "motif": "pipes",
-      "line": "pipes, all the way down"
+      "line": "Pipes, all the way down"
     },
     "gallery": [],
     "links": [],
-    "linksNote": "source stays private — systems coursework"
+    "linksNote": "Source stays private — systems coursework"
   },
   {
     "title": "RepoWiki",
@@ -713,7 +713,7 @@
       "Node.js"
     ],
     "oneLiner": "Generates a feature-scoped, citation-backed wiki for a git repository, and keeps it current as the code changes",
-    "cardDescription": "a wiki for any git repo, organised by feature, where every claim cites the code lines it rests on",
+    "cardDescription": "A wiki for any git repo, organised by feature, where every claim cites the code lines it rests on",
     "languages": [
       "TypeScript"
     ],
@@ -725,15 +725,15 @@
     "showcaseTech": "TypeScript",
     "overview": "RepoWiki reads a repository's source and git history, clusters its files into features and writes a Wikipedia-style article for each one. Every claim on a page cites the code lines or commits it rests on. When new commits make a claim stale, it finds that claim and rewrites the page around it. It built every wiki linked from this site.",
     "whatIBuilt": [
-      "an indexer that reads a repository at a given revision and clusters its files into features",
-      "the writing pipeline that calls the Claude API for structured, cited sections",
-      "staleness detection that maps changed lines back to the claims that cite them",
-      "an Astro site generator with search, history pages and a JSON export",
-      "an evaluation framework that measures how well the wiki describes the repository"
+      "An indexer that reads a repository at a given revision and clusters its files into features",
+      "The writing pipeline that calls the Claude API for structured, cited sections",
+      "Staleness detection that maps changed lines back to the claims that cite them",
+      "An Astro site generator with search, history pages and a JSON export",
+      "An evaluation framework that measures how well the wiki describes the repository"
     ],
     "coverArt": {
       "motif": "wiki",
-      "line": "every claim cites code or a commit"
+      "line": "Every claim cites code or a commit"
     },
     "gallery": [],
     "links": [
@@ -756,9 +756,9 @@
     "artifacts": [
       {
         "kind": "sticky",
-        "text": "wrote the wikis for 3 of these",
+        "text": "Wrote the wikis for 3 of these",
         "href": "https://seanpatrickmay.me/wiki/",
-        "label": "project wikis, built by RepoWiki"
+        "label": "Project wikis, built by RepoWiki"
       }
     ],
     "leadFigure": {
@@ -766,7 +766,7 @@
       "width": 1200,
       "height": 900,
       "alt": "Screenshot of RepoWiki's article on its own wiki-freshness feature: a lead paragraph, an infobox listing files, lines, languages, entry points and commit dates and an overview whose sentences end in numbered citations.",
-      "caption": "a real article, from RepoWiki's wiki of itself",
+      "caption": "A real article, from RepoWiki's wiki of itself",
       "source": {
         "label": "Wiki freshness, live",
         "href": "https://seanpatrickmay.me/wiki/repowiki/wiki/wiki-freshness/"
@@ -775,25 +775,25 @@
     "metrics": [
       {
         "wikiTotal": "wikis",
-        "label": "wikis live on this site, each built by RepoWiki",
+        "label": "Wikis live on this site, each built by RepoWiki",
         "source": {
-          "label": "the wiki index",
+          "label": "The wiki index",
           "href": "https://seanpatrickmay.me/wiki/"
         }
       },
       {
         "wikiTotal": "features",
-        "label": "feature articles across those wikis",
+        "label": "Feature articles across those wikis",
         "source": {
-          "label": "each wiki's export.json, refreshed daily",
+          "label": "Each wiki's export.json, refreshed daily",
           "href": "https://seanpatrickmay.me/wiki/"
         }
       },
       {
         "wikiTotal": "citations",
-        "label": "citations to code lines or commits across those articles",
+        "label": "Citations to code lines or commits across those articles",
         "source": {
-          "label": "each wiki's export.json, refreshed daily",
+          "label": "Each wiki's export.json, refreshed daily",
           "href": "https://seanpatrickmay.me/wiki/"
         }
       }
@@ -834,12 +834,12 @@
     "showcaseTech": "Rust",
     "overview": "AlphaSettler simulates Settlers of Catan in Rust with every rule enforced, then searches it with information-set Monte Carlo tree search. Catan hides information, from opponents' hands to the development-card deck, so each decision samples worlds consistent with what the bot has actually seen and searches across them. A seat-rotating arena over common random numbers compares bots without seat luck, and PyO3 bindings expose the engine to Python.",
     "whatIBuilt": [
-      "a Rust Catan engine with full rule enforcement and every legal move encoded as an integer from 0 to 664",
+      "A Rust Catan engine with full rule enforcement and every legal move encoded as an integer from 0 to 664",
       "ISMCTS with belief-state sampling, PUCT selection and batched leaf evaluation",
-      "a bot arena with seat rotation, common random numbers and multi-threaded matches",
+      "A bot arena with seat rotation, common random numbers and multi-threaded matches",
       "PyO3 bindings and a CLI for matches, statistical comparisons and self-play",
-      "an adapter to Catanatron 3.3, so both engines can be tested against each other",
-      "a learned evaluator: a value/policy network, trained by self-play, that replaces the hand-set heuristic as the bot's evaluator"
+      "An adapter to Catanatron 3.3, so both engines can be tested against each other",
+      "A learned evaluator: a value/policy network, trained by self-play, that replaces the hand-set heuristic as the bot's evaluator"
     ],
     "coverArt": {
       "motif": "hex",
@@ -899,7 +899,7 @@
         ]
       },
       "alt": "Bar chart, log scale, of nanoseconds per engine step with random players on one M1 Pro: AlphaSettler 68.2 and Catanatron 20,691 with trades off, catan-rl 88 with its own trade menu.",
-      "caption": "random players on one M1 Pro; catan-rl runs its own trade menu",
+      "caption": "Random players on one M1 Pro; catan-rl runs its own trade menu",
       "source": {
         "label": "docs/perf/comparison.md",
         "href": "https://github.com/seanpatrickmay/AlphaSettler/blob/main/docs/perf/comparison.md"
@@ -908,7 +908,7 @@
     "metrics": [
       {
         "value": "~300×",
-        "label": "faster per engine step than Catanatron, in the same random-play benchmark",
+        "label": "Faster per engine step than Catanatron, in the same random-play benchmark",
         "source": {
           "label": "docs/perf/comparison.md",
           "href": "https://github.com/seanpatrickmay/AlphaSettler/blob/main/docs/perf/comparison.md"
@@ -916,7 +916,7 @@
       },
       {
         "value": "700k",
-        "label": "tree-search simulations a second, on one core",
+        "label": "Tree-search simulations a second, on one core",
         "source": {
           "label": "docs/perf/search.md",
           "href": "https://github.com/seanpatrickmay/AlphaSettler/blob/main/docs/perf/search.md"
@@ -924,7 +924,7 @@
       },
       {
         "value": "0.585",
-        "label": "win rate over 800 games against three Catanatron alpha-beta bots (even share: 0.25)",
+        "label": "Win rate over 800 games against three Catanatron alpha-beta bots (even share: 0.25)",
         "source": {
           "label": "docs/bot/results-3b.md",
           "href": "https://github.com/seanpatrickmay/AlphaSettler/blob/main/docs/bot/results-3b.md"
@@ -932,7 +932,7 @@
       }
     ],
     "findings": [
-      "a flat strength curve against a weak bot is the opponent's ceiling, not the search's: against itself, the learned-evaluator bot keeps gaining from more simulations"
+      "A flat strength curve against a weak bot is the opponent's ceiling, not the search's: against itself, the learned-evaluator bot keeps gaining from more simulations"
     ],
     "wiki": {
       "slug": "alphasettler",
@@ -956,7 +956,7 @@
       "MediaPipe"
     ],
     "oneLiner": "Text that reshapes itself to where your eyes are, so it reads face-on from any angle, using webcam eye tracking",
-    "cardDescription": "webcam eye tracking and geometric projection, so text reads face-on from wherever you are",
+    "cardDescription": "Webcam eye tracking and geometric projection, so text reads face-on from wherever you are",
     "languages": [
       "TypeScript"
     ],
@@ -967,15 +967,15 @@
     "showcaseTech": "MediaPipe",
     "overview": "RotoText finds your face and irises in the webcam feed with MediaPipe, estimates where your eyes are in 3D from the iris size and midpoint and projects the scene onto the screen from that point. Move your head and the text moves with you, as if it were behind the glass. It runs on desktop and phone cameras and drives a Line of Sight puzzle game built on the same projection.",
     "whatIBuilt": [
-      "eye tracking on MediaPipe face and iris landmarks",
-      "geometric projection from 3D eye position to the screen",
-      "scene rendering for the 3D box and its targets",
-      "a Line of Sight puzzle game on top of the projection",
-      "device presets for desktop and phone cameras"
+      "Eye tracking on MediaPipe face and iris landmarks",
+      "Geometric projection from 3D eye position to the screen",
+      "Scene rendering for the 3D box and its targets",
+      "A Line of Sight puzzle game on top of the projection",
+      "Device presets for desktop and phone cameras"
     ],
     "coverArt": {
       "motif": "eye",
-      "line": "reads face-on from any angle"
+      "line": "Reads face-on from any angle"
     },
     "gallery": [],
     "links": [
@@ -1014,8 +1014,8 @@
       "Python",
       "FSRS"
     ],
-    "oneLiner": "one source of truth for what i know in french, mandarin, german and spanish. my kindle, a chrome extension and a youtube gate report what happened, and an event-sourced worker folds it into a memory model for every word",
-    "cardDescription": "event-sourced language knowledge model — apps report what i read and answer, and a Cloudflare Worker folds it into per-word FSRS memory across four languages",
+    "oneLiner": "One source of truth for what I know in French, Mandarin, German and Spanish. My Kindle, a Chrome extension and a YouTube gate report what happened, and an event-sourced worker folds it into a memory model for every word",
+    "cardDescription": "Event-sourced language knowledge model — apps report what I read and answer, and a Cloudflare Worker folds it into per-word FSRS memory across four languages",
     "languages": [
       "TypeScript",
       "Python",
@@ -1028,29 +1028,29 @@
     ],
     "showcaseTag": "Data Engineering",
     "showcaseTech": "Cloudflare Workers",
-    "overview": "i'm learning four languages at once, and every app i used kept its own idea of what i knew. lke is the one place that knows. my kindle, a chrome extension and a youtube gate send it events, and it folds them into a level for every word and grammar point. it never quizzes me itself, the apps do that.",
+    "overview": "I'm learning four languages at once, and every app I used kept its own idea of what I knew. LKE is the one place that knows. My Kindle, a Chrome extension and a YouTube gate send it events, and it folds them into a level for every word and grammar point. It never quizzes me itself, the apps do that.",
     "whatIBuilt": [
-      "an event-sourced engine on a cloudflare worker and D1 that folds every answer into per-item knowledge with FSRS-6 memory",
-      "a word-identity pipeline for kindle look-ups: claude labels each word's dictionary form, and a label only counts when two votes agree",
-      "catalogs for four languages, with over 59,000 lexemes, grammar points and one 24-unit course spine shared across all of them",
-      "a versioned contract that the kindle relay and the extension vendor, so no client can drift from the engine"
+      "An event-sourced engine on a Cloudflare Worker and D1 that folds every answer into per-item knowledge with FSRS-6 memory",
+      "A word-identity pipeline for Kindle look-ups: Claude labels each word's dictionary form, and a label only counts when two votes agree",
+      "Catalogs for four languages, with over 59,000 lexemes, grammar points and one 24-unit course spine shared across all of them",
+      "A versioned contract that the Kindle relay and the extension vendor, so no client can drift from the engine"
     ],
     "howItWorks": [
-      "apps quiz me, show words and report what happened. only answers become events; the engine never reads an app's cards or scheduler",
-      "a local service queues events in an outbox and forwards them, so nothing is lost offline",
-      "the worker folds events into items, levels and units on a per-minute cron",
-      "a public progress route exposes counts only, built from named fields so a new column can't leak"
+      "Apps quiz me, show words and report what happened. Only answers become events; the engine never reads an app's cards or scheduler",
+      "A local service queues events in an outbox and forwards them, so nothing is lost offline",
+      "The worker folds events into items, levels and units on a per-minute cron",
+      "A public progress route exposes counts only, built from named fields so a new column can't leak"
     ],
     "nextSteps": [
-      "load the rest of the course, units 5 to 12, for all four languages"
+      "Load the rest of the course, units 5 to 12, for all four languages"
     ],
     "coverArt": {
       "motif": "memory",
-      "line": "what i know, and when i'll forget it"
+      "line": "What I know, and when I'll forget it"
     },
     "gallery": [],
     "links": [],
-    "linksNote": "private repo",
+    "linksNote": "Private repo",
     "board": {
       "cluster": "think",
       "size": "small",
@@ -1060,29 +1060,29 @@
     "metrics": [
       {
         "value": "59,358",
-        "label": "lexemes catalogued across french, mandarin, german and spanish",
+        "label": "Lexemes catalogued across French, Mandarin, German and Spanish",
         "source": {
-          "label": "self-reported, private repo"
+          "label": "Self-reported, private repo"
         }
       },
       {
         "value": "~99%",
-        "label": "of kindle word labels right on decidable words, checked without an LLM",
+        "label": "Of Kindle word labels right on decidable words, checked without an LLM",
         "source": {
-          "label": "self-reported, private repo"
+          "label": "Self-reported, private repo"
         }
       },
       {
         "value": "~1,600",
-        "label": "tests across the engine, the local service and the extension",
+        "label": "Tests across the engine, the local service and the extension",
         "source": {
-          "label": "self-reported, private repo"
+          "label": "Self-reported, private repo"
         }
       }
     ],
     "findings": [
-      "two models agreeing isn't the same as being right, so the label audit had to share nothing with the labeller: Lexique and spaCy, no LLM",
-      "that audit put the two-vote labels at about 99% on decidable words, up from about 89% for the old mapping"
+      "Two models agreeing isn't the same as being right, so the label audit had to share nothing with the labeller: Lexique and spaCy, no LLM",
+      "That audit put the two-vote labels at about 99% on decidable words, up from about 89% for the old mapping"
     ]
   },
   {
@@ -1100,7 +1100,7 @@
       "Cloudflare Workers",
       "R2"
     ],
-    "oneLiner": "my kindle runs koreader with a plugin i wrote that swaps a share of the words in any book into french, mandarin or spanish, translated in context ahead of time so reading still works offline",
+    "oneLiner": "My Kindle runs KOReader with a plugin I wrote that swaps a share of the words in any book into French, Mandarin or Spanish, translated in context ahead of time so reading still works offline",
     "cardDescription": "Kindle language-exposure reader — a KOReader plugin swaps a tunable share of each book into French, Mandarin or Spanish, prepared in context by a Cloudflare relay",
     "languages": [
       "Lua",
@@ -1114,29 +1114,29 @@
     ],
     "showcaseTag": "NLP",
     "showcaseTech": "KOReader",
-    "overview": "i wanted to keep reading the books i was already reading and still get time in the languages i'm learning. so my kindle runs koreader with a plugin i wrote. it swaps a share of the words on each page into french, mandarin (with pinyin) or spanish, and tapping one opens a card. a relay translates every passage in context ahead of time, so the reading itself needs no connection, and what i learn flows on to my knowledge engine.",
+    "overview": "I wanted to keep reading the books I was already reading and still get time in the languages I'm learning. So my Kindle runs KOReader with a plugin I wrote. It swaps a share of the words on each page into French, Mandarin (with pinyin) or Spanish, and tapping one opens a card. A relay translates every passage in context ahead of time, so the reading itself needs no connection, and what I learn flows on to my knowledge engine.",
     "whatIBuilt": [
-      "a koreader plugin in lua with its own epub layout and pagination engine, covering css, hyphenation, tables and CJK text",
-      "a cloudflare worker relay with D1, R2 and a queue that plans passages and buys context-aware translations under a reserve-before-send budget ledger",
-      "an on-device journal that survives crashes and syncs reading and answers back whenever there's wi-fi",
-      "signed over-the-air updates, verified with Ed25519 on the kindle and rolled back after three failed starts"
+      "A KOReader plugin in Lua with its own EPUB layout and pagination engine, covering CSS, hyphenation, tables and CJK text",
+      "A Cloudflare Worker relay with D1, R2 and a queue that plans passages and buys context-aware translations under a reserve-before-send budget ledger",
+      "An on-device journal that survives crashes and syncs reading and answers back whenever there's Wi-Fi",
+      "Signed over-the-air updates, verified with Ed25519 on the Kindle and rolled back after three failed starts"
     ],
     "howItWorks": [
-      "a book goes to the relay, which plans its passages and has them translated in context into a per-book pack in R2",
-      "the kindle downloads the pack over wi-fi and draws the swapped words offline",
-      "taps and answers land in a journal on the device, which syncs to the relay and on to the knowledge engine"
+      "A book goes to the relay, which plans its passages and has them translated in context into a per-book pack in R2",
+      "The Kindle downloads the pack over Wi-Fi and draws the swapped words offline",
+      "Taps and answers land in a journal on the device, which syncs to the relay and on to the knowledge engine"
     ],
     "nextSteps": [
-      "time page turns on the device, which is still unmeasured",
-      "turn on the public summary so a dashboard can show reading stats"
+      "Time page turns on the device, which is still unmeasured",
+      "Turn on the public summary so a dashboard can show reading stats"
     ],
     "coverArt": {
       "motif": "ereader",
-      "line": "the book i'm reading, partly in French"
+      "line": "The book I'm reading, partly in French"
     },
     "gallery": [],
     "links": [],
-    "linksNote": "private repo",
+    "linksNote": "Private repo",
     "board": {
       "cluster": "use",
       "size": "big",
@@ -1145,29 +1145,29 @@
     "metrics": [
       {
         "value": "36,697",
-        "label": "lines of lua in the koreader plugin, layout engine included",
+        "label": "Lines of Lua in the KOReader plugin, layout engine included",
         "source": {
-          "label": "self-reported, private repo"
+          "label": "Self-reported, private repo"
         }
       },
       {
         "value": "462k",
-        "label": "entries in the wiktionary dictionary built for the reader",
+        "label": "Entries in the Wiktionary dictionary built for the reader",
         "source": {
-          "label": "self-reported, private repo"
+          "label": "Self-reported, private repo"
         }
       },
       {
         "value": "$25",
-        "label": "a month, the hard cap on translation spend, checked before each request",
+        "label": "A month, the hard cap on translation spend, checked before each request",
         "source": {
-          "label": "self-reported, private repo"
+          "label": "Self-reported, private repo"
         }
       }
     ],
     "findings": [
-      "the typescript port of the python planner had to keep the planner's quirks: all 101 request IDs match, so nothing already paid for is bought twice",
-      "cloudflare blocks python's default user agent with error 1010, but the kindle's luasocket gets through"
+      "The TypeScript port of the Python planner had to keep the planner's quirks: all 101 request IDs match, so nothing already paid for is bought twice",
+      "Cloudflare blocks Python's default user agent with error 1010, but the Kindle's LuaSocket gets through"
     ]
   }
 ]

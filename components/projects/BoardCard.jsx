@@ -22,7 +22,7 @@ export default function BoardCard({ project }) {
   return (
     <Link
       href={`/projects/${project.slug}/`}
-      className="group block overflow-hidden rounded-sm"
+      className={`group block overflow-hidden rounded-sm ${big ? 'h-full' : ''}`}
     >
       {big && (
         <div className="aspect-[2/1] overflow-hidden">

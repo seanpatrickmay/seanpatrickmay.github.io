@@ -1,6 +1,4 @@
-import TopTracks from '@/components/TopTracks';
-import TopArtists from '@/components/TopArtists';
-import GenresCard from '@/components/GenresCard';
+import ListeningCard from '@/components/ListeningCard';
 import PodcastsCard from '@/components/PodcastsCard';
 import Section from '@/components/ui/Section';
 import BarSparkline from '@/components/ui/BarSparkline';
@@ -164,6 +162,12 @@ export default function AboutSection({
         <div className="space-y-8">
           <div className="columns-1 gap-5 sm:columns-2 xl:columns-3 [&>*]:mb-5 [&>*]:break-inside-avoid">
 
+          {/* Hardcover. First, for the masonry: at xl the columns come out as Reading,
+              Training and Podcasts, then Listening and Films. */}
+          <Card rotation={1} pin="green">
+            <HardcoverCard data={readingData} bare />
+          </Card>
+
           {/* Training Stats — expanded */}
           <Card rotation={-1.8} pin="red">
             <CardTitle action={<StaleBadge staleness={stats?._staleness} />}>
@@ -233,24 +237,6 @@ export default function AboutSection({
             )}
           </Card>
 
-          {/* Top Artists — own card */}
-          <Card rotation={1.5} fastener="tape" pinPosition="right">
-            <CardTitle action={<StaleBadge staleness={listening?._staleness} />}>
-              Top artists{' '}
-              <span className="text-sm font-normal text-ink-muted">· {listeningWindow}</span>
-            </CardTitle>
-            <TopArtists artists={listening?.artists ?? []} visibleCount={7} />
-          </Card>
-
-          {/* Top Genres — from the same plays as the artists above it */}
-          <Card rotation={-1.1} pin="green" pinPosition="right">
-            <GenresCard
-              genres={listening?.genres ?? []}
-              window={listeningWindow}
-              staleness={listening?._staleness}
-            />
-          </Card>
-
           {/* Podcasts — from Audiobookshelf, in the same feed; only once there is a show */}
           {listening?.podcasts?.length > 0 && (
             <Card rotation={0.9} pin="yellow" pinPosition="left">
@@ -262,9 +248,9 @@ export default function AboutSection({
             </Card>
           )}
 
-          {/* Hardcover */}
-          <Card rotation={1} pin="green">
-            <HardcoverCard data={readingData} bare />
+          {/* Listening — artists, tracks and genres from the same plays, one tabbed card */}
+          <Card rotation={1.5} fastener="tape" pinPosition="right">
+            <ListeningCard listening={listening} windowLabel={listeningWindow} />
           </Card>
 
           {/* Letterboxd — renders nothing until the first film is logged */}
@@ -280,15 +266,6 @@ export default function AboutSection({
               <LanguageProgressCard data={lkeData} bare />
             </Card>
           )}
-
-          {/* Top Tracks — own card */}
-          <Card rotation={-0.8} pin="yellow" pinPosition="left">
-            <CardTitle action={<StaleBadge staleness={listening?._staleness} />}>
-              Top tracks{' '}
-              <span className="text-sm font-normal text-ink-muted">· {listeningWindow}</span>
-            </CardTitle>
-            <TopTracks tracks={listening?.tracks ?? []} visibleCount={7} />
-          </Card>
 
           </div>
 
