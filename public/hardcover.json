@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T11:44:59.300Z",
+  "generated_at": "2026-12-03T15:49:07.945Z",
   "currentlyReading": [
     {
       "title": "The Gate of the Feral Gods",
@@ -37,7 +37,7 @@
       "title": "Les Misérables",
       "author": "Victor Hugo",
       "rating": 0,
-      "avgRating": 4.25,
+      "avgRating": 4.24,
       "dateAdded": "2026-11-05T00:00:00.000Z",
       "dateStarted": "2026-09-13T00:00:00.000Z",
       "dateRead": null,
@@ -81,6 +81,21 @@
       "imageUrl": "https://assets.hardcover.app/editions/31335055/1112010445054463.jpg",
       "bookId": "446730",
       "link": "https://hardcover.app/books/the-dungeon-anarchists-cookbook"
+    },
+    {
+      "title": "Post Office",
+      "author": "Charles Bukowski",
+      "rating": 4,
+      "avgRating": 3.85,
+      "dateAdded": "2026-12-02T00:00:00.000Z",
+      "dateStarted": null,
+      "dateRead": "2026-11-13T00:00:00.000Z",
+      "published": "1971",
+      "numPages": 208,
+      "progress": null,
+      "imageUrl": "https://assets.hardcover.app/external_data/4229764/e44fd0499011342b2c8e0a8e98e9369097e02a04.jpeg",
+      "bookId": "442006",
+      "link": "https://hardcover.app/books/post-office"
     },
     {
       "title": "Carl's Doomsday Scenario",
@@ -146,7 +161,7 @@
       "title": "The Trial",
       "author": "Franz Kafka",
       "rating": 3,
-      "avgRating": 3.84,
+      "avgRating": 3.83,
       "dateAdded": "2026-07-22T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-09-20T00:00:00.000Z",
@@ -231,26 +246,11 @@
       "imageUrl": "https://assets.hardcover.app/external_data/40667448/2dde071cd788d325974d7ad4f5179c5df053c465.jpeg",
       "bookId": "436692",
       "link": "https://hardcover.app/books/the-picture-of-dorian-gray"
-    },
-    {
-      "title": "Pet Sematary",
-      "author": "Stephen King",
-      "rating": 4.5,
-      "avgRating": 3.97,
-      "dateAdded": "2026-05-29T00:00:00.000Z",
-      "dateStarted": null,
-      "dateRead": "2026-06-11T00:00:00.000Z",
-      "published": "1983",
-      "numPages": 388,
-      "progress": null,
-      "imageUrl": "https://assets.hardcover.app/edition/15687505/9e53948f056beddf735adeb51c56319d220ebbc4.jpeg",
-      "bookId": "385850",
-      "link": "https://hardcover.app/books/pet-sematary"
     }
   ],
-  "totalPages": 10015,
-  "yearPagesRead": 8347,
-  "yearBooksRead": 19,
+  "totalPages": 10223,
+  "yearPagesRead": 8555,
+  "yearBooksRead": 20,
   "profileUrl": "https://hardcover.app/@seanmay",
   "activity": {
     "start": "2026-03-01",
@@ -1281,11 +1281,11 @@
       },
       {
         "day": "2026-11-12",
-        "pages": 198
+        "pages": 302
       },
       {
         "day": "2026-11-13",
-        "pages": 224
+        "pages": 328
       },
       {
         "day": "2026-11-14",
@@ -1362,6 +1362,10 @@
       {
         "day": "2026-12-02",
         "pages": 6
+      },
+      {
+        "day": "2026-12-03",
+        "pages": 0
       }
     ]
   }
