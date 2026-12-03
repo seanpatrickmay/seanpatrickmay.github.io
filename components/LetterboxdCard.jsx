@@ -1,4 +1,6 @@
 import { useMemo } from 'react';
+import { CardTitle } from '@/components/ui/Card';
+import TextLink from '@/components/ui/TextLink';
 import StaleBadge from '@/components/ui/StaleBadge';
 import BarSparkline from '@/components/ui/BarSparkline';
 import AutoScrollShelf from '@/components/AutoScrollShelf';
@@ -34,23 +36,23 @@ export default function LetterboxdCard({ data = null }) {
   const review = data.latestReview;
 
   return (
-    <div className="space-y-4">
+    <div>
+      <CardTitle action={<StaleBadge staleness={data._staleness} />}>
+        Films{' '}
+        <span className="text-sm font-normal text-ink-muted">· past 12 months</span>
+      </CardTitle>
+
+      <div className="space-y-4">
       <div className="rounded-lg border border-rose-200/70 bg-rose-50/60 p-3 dark:border-rose-900/40 dark:bg-rose-950/20">
-        <div className="flex items-baseline justify-between gap-2">
-          <div className="text-[10px] font-semibold uppercase tracking-widest text-rose-700 dark:text-rose-400/80">
-            🎬 films · past 12 months
-          </div>
-          <StaleBadge staleness={data._staleness} />
-        </div>
-        <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
-          <span className="stat-figure text-3xl leading-none text-stone-900 dark:text-stone-50">{films}</span>
-          <span className="text-xs font-semibold text-stone-500 dark:text-stone-400">{films === 1 ? 'film' : 'films'}</span>
+        <div className="flex flex-wrap items-baseline gap-x-1.5">
+          <span className="stat-figure text-3xl leading-none text-ink">{films}</span>
+          <span className="text-xs font-semibold text-ink-muted">{films === 1 ? 'film' : 'films'}</span>
           {year.avgRating > 0 && (
-            <span className="text-xs text-stone-500 dark:text-stone-400">· avg ★{year.avgRating.toFixed(1)}</span>
+            <span className="text-xs text-ink-muted">· avg ★{year.avgRating.toFixed(1)}</span>
           )}
-          {year.liked > 0 && <span className="text-xs text-stone-500 dark:text-stone-400">· {year.liked} ♥</span>}
+          {year.liked > 0 && <span className="text-xs text-ink-muted">· {year.liked} ♥</span>}
           {year.rewatches > 0 && (
-            <span className="text-xs text-stone-500 dark:text-stone-400">
+            <span className="text-xs text-ink-muted">
               · {year.rewatches} {year.rewatches === 1 ? 'rewatch' : 'rewatches'}
             </span>
           )}
@@ -61,7 +63,7 @@ export default function LetterboxdCard({ data = null }) {
               values={months.map((m) => m.films)}
               labels={months.map((m) => m.label.slice(0, 1))}
               height={36}
-              labelClassName="text-[9px] text-stone-500 dark:text-stone-400"
+              labelClassName="text-xs text-ink-faint"
               formatter={(v, i) => `${months[i]?.label}: ${v} ${v === 1 ? 'film' : 'films'}`}
               className="text-rose-500 dark:text-rose-400"
             />
@@ -71,18 +73,13 @@ export default function LetterboxdCard({ data = null }) {
 
       <div>
         <div className="mb-2 flex items-baseline justify-between gap-2">
-          <div className="text-[10px] font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400">
-            recently watched
-          </div>
+          <div className="text-sm font-semibold text-ink-muted">Recently watched</div>
           {data.profileUrl && (
-            <a
-              href={data.profileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[10px] text-stone-500 underline-offset-2 hover:underline dark:text-stone-400"
-            >
-              on Letterboxd →
-            </a>
+            <span className="text-sm">
+              <TextLink href={data.profileUrl} external>
+                On Letterboxd
+              </TextLink>
+            </span>
           )}
         </div>
         <AutoScrollShelf
@@ -99,18 +96,19 @@ export default function LetterboxdCard({ data = null }) {
 
       {review?.review && (
         <figure className="border-l-2 border-rose-300 pl-3 dark:border-rose-800">
-          <blockquote className="text-[12px] italic leading-snug text-stone-600 dark:text-stone-300">
+          <blockquote className="text-sm italic leading-snug text-ink-muted">
             “{review.review}”
           </blockquote>
-          <figcaption className="mt-1 text-[10px] text-stone-500 dark:text-stone-400">
-            <a href={review.link} target="_blank" rel="noopener noreferrer" className="font-medium hover:underline">
+          <figcaption className="mt-1 text-xs text-ink-faint">
+            <TextLink href={review.link} external>
               {review.title}
               {review.year ? ` (${review.year})` : ''}
-            </a>
+            </TextLink>
             {review.rating > 0 && <span className="text-rose-600 dark:text-rose-400"> {stars(review.rating)}</span>}
           </figcaption>
         </figure>
       )}
+      </div>
     </div>
   );
 }

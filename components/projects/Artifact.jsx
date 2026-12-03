@@ -11,7 +11,6 @@
  */
 
 const BASE = 'absolute z-10 shadow-md';
-const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2';
 const PAPER_LINES = [0, 1, 2, 3];
 
 function EvidenceLink({ artifact, className, children }) {
@@ -21,7 +20,7 @@ function EvidenceLink({ artifact, className, children }) {
       target="_blank"
       rel="noopener noreferrer"
       data-artifact={artifact.kind}
-      className={`${BASE} ${FOCUS} ${className}`}
+      className={`${BASE} ${className}`}
     >
       {children}
       <span className="sr-only"> — {artifact.label} (opens in new tab)</span>
@@ -35,7 +34,7 @@ export default function Artifact({ artifact }) {
       return (
         <span
           data-artifact="tag"
-          className={`${BASE} -bottom-8 left-3 rounded-r-md bg-[#e8d5a6] py-0.5 pl-5 pr-2.5 text-[11px] font-semibold text-[#57452a] motion-safe:-rotate-3 sm:-bottom-4`}
+          className={`${BASE} -bottom-8 left-3 rounded-r-md bg-[#e8d5a6] py-0.5 pl-5 pr-2.5 text-xs font-semibold text-[#57452a] motion-safe:-rotate-3 sm:-bottom-4`}
         >
           <span
             aria-hidden="true"
@@ -56,7 +55,7 @@ export default function Artifact({ artifact }) {
     case 'paper':
       return (
         <EvidenceLink artifact={artifact} className="-bottom-9 -right-5 w-28 bg-white p-2 text-stone-900 motion-safe:rotate-3 sm:-bottom-6 sm:w-24 xl:-right-8 xl:w-20">
-          <span className="block font-display text-[11px] leading-tight">{artifact.text}</span>
+          <span className="block font-display text-xs leading-tight">{artifact.text}</span>
           <span aria-hidden="true" className="mt-1.5 hidden space-y-1 sm:block">
             {PAPER_LINES.map(i => (
               <span key={i} className="block h-1 rounded-sm bg-stone-200" />
@@ -68,7 +67,7 @@ export default function Artifact({ artifact }) {
       return (
         <EvidenceLink
           artifact={artifact}
-          className="-bottom-16 -right-2 w-14 bg-white p-1 pb-5 motion-safe:-rotate-6 xl:-bottom-[46px] xl:-right-5"
+          className="-bottom-16 -right-2 w-14 bg-white p-1 pb-5 motion-safe:-rotate-6 xl:-bottom-12 xl:-right-5"
         >
           {/* The frame's bottom margin is taller than the caption's line box,
               so the caption sits wholly under the photo. The frame hangs low

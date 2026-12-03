@@ -23,7 +23,7 @@ export default function AutoScrollShelf({
   resumeDelayMs = 2000,
   ariaLabel = 'Auto scrolling shelf',
   emptyMessage = 'Nothing here yet',
-  coverClassName = 'h-[76px] w-[52px]',
+  coverClassName = 'h-20 w-14',
   className = '',
 }) {
   const containerRef = useRef(null);
@@ -250,7 +250,7 @@ export default function AutoScrollShelf({
   }, [overflows, resumeDelayMs]);
 
   if (!items.length) {
-    return <div className="py-2 text-xs text-stone-500 dark:text-stone-400">{emptyMessage}</div>;
+    return <div className="py-2 text-xs text-ink-faint">{emptyMessage}</div>;
   }
 
   const renderBook = (item, index, copyIndex) => {
@@ -258,7 +258,7 @@ export default function AutoScrollShelf({
     const inner = (
       <>
         <div
-          className={`relative ${coverClassName} flex-none overflow-hidden rounded-[3px] bg-stone-200 shadow-[0_2px_5px_rgba(28,25,23,0.28)] ring-1 ring-black/10 transition duration-200 group-hover:-translate-y-1 group-hover:shadow-[0_6px_14px_rgba(28,25,23,0.32)] dark:bg-stone-700 dark:ring-white/10`}
+          className={`relative ${coverClassName} flex-none overflow-hidden rounded-sm bg-line shadow-[0_2px_5px_rgba(28,25,23,0.28)] ring-1 ring-line transition duration-200 group-hover:-translate-y-1 group-hover:shadow-[0_6px_14px_rgba(28,25,23,0.32)]`}
         >
           {item.image ? (
             <img
@@ -269,32 +269,32 @@ export default function AutoScrollShelf({
               className="h-full w-full object-cover"
             />
           ) : (
-            <span className="flex h-full w-full items-center justify-center px-1 text-center text-[8px] font-semibold leading-tight text-stone-600 dark:text-stone-200">
+            <span className="flex h-full w-full items-center justify-center px-1 text-center text-xs font-semibold leading-tight text-ink-muted">
               {item.title}
             </span>
           )}
           {/* page-edge sheen down the spine side */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-gradient-to-r from-black/25 to-transparent"
+            className="pointer-events-none absolute inset-y-0 left-0 w-0.5 bg-gradient-to-r from-black/25 to-transparent"
           />
           {item.badge && (
-            <span className="absolute bottom-0 right-0 rounded-tl bg-black/65 px-1 text-[9px] font-semibold leading-[13px] text-amber-300">
+            <span className="absolute bottom-0 right-0 rounded-tl bg-black/65 px-1 text-xs font-semibold leading-4 text-amber-300">
               {item.badge}
             </span>
           )}
         </div>
-        <div className="mt-1.5 w-[52px] flex-none">
-          <div className="truncate text-[10px] font-semibold leading-tight text-stone-800 group-hover:text-teal-600 dark:text-stone-100 dark:group-hover:text-teal-400">
+        <div className="mt-1.5 w-14 flex-none">
+          <div className="truncate text-xs font-semibold leading-tight text-ink group-hover:text-accent">
             {item.title}
           </div>
           {item.subtitle && (
-            <div className="truncate text-[9px] leading-tight text-stone-500 dark:text-stone-400">
+            <div className="truncate text-xs leading-tight text-ink-faint">
               {item.subtitle}
             </div>
           )}
           {item.caption && (
-            <div className="truncate text-[9px] leading-tight text-amber-700 dark:text-amber-400/80">
+            <div className="truncate text-xs leading-tight text-amber-700 dark:text-amber-400/80">
               {item.caption}
             </div>
           )}

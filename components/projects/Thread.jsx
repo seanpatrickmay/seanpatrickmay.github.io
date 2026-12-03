@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { PIN_HEX } from '@/lib/pins';
 
 /**
  * Red string between related cards.
@@ -90,7 +91,7 @@ export default function Thread({ containerRef, pairs }) {
           y1={a.y}
           x2={b.x}
           y2={b.y}
-          stroke="#dc2626"
+          stroke={PIN_HEX.red}
           strokeWidth="1.5"
           strokeDasharray="5 4"
           strokeOpacity="0.75"

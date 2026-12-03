@@ -1,10 +1,11 @@
 import { useMemo, useRef } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import PinCard from '@/components/PinCard';
+import Card from '@/components/ui/Card';
+import TextLink from '@/components/ui/TextLink';
 import BoardCard from '@/components/projects/BoardCard';
 import Artifact from '@/components/projects/Artifact';
 import Thread from '@/components/projects/Thread';
 import { boardClusters, threadPairs, BOARD_NOTE } from '@/lib/board';
+import { pinAt } from '@/lib/pins';
 
 /**
  * The project board: two clusters, "things that run" and "things that think",
@@ -21,9 +22,8 @@ import { boardClusters, threadPairs, BOARD_NOTE } from '@/lib/board';
  * cover captions and the evidence hung off them.
  */
 
-// Fixed cycles, so a card's tilt and pin colour are stable across renders.
+// Fixed cycle, so a card's tilt is stable across renders (pin colours come from pinAt).
 const ROTATIONS = [-1.2, 0.9, -0.7, 1.1, -0.9, 0.6];
-const PIN_COLORS = ['red', 'blue', 'green', 'yellow', 'teal'];
 
 // headingLevel: 3 under the home page's "projects" h2; 2 on /projects/, under
 // its h1. A skipped level is what Lighthouse's heading-order audit flags.
@@ -37,33 +37,34 @@ export default function Board({ projects, headingLevel = 3 }) {
     <div ref={ref} data-board="" className="relative">
       <nav
         aria-label="Jump to a cluster"
-        className="mb-6 flex flex-wrap items-center gap-x-3 font-hand text-xl text-stone-600 dark:text-stone-300 xl:hidden"
+        className="mb-6 flex flex-wrap items-center gap-x-3 text-base text-ink-muted xl:hidden"
       >
         {clusters.map((cluster, i) => (
           <span key={cluster.id} className="flex items-center gap-3">
             {i > 0 && <span aria-hidden="true">·</span>}
-            <a
-              href={`#board-${cluster.id}`}
-              className="underline decoration-stone-300 underline-offset-4 hover:text-teal-800 dark:decoration-stone-600 dark:hover:text-teal-400"
-            >
-              {cluster.label}
-            </a>
+            <TextLink href={`#board-${cluster.id}`}>{cluster.label}</TextLink>
           </span>
         ))}
       </nav>
 
       <div className="grid gap-y-14 xl:grid-cols-2 xl:gap-x-12">
-        {clusters.map((cluster, ci) => (
-          <section key={cluster.id} aria-labelledby={`board-${cluster.id}`}>
+        {clusters.map((cluster, ci) => {
+          // Clusters pair up side by side at xl. An odd one out takes the
+          // whole row as the same two columns: its cards in the left one, so
+          // they match the paired clusters' widths exactly, and the board
+          // note in the right.
+          const wide = clusters.length % 2 === 1 && ci === clusters.length - 1;
+          return (
+          <section key={cluster.id} aria-labelledby={`board-${cluster.id}`} className={wide ? 'xl:col-span-2 xl:grid xl:grid-cols-2 xl:gap-x-12' : ''}>
             <Heading
               id={`board-${cluster.id}`}
-              className="mb-6 scroll-mt-36 font-hand text-3xl text-stone-600 dark:text-stone-300 lg:scroll-mt-16"
+              className={`mb-6 scroll-mt-36 text-2xl font-semibold tracking-tight text-ink lg:scroll-mt-20 ${wide ? 'xl:col-span-2' : ''}`}
             >
               {cluster.label}
             </Heading>
             {/* items-start: a stretched slot would hang the polaroid, the tag
                 and the thread's bottom end from empty space under its card. */}
-            <div className="grid grid-cols-2 items-start gap-x-5 gap-y-12 lg:grid-cols-6">
+            <div className={`grid grid-cols-2 items-start gap-x-5 gap-y-12 lg:grid-cols-6`}>
               {[...cluster.big, ...cluster.small].map((project, i) => {
                 const big = project.board.size === 'big';
                 return (
@@ -72,13 +73,14 @@ export default function Board({ projects, headingLevel = 3 }) {
                     data-board-slug={project.slug}
                     className={`relative ${big ? 'col-span-2 lg:col-span-3' : 'col-span-1 lg:col-span-2'}`}
                   >
-                    <PinCard
+                    <Card
+                      flush
                       rotation={ROTATIONS[(i + ci) % ROTATIONS.length]}
-                      pinColor={PIN_COLORS[(i + ci * 2) % PIN_COLORS.length]}
+                      pin={pinAt(i + ci * 2)}
                       fastener={i === 1 ? 'tape' : 'pin'}
                     >
                       <BoardCard project={project} />
-                    </PinCard>
+                    </Card>
                     {(project.artifacts ?? []).map((artifact, ai) => (
                       <Artifact key={`${project.slug}-${ai}`} artifact={artifact} />
                     ))}
@@ -87,20 +89,23 @@ export default function Board({ projects, headingLevel = 3 }) {
               })}
 
               {ci === clusters.length - 1 && (
-                <a
-                  href={BOARD_NOTE.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="col-span-2 self-center justify-self-start rounded-sm border border-dashed border-stone-400 bg-[#fdfbf6] px-4 py-3 font-hand text-xl text-teal-800 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 motion-safe:-rotate-2 dark:border-stone-600 dark:bg-stone-900 dark:text-teal-300"
-                >
-                  {BOARD_NOTE.text}
-                  <ArrowUpRight className="ml-1 inline h-4 w-4 align-[-2px]" aria-hidden="true" />
-                  <span className="sr-only"> (opens in new tab)</span>
-                </a>
+                <p className={`paper col-span-2 ${wide ? 'xl:hidden' : ''} self-center justify-self-start rounded-sm border border-dashed border-line px-4 py-3 text-lg shadow-sm motion-safe:-rotate-2`}>
+                  <TextLink href={BOARD_NOTE.href} external>
+                    {BOARD_NOTE.text}
+                  </TextLink>
+                </p>
               )}
             </div>
+            {wide && (
+              <p className="paper hidden self-center justify-self-start rounded-sm border border-dashed border-line px-4 py-3 text-lg shadow-sm motion-safe:-rotate-2 xl:block">
+                <TextLink href={BOARD_NOTE.href} external>
+                  {BOARD_NOTE.text}
+                </TextLink>
+              </p>
+            )}
           </section>
-        ))}
+          );
+        })}
       </div>
 
       <Thread containerRef={ref} pairs={pairs} />

@@ -1,5 +1,6 @@
 import { Mail, Github, Linkedin } from 'lucide-react';
-import PillLink from '@/components/ui/PillLink';
+import Button from '@/components/ui/Button';
+import TextLink from '@/components/ui/TextLink';
 import Pinboard from '@/components/Pinboard';
 import PinCard from '@/components/PinCard';
 
@@ -18,11 +19,11 @@ function Postage() {
   return (
     <div
       aria-hidden="true"
-      className="postage absolute right-5 top-5 h-[4.5rem] w-[3.5rem] rotate-3 bg-teal-700/90 dark:bg-teal-500/80"
+      className="postage absolute right-5 top-5 h-[4.5rem] w-[3.5rem] rotate-3 bg-stamp"
     >
-      <div className="absolute inset-[5px] flex flex-col items-center justify-center border border-white/50 text-white">
+      <div className="absolute inset-1 flex flex-col items-center justify-center border border-paper/50 text-paper">
         <span className="font-display text-xl leading-none">SM</span>
-        <span className="mt-1 text-[7px] uppercase tracking-[0.18em]">boston</span>
+        <span className="mt-1 text-xs leading-none">Boston</span>
       </div>
     </div>
   );
@@ -34,7 +35,7 @@ function Postmark() {
     <svg
       aria-hidden="true"
       viewBox="0 0 100 100"
-      className="pointer-events-none absolute right-2 top-2 h-24 w-24 -rotate-12 text-stone-500/40 dark:text-stone-300/30"
+      className="pointer-events-none absolute right-2 top-2 h-24 w-24 -rotate-12 text-ink-faint/40"
     >
       <circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" strokeWidth="2.5" />
       <circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" strokeWidth="1" />
@@ -68,28 +69,28 @@ function Postmark() {
 
 export default function ContactSection({ links }) {
   return (
-    <section id="contact" className="section-container py-16 scroll-mt-32 lg:scroll-mt-16">
+    <section id="contact" className="section-container py-16 scroll-mt-36 lg:scroll-mt-20">
       <Pinboard>
         <PinCard rotation={-0.8} pinColor="red" fastener="tape">
-          <div className="postcard mx-auto max-w-3xl overflow-hidden rounded-[10px]">
+          <div className="postcard mx-auto max-w-3xl overflow-hidden rounded-lg">
             <div className="grid md:grid-cols-[1.05fr_1fr]">
               {/* Message side */}
-              <div className="px-7 py-8 sm:px-9 md:border-r md:border-dashed md:border-stone-400/50 dark:md:border-stone-500/40">
-                <h2 className="font-display text-3xl tracking-tight text-stone-900 dark:text-stone-50">
-                  let&apos;s talk
+              <div className="px-7 py-8 sm:px-9 md:border-r md:border-dashed md:border-line">
+                <h2 className="font-display text-3xl tracking-tight text-ink">
+                  Let&apos;s talk
                 </h2>
-                <p className="font-hand mt-3 text-xl leading-snug text-stone-700 dark:text-stone-200">
-                  i&apos;m always down for hard problems, interesting projects, or
-                  just a good conversation. worst case you get a fast reply
+                <p className="font-hand mt-3 text-xl leading-snug text-ink-muted">
+                  I&apos;m always down for hard problems, interesting projects or
+                  just a good conversation. Worst case you get a fast reply
                 </p>
-                <PillLink
+                <Button
                   href={links.email}
-                  variant="solid"
+                  variant="primary"
                   icon={Mail}
                   className="mt-6 px-6"
                 >
-                  shoot me an email
-                </PillLink>
+                  Shoot me an email
+                </Button>
               </div>
 
               {/* Address side */}
@@ -98,25 +99,24 @@ export default function ContactSection({ links }) {
                 <Postmark />
 
                 <div className="mt-[5.5rem] space-y-2.5">
-                  <div className="text-[10px] uppercase tracking-[0.22em] text-stone-600 dark:text-stone-400">
-                    send to
+                  <div className="text-sm text-ink-muted">
+                    Send to
                   </div>
-                  <div className="border-b border-stone-300/80 pb-1 text-base font-semibold text-stone-800 dark:border-stone-600/70 dark:text-stone-100">
-                    Sean May
+                  <div className="border-b border-line pb-1 text-base font-semibold text-ink">
+                    Sean P. May
                   </div>
-                  <a
-                    href={links.email}
-                    className="block break-all border-b border-stone-300/80 pb-1 text-sm text-stone-600 underline-offset-4 transition-colors hover:text-teal-700 hover:underline dark:border-stone-600/70 dark:text-stone-300 dark:hover:text-teal-400"
-                  >
-                    {links.emailDisplay}
-                  </a>
+                  <div className="border-b border-line pb-1 text-sm">
+                    <TextLink href={links.email} className="break-all">
+                      {links.emailDisplay}
+                    </TextLink>
+                  </div>
                   <div className="flex gap-3 pt-1">
-                    <PillLink href={links.github} icon={Github} external variant="ghost" className="text-sm">
+                    <Button href={links.github} icon={Github} external variant="quiet" className="text-sm">
                       GitHub
-                    </PillLink>
-                    <PillLink href={links.linkedin} icon={Linkedin} external variant="ghost" className="text-sm">
+                    </Button>
+                    <Button href={links.linkedin} icon={Linkedin} external variant="quiet" className="text-sm">
                       LinkedIn
-                    </PillLink>
+                    </Button>
                   </div>
                 </div>
               </div>

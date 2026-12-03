@@ -22,7 +22,7 @@ export default function BoardCard({ project }) {
   return (
     <Link
       href={`/projects/${project.slug}/`}
-      className="paper group block overflow-hidden rounded-sm border border-stone-200/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:border-stone-700/80"
+      className="group block overflow-hidden rounded-sm"
     >
       {big && (
         <div className="aspect-[2/1] overflow-hidden">
@@ -40,14 +40,14 @@ export default function BoardCard({ project }) {
           ) : null}
         </div>
       )}
-      <div className={big ? 'p-4' : 'p-3'}>
+      <div className="p-4">
         <p
-          className={`flex items-center gap-2 font-semibold leading-tight text-stone-900 transition-colors group-hover:text-teal-700 dark:text-stone-50 dark:group-hover:text-teal-400 ${big ? 'text-base' : 'text-sm'}`}
+          className={`flex items-center gap-2 font-semibold leading-tight text-ink transition-colors group-hover:text-accent ${big ? 'text-base' : 'text-sm'}`}
         >
           {project.emoji && <span aria-hidden="true">{project.emoji}</span>}
           {project.title}
         </p>
-        {meta && <p className="mt-1 text-xs leading-snug text-stone-600 dark:text-stone-300">{meta}</p>}
+        {meta && <p className="mt-1 text-xs leading-snug text-ink-muted">{meta}</p>}
       </div>
     </Link>
   );

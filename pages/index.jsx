@@ -6,7 +6,6 @@ import { getStaleness } from '@/lib/freshness';
 import { splitTimeline } from '@/lib/timeline';
 import { validateProjects } from '@/lib/projects';
 import Header from '@/components/Header';
-import Sidebar from '@/components/Sidebar';
 import Hero from '@/components/Hero';
 import AboutSection from '@/components/AboutSection';
 import ContactSection from '@/components/ContactSection';
@@ -16,6 +15,7 @@ import { Trophy } from 'lucide-react';
 import Section from '@/components/ui/Section';
 import Pinboard from '@/components/Pinboard';
 import Board from '@/components/projects/Board';
+import GitHubActivityCard from '@/components/GitHubActivityCard';
 import { assertValidBoard, boardProps } from '@/lib/board';
 
 const projects = validateProjects(rawProjects) ? rawProjects : [];
@@ -78,6 +78,7 @@ export async function getStaticProps() {
       readingData: readFeed('hardcover.json'),
       lkeData: readFeed('lke.json'),
       filmData: trimLetterboxd(readFeed('letterboxd.json')),
+      githubData: readFeed('github.json'),
       timeline: splitTimeline(Date.now()),
       // Resolved at build time like the rest: `new Date()` at render time
       // disagrees between the prerendered HTML and the client on Jan 1.
@@ -95,14 +96,14 @@ const links = {
 };
 
 
-export default function Home({ boardProjects, statsData, listeningData, readingData, filmData, lkeData, timeline, buildYear }) {
+export default function Home({ boardProjects, statsData, listeningData, readingData, filmData, lkeData, githubData, timeline, buildYear }) {
   return (
     <>
       <Head>
         <title>Sean P. May — Portfolio</title>
         <meta
           name="description"
-          content="Sean May — SWE and mathematician at Northeastern University. Projects in AI, quant research, computer vision, and full-stack development."
+          content="Sean P. May — CS & Math at Northeastern (Dec 2026), joining Capital One's Technology Development Program in New York in February 2027. Projects in AI, quant research, computer vision and full-stack development."
         />
         <link key="canonical" rel="canonical" href="https://seanpatrickmay.me/" />
       </Head>
@@ -110,23 +111,22 @@ export default function Home({ boardProjects, statsData, listeningData, readingD
       <Header />
 
       <main id="main-content" className="mx-auto max-w-screen-2xl px-4 pb-24 sm:px-6 lg:px-12 xl:px-16">
-        {/* Sidebar is pinned top-left beside the hero rather than running the
-            height of the page. As a full-height column it capped every
-            section below at ~1150px; now only this row is split and
-            everything under it gets the full width. */}
-        <div className="pt-32 sm:pt-28 md:pt-24 lg:flex lg:items-start lg:gap-10 lg:pt-10">
-          <Sidebar links={links} timeline={timeline} />
-          <div className="min-w-0 flex-1">
-            <Hero links={links} timeline={timeline} />
-          </div>
+        <div className="pt-36 lg:pt-20">
+          <Hero links={links} timeline={timeline} />
         </div>
 
         <div className="mt-12 space-y-12">
           {/* Work first: the readers this page is for skim for thirty seconds,
               and the board is what they came for. About me follows. */}
-          <Section id="projects" title="projects" icon={Trophy}>
+          <Section id="projects" title="Projects" icon={Trophy}>
             <Pinboard>
               <Board projects={boardProjects} />
+              {/* Under the board: what was built, then how steadily. */}
+              {githubData && (
+                <div className="mt-12">
+                  <GitHubActivityCard data={githubData} profileUrl={links.github} />
+                </div>
+              )}
             </Pinboard>
           </Section>
 

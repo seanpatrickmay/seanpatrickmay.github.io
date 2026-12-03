@@ -97,8 +97,12 @@ for (const p of paths) {
     await page.focus(`[data-board-slug="${ranked[0]}"] a`);
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
-    const ring = await page.evaluate(() => getComputedStyle(document.activeElement).boxShadow);
-    check(ring && ring !== 'none', `${p} keyboard: focused card shows a ring`);
+    // The site-wide focus style is an outline (styles/globals.css); a card may also add a shadow ring.
+    const ring = await page.evaluate(() => {
+      const s = getComputedStyle(document.activeElement);
+      return (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || (s.boxShadow && s.boxShadow !== 'none');
+    });
+    check(ring, `${p} keyboard: focused card shows a ring`);
     const seen = [];
     for (let i = 0; i < 40 && seen.length < ranked.length; i += 1) {
       const href = await page.evaluate(() => document.activeElement?.getAttribute('href') ?? '');

@@ -235,10 +235,10 @@ export default function AutoScrollList({
       >
         <div className="flex items-center gap-2 min-w-0 flex-1">
           {item.image ? (
-            <img src={item.image} alt="" loading="lazy" className="w-8 h-8 rounded shrink-0 object-cover ring-1 ring-black/10 dark:ring-white/10" />
+            <img src={item.image} alt="" loading="lazy" className="w-8 h-8 rounded shrink-0 object-cover ring-1 ring-line" />
           ) : item.placeholder ? (
             // no artwork: a tile the size of a cover, so names still line up
-            <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded flex items-center justify-center bg-stone-200/80 text-sm text-stone-500 dark:bg-stone-700/70 dark:text-stone-300">
+            <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded flex items-center justify-center bg-line/60 text-sm text-ink-faint">
               {item.placeholder}
             </span>
           ) : item.emoji ? (
@@ -267,13 +267,13 @@ export default function AutoScrollList({
             </span>
           )}
           {item.info && (
-            <span className="text-sm text-slate-500 dark:text-slate-300 shrink-0">
+            <span className="text-sm text-ink-muted shrink-0">
               {item.info}
             </span>
           )}
         </div>
         <span
-          className="text-sm text-slate-500 dark:text-slate-300 text-right shrink-0 w-6"
+          className="text-sm text-ink-muted text-right shrink-0 w-6"
         >
           {item.trailing || `#${i + 1}`}
         </span>
@@ -289,7 +289,7 @@ export default function AutoScrollList({
       style={{ maskImage: MASK_BOTTOM_ONLY, WebkitMaskImage: MASK_BOTTOM_ONLY }}
     >
       {top10.length === 0 ? (
-        <div className="text-sm text-slate-500 dark:text-slate-300 p-2">{emptyMessage}</div>
+        <div className="text-sm text-ink-muted p-2">{emptyMessage}</div>
       ) : (
         <div
           ref={runnerRef}

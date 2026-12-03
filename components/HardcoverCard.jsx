@@ -1,12 +1,15 @@
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import Card, { CardTitle } from '@/components/ui/Card';
 import { useMemo } from 'react';
-import { BookOpen } from 'lucide-react';
 import StaleBadge from '@/components/ui/StaleBadge';
 import AutoScrollShelf from '@/components/AutoScrollShelf';
 import { pickReadingBenchmark } from '@/lib/readingBenchmarks';
 import { activitySummary, heatmapWeeks, lastReadLabel } from '@/lib/readingActivity';
 
 const NUM = new Intl.NumberFormat('en-US');
+
+// Benchmark labels are written for mid-sentence use ("already past the Harry
+// Potter series"); at the start of a line the first letter needs a capital.
+const sentenceCase = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function sumPages(books) {
   return books.reduce((sum, book) => sum + (Number(book?.numPages) || 0), 0);
@@ -44,10 +47,8 @@ function Shelf({ label, count, books, withRatings = false, emptyMessage, meta = 
   return (
     <div>
       <div className="mb-2 flex items-baseline justify-between gap-2">
-        <div className="text-[10px] font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400">
-          {label}
-        </div>
-        <div className="text-[10px] tabular-nums text-stone-500 dark:text-stone-400">
+        <div className="text-sm font-semibold text-ink-muted">{label}</div>
+        <div className="text-xs tabular-nums text-ink-faint">
           {count} {count === 1 ? 'book' : 'books'}
           {meta && <span> · {meta}</span>}
         </div>
@@ -63,7 +64,7 @@ function Shelf({ label, count, books, withRatings = false, emptyMessage, meta = 
       {/* shelf rail */}
       <div
         aria-hidden="true"
-        className="mt-1 h-[3px] rounded-full bg-gradient-to-r from-amber-900/15 via-amber-800/35 to-amber-900/15 dark:from-amber-200/10 dark:via-amber-200/25 dark:to-amber-200/10"
+        className="mt-1 h-1 rounded-full bg-gradient-to-r from-amber-900/15 via-amber-800/35 to-amber-900/15 dark:from-amber-200/10 dark:via-amber-200/25 dark:to-amber-200/10"
       />
     </div>
   );
@@ -96,10 +97,8 @@ function ReadingHeatmap({ activity }) {
   return (
     <div>
       <div className="mb-2 flex items-baseline justify-between gap-2">
-        <div className="text-[10px] font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400">
-          pages per day
-        </div>
-        <div className="text-[10px] tabular-nums text-stone-500 dark:text-stone-400">
+        <div className="text-sm font-semibold text-ink-muted">Pages per day</div>
+        <div className="text-xs tabular-nums text-ink-faint">
           ~{NUM.format(perDay)}/day since {since}
         </div>
       </div>
@@ -126,12 +125,12 @@ function ReadingHeatmap({ activity }) {
           </div>
         ))}
       </div>
-      <div aria-hidden="true" className="mt-1.5 flex items-center justify-end gap-[3px] text-[9px] text-stone-500 dark:text-stone-400">
-        <span className="mr-0.5">less</span>
+      <div aria-hidden="true" className="mt-1.5 flex items-center justify-end gap-[3px] text-xs text-ink-faint">
+        <span className="mr-0.5">Less</span>
         {HEAT_CLASSES.map((shade) => (
           <span key={shade} className={`h-[8px] w-[8px] rounded-[2px] ${shade}`} />
         ))}
-        <span className="ml-0.5">more</span>
+        <span className="ml-0.5">More</span>
       </div>
     </div>
   );
@@ -163,28 +162,28 @@ export default function HardcoverCard({ data = null, bare = false }) {
   const pagesInFlight = sumPages(currentlyReading);
 
   const content = (
-    <div className="space-y-4">
+    <div>
+      <CardTitle action={<StaleBadge staleness={data?._staleness} />}>
+        Reading
+        {hasYear && target && <span className="text-sm font-normal text-ink-muted"> · past 12 months</span>}
+      </CardTitle>
+
+      <div className="space-y-4">
       {hasYear && target && (
         <div className="rounded-lg border border-amber-200/70 bg-amber-50/60 p-3 dark:border-amber-900/40 dark:bg-amber-950/20">
-          <div className="flex items-baseline justify-between gap-2">
-            <div className="text-[10px] font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400/80">
-              reading · past 12 months
-            </div>
-            <StaleBadge staleness={data?._staleness} />
-          </div>
-          <div className="mt-1 flex items-baseline gap-1.5">
-            <span className="stat-figure text-3xl leading-none text-stone-900 dark:text-stone-50">
+          <div className="flex items-baseline gap-1.5">
+            <span className="stat-figure text-3xl leading-none text-ink">
               {NUM.format(yearPages)}
             </span>
-            <span className="text-xs font-semibold text-stone-500 dark:text-stone-400">pages</span>
-            <span className="text-xs text-stone-500 dark:text-stone-400">
+            <span className="text-xs font-semibold text-ink-muted">pages</span>
+            <span className="text-xs text-ink-muted">
               · {yearBooks} {yearBooks === 1 ? 'book' : 'books'}
             </span>
           </div>
           <div className="mt-2.5">
-            <div className="mb-1 flex items-center justify-between text-[11px]">
-              <span className="font-medium text-amber-700 dark:text-amber-300">📚 {target.label}</span>
-              <span className="font-semibold text-stone-600 dark:text-stone-300">{ratioLabel}</span>
+            <div className="mb-1 flex items-center justify-between text-xs">
+              <span className="font-medium text-amber-700 dark:text-amber-300"><span aria-hidden="true">📚</span> {sentenceCase(target.label)}</span>
+              <span className="font-semibold text-ink-muted">{ratioLabel}</span>
             </div>
             <div
               className="h-1.5 overflow-hidden rounded-full bg-amber-100 dark:bg-amber-900/40"
@@ -199,12 +198,12 @@ export default function HardcoverCard({ data = null, bare = false }) {
                 style={{ width: barWidth }}
               />
             </div>
-            <div className="mt-1 text-[10px] text-stone-500 dark:text-stone-400">
-              all {target.books} books run ~{NUM.format(target.pages)} pages
+            <div className="mt-1 text-xs text-ink-muted">
+              All {target.books} books run ~{NUM.format(target.pages)} pages
             </div>
             {cleared && (
-              <div className="mt-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-500/90">
-                ✓ already past {cleared.label}
+              <div className="mt-0.5 text-xs font-medium text-amber-700 dark:text-amber-500/90">
+                <span aria-hidden="true">✓</span> Already past {cleared.label}
               </div>
             )}
           </div>
@@ -214,7 +213,7 @@ export default function HardcoverCard({ data = null, bare = false }) {
       <ReadingHeatmap activity={data?.activity} />
 
       <Shelf
-        label="currently reading"
+        label="Currently reading"
         count={currentlyReading.length}
         books={currentlyReading}
         meta={pagesInFlight > 0 ? `${NUM.format(pagesInFlight)} pages` : null}
@@ -223,26 +222,19 @@ export default function HardcoverCard({ data = null, bare = false }) {
       />
 
       <Shelf
-        label="recently read"
+        label="Recently read"
         count={recent.length}
         books={recent}
         withRatings
         emptyMessage="No finished books yet"
       />
-
+      </div>
     </div>
   );
 
   if (bare) return content;
 
   return (
-    <Card className="bg-white/70 shadow-sm dark:bg-slate-900/60 h-full flex flex-col">
-      <CardHeader>
-        <CardTitle icon={BookOpen}>Reading</CardTitle>
-      </CardHeader>
-      <CardContent className="flex-1 min-h-0">
-        {content}
-      </CardContent>
-    </Card>
+    <Card>{content}</Card>
   );
 }

@@ -69,7 +69,7 @@ export default function JourneyArc({ percent, origin, destination, className = '
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeDasharray="3 3"
-          className="stroke-slate-300 dark:stroke-slate-600"
+          className="stroke-line"
         />
         {/* distance covered — pathLength normalises the dash to a percentage */}
         <path
@@ -79,15 +79,15 @@ export default function JourneyArc({ percent, origin, destination, className = '
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeDasharray={`${pct} 100`}
-          className="stroke-teal-500 dark:stroke-teal-400"
+          className="stroke-stamp"
         />
-        <circle cx={START[0]} cy={START[1]} r="3" className="fill-teal-600 dark:fill-teal-400" />
+        <circle cx={START[0]} cy={START[1]} r="3" className="fill-stamp" />
         <circle
           cx={END[0]}
           cy={END[1]}
           r="3"
           strokeWidth="1.5"
-          className="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-600"
+          className="fill-paper stroke-line"
         />
         {pct > 4 && pct < 97 && (
           <circle
@@ -95,11 +95,11 @@ export default function JourneyArc({ percent, origin, destination, className = '
             cy={markerY}
             r="2.5"
             strokeWidth="1.5"
-            className="fill-teal-500 stroke-white dark:fill-teal-400 dark:stroke-slate-900"
+            className="fill-stamp stroke-paper"
           />
         )}
       </svg>
-      <div className="-mt-1 flex justify-between text-[10px] font-medium text-slate-500 dark:text-slate-400">
+      <div className="-mt-1 flex justify-between text-xs font-medium text-ink-faint">
         <span>{origin}</span>
         <span>{destination}</span>
       </div>

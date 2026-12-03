@@ -8,9 +8,10 @@ import { sortProjectLinks } from '@/lib/projectDisplay';
 import { highlightsFor, resolveWikiMetrics } from '@/lib/wikiStrip';
 import { getStaleness } from '@/lib/freshness';
 import ProjectPageHeader from '@/components/ProjectPageHeader';
-import PillLink from '@/components/ui/PillLink';
+import Button from '@/components/ui/Button';
+import TextLink from '@/components/ui/TextLink';
+import Card from '@/components/ui/Card';
 import Pinboard from '@/components/Pinboard';
-import PinCard from '@/components/PinCard';
 import MetricsStrip from '@/components/projects/MetricsStrip';
 import LeadFigure from '@/components/projects/LeadFigure';
 import WikiStrip from '@/components/projects/WikiStrip';
@@ -59,19 +60,8 @@ function Stamped({ children }) {
   );
 }
 
-/** Paper, for a block of content sitting on the board. */
-function Sheet({ children, className = '', rotation = 0, pinColor = 'teal', fastener = 'pin' }) {
-  return (
-    <PinCard rotation={rotation} pinColor={pinColor} fastener={fastener}>
-      <div className={`paper rounded-sm border border-stone-200/80 p-5 dark:border-stone-700/80 ${className}`}>
-        {children}
-      </div>
-    </PinCard>
-  );
-}
-
 function Dot() {
-  return <span aria-hidden="true" className="mt-[0.45rem] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-teal-600 dark:bg-teal-400" />;
+  return <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-stamp" />;
 }
 
 export default function ProjectDetail({ project, wiki = null, wikiStaleness = null }) {
@@ -117,13 +107,10 @@ export default function ProjectDetail({ project, wiki = null, wikiStaleness = nu
 
       <main id="main-content" data-deep-dive="" className="section-container pb-16 pt-20 sm:pt-24">
         <div data-section="back" className="mb-4 sm:mb-6">
-          <a
-            href="/projects/"
-            className="font-hand text-lg text-stone-500 underline-offset-4 transition-colors hover:text-teal-700 hover:underline dark:text-stone-400 dark:hover:text-teal-400"
-          >
+          <TextLink href="/projects/">
             <ArrowLeft className="mr-1 inline h-4 w-4 align-[-2px]" aria-hidden="true" />
             {DEEP_DIVE_LABELS.back}
-          </a>
+          </TextLink>
         </div>
 
         <Pinboard>
@@ -131,11 +118,11 @@ export default function ProjectDetail({ project, wiki = null, wikiStaleness = nu
             {/* ── Title, period, credits, links ── */}
             <header data-section="masthead" className="flex flex-wrap items-start justify-between gap-4">
               <div className="min-w-0 space-y-1.5">
-                <h1 className="flex items-center gap-3 font-display text-3xl tracking-tight text-stone-900 [overflow-wrap:anywhere] md:text-4xl dark:text-stone-50">
+                <h1 className="flex items-center gap-3 font-display text-3xl tracking-tight text-ink [overflow-wrap:anywhere] md:text-4xl">
                   {emoji && <span className="text-3xl" aria-hidden="true">{emoji}</span>}
                   <span className="min-w-0">{title}</span>
                 </h1>
-                <p className="text-stone-600 dark:text-stone-300">
+                <p className="text-ink-muted">
                   {period}
                   {credits && (
                     <>
@@ -150,20 +137,20 @@ export default function ProjectDetail({ project, wiki = null, wikiStaleness = nu
               {(sortedLinks.length > 0 || linksNote) && (
                 <div className="flex flex-wrap items-center gap-2">
                   {sortedLinks.map((link, index) => (
-                    <PillLink key={`${link.href}-${index}`} href={link.href} external variant={index === 0 ? 'solid' : 'outline'}>
+                    <Button key={`${link.href}-${index}`} href={link.href} external variant={index === 0 ? 'primary' : 'secondary'}>
                       {link.label}
-                    </PillLink>
+                    </Button>
                   ))}
                   {/* A private repo says why there is nothing to click,
                       rather than leaving the space blank. */}
-                  {linksNote && <p className="text-sm italic text-stone-600 dark:text-stone-300">🔒 {linksNote}</p>}
+                  {linksNote && <p className="text-sm italic text-ink-muted"><span aria-hidden="true">🔒</span> {linksNote}</p>}
                 </div>
               )}
             </header>
 
             {/* ── Stack: the first four, in the order projects.json lists them ── */}
             {stack.length > 0 && (
-              <ul data-section="stack" aria-label="stack" className="flex flex-wrap gap-2">
+              <ul data-section="stack" aria-label="Stack" className="flex flex-wrap gap-2">
                 {stack.slice(0, MAX_STACK_CHIPS).map(s => (
                   <li key={s} data-stack-chip="" className="badge">
                     {s}
@@ -179,7 +166,7 @@ export default function ProjectDetail({ project, wiki = null, wikiStaleness = nu
             <WikiStrip wiki={wiki} staleness={wikiStaleness} />
 
             {overview && (
-              <p data-section="overview" className="max-w-3xl text-lg leading-relaxed text-stone-700 dark:text-stone-200">
+              <p data-section="overview" className="max-w-3xl text-lg leading-relaxed text-ink-muted">
                 {overview}
               </p>
             )}
@@ -190,34 +177,34 @@ export default function ProjectDetail({ project, wiki = null, wikiStaleness = nu
                 {whatIBuilt.length > 0 && (
                   <section data-section="built">
                     <Stamped>{DEEP_DIVE_LABELS.built}</Stamped>
-                    <Sheet rotation={-0.4} pinColor="yellow">
+                    <Card rotation={-0.4} pin="yellow">
                       <ul className="space-y-3">
                         {whatIBuilt.map((item, i) => (
-                          <li key={i} className="flex gap-3 text-stone-700 dark:text-stone-300">
+                          <li key={i} className="flex gap-3 text-ink-muted">
                             <Dot />
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
-                    </Sheet>
+                    </Card>
                   </section>
                 )}
 
                 {howItWorks.length > 0 && (
                   <section data-section="how">
                     <Stamped>{DEEP_DIVE_LABELS.how}</Stamped>
-                    <Sheet rotation={0.5} pinColor="blue" fastener="tape">
+                    <Card rotation={0.5} pin="blue" fastener="tape">
                       <ol className="space-y-3">
                         {howItWorks.map((item, i) => (
-                          <li key={i} className="flex gap-3 text-stone-700 dark:text-stone-300">
-                            <span className="stat-figure mt-[-0.1rem] w-5 flex-shrink-0 text-lg text-teal-700 dark:text-teal-400">
+                          <li key={i} className="flex gap-3 text-ink-muted">
+                            <span className="stat-figure -mt-0.5 w-5 flex-shrink-0 text-lg text-stamp">
                               {i + 1}
                             </span>
                             <span>{item}</span>
                           </li>
                         ))}
                       </ol>
-                    </Sheet>
+                    </Card>
                   </section>
                 )}
               </div>
@@ -227,29 +214,29 @@ export default function ProjectDetail({ project, wiki = null, wikiStaleness = nu
             {findings.length > 0 && (
               <section data-section="findings">
                 <Stamped>{DEEP_DIVE_LABELS.findings}</Stamped>
-                <Sheet rotation={-0.3} pinColor="green">
+                <Card rotation={-0.3} pin="green">
                   <ul className="space-y-2.5">
                     {findings.map((item, i) => (
-                      <li key={i} className="flex gap-3 text-stone-700 dark:text-stone-300">
+                      <li key={i} className="flex gap-3 text-ink-muted">
                         <Dot />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
-                </Sheet>
+                </Card>
               </section>
             )}
 
             {/* ── What's next: a margin note, not a section ── */}
             {nextSteps.length > 0 && (
-              <section data-section="next" className="border-t border-stone-300/60 pt-6 dark:border-stone-700/60">
-                {/* stone-600, not 500: 500 on the kraft board is 3.9:1. */}
-                <h2 className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-stone-600 dark:text-stone-300">
+              <section data-section="next" className="border-t border-line pt-6">
+                {/* ink-muted, not ink-faint: faint on the kraft board is 3.9:1. */}
+                <h2 className="mb-2 text-xs font-semibold text-ink-muted">
                   {DEEP_DIVE_LABELS.next}
                 </h2>
                 <ul className="space-y-1">
                   {nextSteps.map((item, i) => (
-                    <li key={i} className="font-hand text-lg text-stone-600 dark:text-stone-300">
+                    <li key={i} className="font-hand text-lg text-ink-muted">
                       {item}
                     </li>
                   ))}

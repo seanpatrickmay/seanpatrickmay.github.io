@@ -8,7 +8,7 @@ export default function App({ Component, pageProps }) {
       <Head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <meta key="og:title" property="og:title" content="Sean P. May — Portfolio" />
-        <meta key="og:description" property="og:description" content="Software engineer and mathematician at Northeastern. Projects in AI, quant research, and full-stack development." />
+        <meta key="og:description" property="og:description" content="Software engineer and mathematician, Northeastern Dec 2026, joining Capital One's TDP in New York in February 2027. Projects in AI, quant research, and full-stack development." />
         <meta key="og:image" property="og:image" content="https://seanpatrickmay.me/images/headshot.png" />
         <meta key="og:url" property="og:url" content="https://seanpatrickmay.me" />
         <meta key="og:type" property="og:type" content="website" />
@@ -20,7 +20,7 @@ export default function App({ Component, pageProps }) {
       </Head>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-teal-600 focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white dark:focus:text-teal-950 focus:shadow-lg"
       >
         Skip to content
       </a>

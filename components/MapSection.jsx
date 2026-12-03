@@ -5,6 +5,8 @@ import MapEntryList from '@/components/MapEntryList';
 import Pinboard from '@/components/Pinboard';
 import { CATEGORIES } from '@/lib/mapData';
 import { useNearViewport } from '@/hooks/useNearViewport';
+import { ToggleChip } from '@/components/ui/Button';
+import { PIN_HEX, pinAt } from '@/lib/pins';
 import { MapPin } from 'lucide-react';
 
 const PinMap = dynamic(() => import('@/components/PinMap'), { ssr: false });
@@ -34,8 +36,9 @@ export default function MapSection() {
     const resolved = pin.locations
       ? { ...pin, location: pin.locations[0] }
       : pin;
+    // Org and place: Capital One appears twice (Richmond, then New York).
     setActivePin((prev) =>
-      prev && prev.org === resolved.org ? null : resolved,
+      prev && prev.org === resolved.org && prev.location === resolved.location ? null : resolved,
     );
   }, []);
 
@@ -56,24 +59,19 @@ export default function MapSection() {
   }, []);
 
   return (
-    <Section id="experience" title="where i've been" icon={MapPin}>
+    <Section id="experience" title="Where I've been" icon={MapPin}>
       <Pinboard>
-        {/* Category pills */}
-        <div className="flex gap-2 mb-4">
-          {CATEGORIES.map((cat) => (
-            <button
+        {/* Category filters */}
+        <div className="mb-4 flex flex-wrap gap-2">
+          {CATEGORIES.map((cat, i) => (
+            <ToggleChip
               key={cat.id}
-              type="button"
+              pressed={cat.id === categoryId}
+              swatch={PIN_HEX[pinAt(i)]}
               onClick={() => handleCategorySwitch(cat.id)}
-              className={[
-                'rounded-full px-4 py-1.5 text-sm font-semibold transition-all duration-200',
-                cat.id === categoryId
-                  ? 'bg-red-600 text-white shadow-sm' // red-500 is 3.76:1 under white
-                  : 'bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700',
-              ].join(' ')}
             >
               {cat.label}
-            </button>
+            </ToggleChip>
           ))}
         </div>
 
@@ -91,8 +89,8 @@ export default function MapSection() {
                 variant="chart"
               />
             ) : (
-              <div className="chart-frame flex min-h-[320px] items-center justify-center rounded-xl text-sm text-stone-600 dark:text-stone-300">
-                map loads when this section is near
+              <div className="chart-frame flex min-h-80 items-center justify-center rounded-xl text-sm text-ink-muted">
+                Map loads when this section is near
               </div>
             )}
           </div>

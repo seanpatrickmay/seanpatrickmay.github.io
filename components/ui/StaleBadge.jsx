@@ -11,7 +11,7 @@ export default function StaleBadge({ staleness, className = '' }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full bg-stone-100 px-1.5 py-0.5 text-[9px] font-medium text-stone-500 dark:bg-stone-700/60 dark:text-stone-300 ${className}`.trim()}
+      className={`inline-flex items-center gap-1 rounded-full bg-line/40 px-1.5 py-0.5 text-xs font-medium text-ink-muted ${className}`.trim()}
       title={`This data is ${staleness.days} days old — its refresh job may be failing.`}
     >
       <span aria-hidden="true">⏳</span>

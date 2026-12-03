@@ -4,6 +4,7 @@ import rawProjects from '@/public/projects.json' assert { type: 'json' };
 import { validateProjects } from '@/lib/projects';
 import ProjectPageHeader from '@/components/ProjectPageHeader';
 import Pinboard from '@/components/Pinboard';
+import TextLink from '@/components/ui/TextLink';
 import Board from '@/components/projects/Board';
 import { assertValidBoard, boardProps } from '@/lib/board';
 
@@ -30,30 +31,27 @@ export default function ProjectsPage({ boardProjects }) {
         <title>Projects — Sean P. May</title>
         <meta
           name="description"
-          content="Projects by Sean May: systems that run in production and models that think, from a quant data pipeline to a Catan engine in Rust."
+          content="Projects by Sean P. May: systems that run in production and models that think, from a quant data pipeline to a Catan engine in Rust."
         />
         <link key="canonical" rel="canonical" href="https://seanpatrickmay.me/projects/" />
         <meta key="og:title" property="og:title" content="Projects — Sean P. May" />
-        <meta key="og:description" property="og:description" content="Systems, AI, data, and product projects by Sean May." />
+        <meta key="og:description" property="og:description" content="Systems, AI, data and product projects by Sean P. May." />
         <meta key="og:url" property="og:url" content="https://seanpatrickmay.me/projects/" />
         <meta key="twitter:title" name="twitter:title" content="Projects — Sean P. May" />
-        <meta key="twitter:description" name="twitter:description" content="Systems, AI, data, and product projects by Sean May." />
+        <meta key="twitter:description" name="twitter:description" content="Systems, AI, data and product projects by Sean P. May." />
       </Head>
       <ProjectPageHeader />
 
       <main id="main-content" className="section-container pb-16 pt-24">
         <div className="mb-6">
-          <a
-            href="/"
-            className="font-hand text-lg text-stone-500 underline-offset-4 transition-colors hover:text-teal-700 hover:underline dark:text-stone-400 dark:hover:text-teal-400"
-          >
+          <TextLink href="/">
             <ArrowLeft className="mr-1 inline h-4 w-4 align-[-2px]" aria-hidden="true" />
-            home
-          </a>
+            Home
+          </TextLink>
         </div>
         <div className="mb-5">
           <div className="stamp">
-            <h1 className="font-display text-3xl tracking-tight">projects</h1>
+            <h1 className="font-display text-3xl tracking-tight">Projects</h1>
           </div>
         </div>
         <Pinboard>

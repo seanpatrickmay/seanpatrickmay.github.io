@@ -1,6 +1,18 @@
 [
   {
     "org": "Capital One",
+    "role": "Technology Development Program (TDP)",
+    "location": "New York, NY",
+    "period": "Starting February 2027",
+    "emoji": "🏦",
+    "img": "/logos/normalized/capitalone-logo.webp",
+    "oneLiner": "Incoming Capital One TDP",
+    "bullets": [
+      "Joining Capital One's Technology Development Program in New York City in February 2027."
+    ]
+  },
+  {
+    "org": "Capital One",
     "role": "Software Engineer Intern",
     "location": "Richmond, VA",
     "period": "June 1 – August 8, 2026",

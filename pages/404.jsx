@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import PillLink from '@/components/ui/PillLink';
+import Button from '@/components/ui/Button';
 import { Home } from 'lucide-react';
 import PinCard from '@/components/PinCard';
 
@@ -18,11 +18,11 @@ function CancelledStamp() {
   return (
     <div
       aria-hidden="true"
-      className="postage absolute right-6 top-6 hidden h-[4.5rem] w-[3.5rem] rotate-6 bg-stone-500/80 sm:block dark:bg-stone-400/70"
+      className="postage absolute right-6 top-6 hidden h-[4.5rem] w-[3.5rem] rotate-6 bg-stamp sm:block"
     >
-      <div className="absolute inset-[5px] flex flex-col items-center justify-center border border-white/50 text-white">
+      <div className="absolute inset-1 flex flex-col items-center justify-center border border-paper/50 text-paper">
         <span className="font-display text-xl leading-none">404</span>
-        <span className="mt-1 text-[7px] uppercase tracking-[0.18em]">no such</span>
+        <span className="mt-1 text-xs leading-none">No such</span>
       </div>
     </div>
   );
@@ -81,34 +81,34 @@ export default function NotFound() {
       <main id="main-content" className="flex min-h-screen items-center justify-center px-4 py-16">
         <div className="w-full max-w-2xl">
           <PinCard rotation={-1.4} pinColor="red" fastener="tape">
-            <div className="postcard relative overflow-hidden rounded-[10px]">
+            <div className="postcard relative overflow-hidden rounded-lg">
               <div className="grid md:grid-cols-[1.05fr_1fr]">
                 {/* Message side */}
-                <div className="px-7 py-9 sm:px-9 md:border-r md:border-dashed md:border-stone-400/50 dark:md:border-stone-500/40">
-                  <h1 className="font-display text-3xl tracking-tight text-stone-900 dark:text-stone-50">
-                    page not found
+                <div className="px-7 py-9 sm:px-9 md:border-r md:border-dashed md:border-line">
+                  <h1 className="font-display text-3xl tracking-tight text-ink">
+                    Page not found
                   </h1>
-                  <p className="font-hand mt-3 text-xl leading-snug text-stone-700 dark:text-stone-200">
-                    nothing lives at this address. it may have moved, or it may
+                  <p className="font-hand mt-3 text-xl leading-snug text-ink-muted">
+                    Nothing lives at this address. It may have moved, or it may
                     never have existed — either way, there&apos;s plenty more
                     back at the house
                   </p>
-                  <PillLink href="/" variant="solid" icon={Home} className="mt-6 px-6">
-                    back home
-                  </PillLink>
+                  <Button href="/" variant="primary" icon={Home} className="mt-6 px-6">
+                    Back home
+                  </Button>
                 </div>
 
                 {/* Address side, with the delivery attempt struck out */}
                 <div className="relative min-h-[13rem] px-7 pb-9 pt-8 sm:px-9">
                   <CancelledStamp />
                   <div className="mt-[5.5rem] space-y-2.5">
-                    <div className="text-[10px] uppercase tracking-[0.22em] text-stone-600 dark:text-stone-400">
-                      addressed to
+                    <div className="text-sm text-ink-muted">
+                      Addressed to
                     </div>
-                    <div className="border-b border-stone-300/80 pb-1 text-base text-stone-600 line-through dark:border-stone-600/70 dark:text-stone-400">
-                      whatever you typed
+                    <div className="border-b border-line pb-1 text-base text-ink-muted line-through">
+                      Whatever you typed
                     </div>
-                    <div className="border-b border-stone-300/80 pb-1 text-sm text-stone-600 line-through dark:border-stone-600/70 dark:text-stone-400">
+                    <div className="border-b border-line pb-1 text-sm text-ink-muted line-through">
                       seanpatrickmay.me
                     </div>
                   </div>
