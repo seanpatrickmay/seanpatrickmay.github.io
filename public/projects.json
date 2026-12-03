@@ -136,9 +136,10 @@
     "links": [],
     "linksNote": "private repo — NExT Consulting",
     "board": {
-      "cluster": "use",
-      "size": "big",
-      "order": 1
+      "cluster": "run",
+      "size": "small",
+      "order": 3,
+      "line": "multi-agent project monitoring · LangGraph"
     },
     "artifacts": [
       {
@@ -318,10 +319,9 @@
       }
     ],
     "board": {
-      "cluster": "run",
-      "size": "small",
-      "order": 3,
-      "line": "live · personal command center"
+      "cluster": "use",
+      "size": "big",
+      "order": 1
     },
     "artifacts": [
       {

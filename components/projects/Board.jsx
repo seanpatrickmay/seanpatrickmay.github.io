@@ -47,7 +47,9 @@ export default function Board({ projects, headingLevel = 3 }) {
         ))}
       </nav>
 
-      <div className="grid gap-y-14 xl:grid-cols-2 xl:gap-x-12">
+      {/* gap-y-20: a cluster's last card can hang an artifact (Life-Dashboard's
+          polaroid) 64px below itself, into the next cluster's heading. */}
+      <div className="grid gap-y-20 xl:grid-cols-2 xl:gap-x-12">
         {clusters.map((cluster, ci) => {
           // Clusters pair up side by side at xl. An odd one out takes the
           // whole row as the same two columns: its cards in the left one, so
