@@ -1,9 +1,7 @@
-import { CardTitle } from '@/components/ui/Card';
-import StaleBadge from '@/components/ui/StaleBadge';
 import { CIRC, GROOVES, LABEL_R, LABEL_W, ringSegments } from '@/lib/listeningDisplay';
 
 /**
- * Top genres as a vinyl record: the coloured label in the middle is split by
+ * Top genres (the body of the Listening card's Genres tab) as a vinyl record: the coloured label in the middle is split by
  * each genre's share of my plays, with a legend of exact percentages beside it.
  *
  * The board already carries bar charts (training, reading), and the old sticker
@@ -30,18 +28,13 @@ const COLORS = [
 
 const cap = s => s.replace(/(^|[\s/-])(\p{L})/gu, (m, sep, ch) => sep + ch.toUpperCase());
 
-export default function GenresCard({ genres = [], window: windowLabel, staleness }) {
+export default function GenresCard({ genres = [] }) {
   if (!genres.length) return null;
   const segments = ringSegments(genres);
   const summary = genres.map(g => `${g.name} ${g.share}%`).join(', ');
 
   return (
     <div>
-      <CardTitle action={<StaleBadge staleness={staleness} />}>
-        Top genres{' '}
-        <span className="text-sm font-normal text-ink-muted">· {windowLabel}</span>
-      </CardTitle>
-
       <div className="flex items-center gap-4">
         <svg
           viewBox="0 0 120 120"

@@ -73,13 +73,17 @@ export default function Board({ projects, headingLevel = 3 }) {
                   <div
                     key={project.slug}
                     data-board-slug={project.slug}
-                    className={`relative ${big ? 'col-span-2 lg:col-span-3' : 'col-span-1 lg:col-span-2'}`}
+                    // Big cards stretch to their row, so a title that wraps on one
+                    // doesn't leave its neighbour a line shorter.
+                    className={`relative ${big ? 'col-span-2 self-stretch lg:col-span-3' : 'col-span-1 lg:col-span-2'}`}
                   >
                     <Card
                       flush
                       rotation={ROTATIONS[(i + ci) % ROTATIONS.length]}
                       pin={pinAt(i + ci * 2)}
                       fastener={i === 1 ? 'tape' : 'pin'}
+                      className={big ? 'h-full' : ''}
+                      paperClassName={big ? 'h-full' : ''}
                     >
                       <BoardCard project={project} />
                     </Card>

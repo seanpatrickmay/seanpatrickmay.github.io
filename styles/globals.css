@@ -79,10 +79,8 @@ body { @apply min-h-screen bg-gradient-to-b from-white via-slate-50/80 to-stone-
 /* Without this, scrollbars, form controls and the overscroll canvas stay light. */
 :root.dark { color-scheme: dark; }
 .dark body { @apply min-h-screen bg-gradient-to-b from-slate-950 to-slate-900 text-slate-100; }
-.dark .card { @apply bg-slate-900 border-slate-800; box-shadow: 0 1px 3px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.18); }
 
 /* Shared */
-.card { box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06); }
 /* In the components layer so a utility in className (px-0, h-9) overrides
    the defaults here. Outside a layer they beat every utility. */
 @layer components {
@@ -122,21 +120,6 @@ body { @apply min-h-screen bg-gradient-to-b from-white via-slate-50/80 to-stone-
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
-}
-
-/* Playful hover lift for cards */
-.card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.06);
-}
-.dark .card:hover {
-  box-shadow: 0 4px 12px rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.25);
-}
-@media (prefers-reduced-motion: reduce) {
-  .card:hover { transform: none; }
 }
 
 /* AutoScrollList */
