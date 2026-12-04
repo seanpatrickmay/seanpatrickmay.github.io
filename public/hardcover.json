@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T15:49:07.945Z",
+  "generated_at": "2026-12-04T21:27:18.438Z",
   "currentlyReading": [
     {
       "title": "The Gate of the Feral Gods",
@@ -21,7 +21,7 @@
       "title": "A Game of Thrones",
       "author": "George R.R. Martin",
       "rating": 0,
-      "avgRating": 4.43,
+      "avgRating": 4.42,
       "dateAdded": "2026-03-07T00:00:00.000Z",
       "dateStarted": "2026-11-05T00:00:00.000Z",
       "dateRead": null,
@@ -86,7 +86,7 @@
       "title": "Post Office",
       "author": "Charles Bukowski",
       "rating": 4,
-      "avgRating": 3.85,
+      "avgRating": 3.84,
       "dateAdded": "2026-12-02T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-11-13T00:00:00.000Z",
@@ -1365,6 +1365,10 @@
       },
       {
         "day": "2026-12-03",
+        "pages": 0
+      },
+      {
+        "day": "2026-12-04",
         "pages": 0
       }
     ]
