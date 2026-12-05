@@ -6,7 +6,7 @@
  *
  * Music: Jellyfin's Playback Reporting plugin logs every play; the items give
  * artist, album and genres. Podcasts: Audiobookshelf's shows and my progress.
- * Both servers live on this Mac, so this runs from launchd
+ * Neither server is public, so this runs from launchd on a home machine
  * (scripts/listening-local/), not GitHub Actions.
  *
  * Artwork is fetched already resized by the servers and saved next to the feed
@@ -16,8 +16,11 @@
  * The public file carries names, play counts and dates only: no server ids,
  * clock times or devices.
  *
- * A Jellyfin failure exits non-zero and leaves the last good file. An
- * Audiobookshelf failure keeps the last podcasts and still refreshes the music.
+ * A Jellyfin failure (the server's machine asleep, say) keeps the last music
+ * and still refreshes the podcasts; an Audiobookshelf failure keeps the last
+ * podcasts and still refreshes the music. Only when neither refreshes does it
+ * exit non-zero, leaving the last good file untouched. music_updated_at and
+ * podcasts_updated_at record how old each half is.
  *
  * Environment variables:
  *   JELLYFIN_URL       default http://localhost:8096
@@ -121,7 +124,7 @@ export function feedImage(xml) {
     ?? null;
 }
 
-/** Feed artwork is often 3000px: shrink it with macOS's sips (this job runs on the Mac). */
+/** Feed artwork is often 3000px: shrink it with macOS's sips (this job runs on a Mac). */
 function shrink(bytes) {
   const dir = mkdtempSync(join(tmpdir(), 'listening-'));
   try {
@@ -204,21 +207,11 @@ export async function fetchPodcasts(env) {
   };
 }
 
-export async function refresh({ env = process.env, out = env.LISTENING_OUT || DEFAULT_OUT, now = Date.now() } = {}) {
-  let previous = null;
-  try {
-    previous = JSON.parse(readFileSync(out, 'utf8'));
-  } catch { /* first run */ }
-
-  const jf = jellyfin(env);
+/** Top artists and tracks (with artwork) and genres from Jellyfin's play log. */
+async function fetchMusic(jf, artDir, publicBase, keep, now) {
   const plays = await fetchPlays(jf);
   const items = await fetchItems(jf, plays.map(p => p.itemId));
   const ranked = rankListening(plays, items, { now });
-
-  const artDir = join(dirname(out), 'listening');
-  const publicBase = '/listening';
-  mkdirSync(artDir, { recursive: true });
-  const keep = new Set();
 
   const artists = [];
   for (const a of ranked.artists) {
@@ -230,8 +223,49 @@ export async function refresh({ env = process.env, out = env.LISTENING_OUT || DE
     const image = await saveArt(artDir, publicBase, `album:${t.albumId ?? t.name}`, [jfImage(jf, t.albumId)], keep);
     tracks.push({ name: t.name, artist: t.artist, image, plays: t.plays });
   }
+  return { plays: ranked.plays, artists, tracks, genres: ranked.genres };
+}
+
+const imageFile = path => path?.split('/').pop();
+
+export async function refresh({ env = process.env, out = env.LISTENING_OUT || DEFAULT_OUT, now = Date.now() } = {}) {
+  let previous = null;
+  try {
+    previous = JSON.parse(readFileSync(out, 'utf8'));
+  } catch { /* first run */ }
+  const stamp = new Date(now).toISOString();
+
+  const artDir = join(dirname(out), 'listening');
+  const publicBase = '/listening';
+  mkdirSync(artDir, { recursive: true });
+  const keep = new Set();
+
+  // Jellyfin may live on a machine that sleeps (the laptop, reached over the
+  // tailnet): keep the last music and still refresh the podcasts, rather than
+  // letting a closed lid freeze the whole feed. music_updated_at says how old
+  // the music half is, and check_freshness.mjs watches it.
+  let music = null;
+  let musicUpdatedAt = stamp;
+  let musicError = null;
+  try {
+    music = await fetchMusic(jellyfin(env), artDir, publicBase, keep, now);
+  } catch (err) {
+    musicError = err;
+    if (!previous) throw err;
+    console.warn(`[listening] Jellyfin failed (${err.message}); keeping the last music.`);
+    music = {
+      plays: previous.plays ?? 0,
+      artists: previous.artists ?? [],
+      tracks: previous.tracks ?? [],
+      genres: previous.genres ?? [],
+    };
+    musicUpdatedAt = previous.music_updated_at ?? previous.generated_at ?? null;
+    for (const entry of [...music.artists, ...music.tracks]) if (entry.image) keep.add(imageFile(entry.image));
+  }
 
   let podcasts = previous?.podcasts ?? [];
+  let podcastsUpdatedAt = previous?.podcasts_updated_at ?? previous?.generated_at ?? null;
+  let podcastsRefreshed = false;
   try {
     const pods = await fetchPodcasts(env);
     if (pods) {
@@ -247,20 +281,28 @@ export async function refresh({ env = process.env, out = env.LISTENING_OUT || DE
           listened_on: dayOf(show.last),
         });
       }
+      podcastsUpdatedAt = stamp;
+      podcastsRefreshed = true;
     }
   } catch (err) {
     console.warn(`[listening] Audiobookshelf failed (${err.message}); keeping the last podcasts.`);
   }
+  // Nothing new from either server: leave the last file exactly as it was.
+  if (musicError && !podcastsRefreshed) {
+    throw new Error(`Jellyfin failed (${musicError.message}) and no podcasts were refreshed`);
+  }
   // Artwork for kept podcasts must survive the clean-up below.
-  for (const p of podcasts) if (p.image) keep.add(p.image.split('/').pop());
+  for (const p of podcasts) if (p.image) keep.add(imageFile(p.image));
 
   const feed = {
-    generated_at: new Date(now).toISOString(),
+    generated_at: stamp,
+    music_updated_at: musicUpdatedAt,
+    podcasts_updated_at: podcastsUpdatedAt,
     window_days: WINDOW_DAYS,
-    plays: ranked.plays,
-    artists,
-    tracks,
-    genres: ranked.genres,
+    plays: music.plays,
+    artists: music.artists,
+    tracks: music.tracks,
+    genres: music.genres,
     podcasts,
   };
   writeFileSync(out, `${JSON.stringify(feed, null, 2)}\n`);
