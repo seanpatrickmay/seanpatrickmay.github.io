@@ -20,11 +20,13 @@ if [ ! -d "$REPO/.git" ]; then
   git clone --quiet "$REMOTE" "$REPO"
 fi
 git -C "$REPO" config user.email "sean.may101@gmail.com"
+git -C "$REPO" config user.name >/dev/null || git -C "$REPO" config user.name "seanpatrickmay"
 
-# launchd's PATH has no node (it comes from mise here): record the real binary.
+# launchd's PATH has no node when it comes from mise: record the real binary.
 NODE_BIN="$(mise which node 2>/dev/null || command -v node)"
 if [ ! -f "$ROOT/env" ]; then
-  echo "Missing $ROOT/env (JELLYFIN_API_KEY=..., ABS_TOKEN=...): create it, then re-run." >&2
+  echo "Missing $ROOT/env (JELLYFIN_API_KEY=..., ABS_TOKEN=..., and JELLYFIN_URL/ABS_URL" >&2
+  echo "when a server is not on localhost): create it, then re-run." >&2
   exit 1
 fi
 grep -v '^NODE=' "$ROOT/env" > "$ROOT/env.tmp"
@@ -34,8 +36,8 @@ chmod 600 "$ROOT/env"
 
 install -m 755 "$HERE/refresh.sh" "$ROOT/refresh.sh"
 
-# 08:47 and 20:47. A run missed while the Mac sleeps fires on wake, so twice a
-# day keeps a stretch of closed-lid days from leaving the page stale.
+# 08:47 and 20:47. A run missed while the Mac sleeps fires on wake; on the
+# always-on mini twice a day just halves how stale a missed run can leave it.
 cat > "$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -65,6 +67,14 @@ cat > "$PLIST" <<EOF
     <key>RunAtLoad</key>
     <false/>
 
+    <!-- A background agent in the user domain: runs with or without anyone
+         logged in at the screen (the always-on Mac mini). -->
+    <key>LimitLoadToSessionType</key>
+    <string>Background</string>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+
     <key>StandardOutPath</key>
     <string>$LOG</string>
 
@@ -83,6 +93,8 @@ cat > "$PLIST" <<EOF
 </plist>
 EOF
 
+# Older installs loaded it into the GUI domain; clear both before loading.
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
-launchctl bootstrap "gui/$(id -u)" "$PLIST"
-echo "Installed $LABEL. Run now with: launchctl kickstart gui/$(id -u)/$LABEL"
+launchctl bootout "user/$(id -u)/$LABEL" 2>/dev/null || true
+launchctl bootstrap "user/$(id -u)" "$PLIST"
+echo "Installed $LABEL. Run now with: launchctl kickstart user/$(id -u)/$LABEL"

@@ -10,9 +10,14 @@
  * Usage:
  *   node scripts/check_freshness.mjs          # exits 1 if anything is stale
  *   node scripts/check_freshness.mjs --warn   # always exits 0, still reports
+ *   node scripts/check_freshness.mjs --warn --max-age-hours 36 --inbox ~/.hq/inbox-website-stale.txt
+ *
+ * --max-age-hours overrides every feed's limit (the home-machine refresh jobs
+ * use a tight 36h). --inbox appends one line per stale feed to a file another
+ * process reads, at most once per feed per day.
  */
 
-import { readFileSync } from 'fs';
+import { appendFileSync, readFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -26,6 +31,10 @@ const FEEDS = [
   { file: 'stats.json', label: 'Garmin training', maxAgeDays: 10 },
   { file: 'hardcover.json', label: 'Hardcover reading', maxAgeDays: 10 },
   { file: 'listening.json', label: 'Listening (Jellyfin + Audiobookshelf)', maxAgeDays: 10 },
+  // The feed still refreshes podcasts while Jellyfin's machine sleeps, so its
+  // generated_at alone would hide music that stopped updating. Older files
+  // predate the field: nothing to check there.
+  { file: 'listening.json', field: 'music_updated_at', label: 'Listening music (Jellyfin)', maxAgeDays: 10, optionalField: true },
   { file: 'lke.json', label: 'Language progress', maxAgeDays: 10 },
   { file: 'wikis.json', label: 'Code wiki stats', maxAgeDays: 10 },
   { file: 'github.json', label: 'GitHub activity', maxAgeDays: 10 },
@@ -33,8 +42,21 @@ const FEEDS = [
   { file: 'letterboxd.json', label: 'Letterboxd films', maxAgeDays: 10, optional: true },
 ];
 
+function flag(name) {
+  const i = process.argv.indexOf(name);
+  return i === -1 ? null : process.argv[i + 1] ?? null;
+}
+
 const warnOnly = process.argv.includes('--warn');
 const isCI = Boolean(process.env.GITHUB_ACTIONS);
+const maxAgeHours = flag('--max-age-hours') == null ? null : Number(flag('--max-age-hours'));
+const inbox = flag('--inbox');
+if (maxAgeHours !== null && !(maxAgeHours > 0)) {
+  console.error('--max-age-hours needs a positive number');
+  process.exit(2);
+}
+const limitDays = feed => (maxAgeHours !== null ? maxAgeHours / 24 : feed.maxAgeDays);
+const limitLabel = feed => (maxAgeHours !== null ? `${maxAgeHours}h` : `${feed.maxAgeDays}d`);
 
 function ageInDays(iso) {
   const then = Date.parse(iso);
@@ -45,22 +67,25 @@ function ageInDays(iso) {
 const results = [];
 for (const feed of FEEDS) {
   const path = resolve(PUBLIC_DIR, feed.file);
+  const field = feed.field ?? 'generated_at';
   let generatedAt = null;
   let problem = null;
 
   try {
-    generatedAt = JSON.parse(readFileSync(path, 'utf8')).generated_at ?? null;
-    if (!generatedAt) problem = 'no generated_at field';
+    const data = JSON.parse(readFileSync(path, 'utf8'));
+    generatedAt = data[field] ?? null;
+    if (!generatedAt && feed.optionalField && !(field in data)) continue;
+    if (!generatedAt) problem = `no ${field} field`;
   } catch (err) {
-    if (err.code === 'ENOENT' && feed.optional) continue;
+    if (err.code === 'ENOENT' && (feed.optional || feed.optionalField)) continue;
     problem = err.code === 'ENOENT' ? 'file missing' : `unreadable (${err.message})`;
   }
 
   const age = generatedAt ? ageInDays(generatedAt) : null;
-  if (!problem && age === null) problem = `unparseable generated_at: ${generatedAt}`;
-  const stale = !problem && age > feed.maxAgeDays;
+  if (!problem && age === null) problem = `unparseable ${field}: ${generatedAt}`;
+  const stale = !problem && age > limitDays(feed);
 
-  results.push({ ...feed, generatedAt, age, problem, stale });
+  results.push({ ...feed, field, generatedAt, age, problem, stale });
 }
 
 const bad = results.filter(r => r.problem || r.stale);
@@ -72,7 +97,7 @@ for (const r of results) {
   } else {
     const mark = r.stale ? '✗' : '✓';
     const age = `${r.age.toFixed(1)}d old`;
-    const limit = r.stale ? `  (limit ${r.maxAgeDays}d)` : '';
+    const limit = r.stale ? `  (limit ${limitLabel(r)})` : '';
     console.log(`  ${mark} ${r.label.padEnd(18)} ${age.padEnd(12)} ${r.generatedAt}${limit}`);
   }
 }
@@ -84,16 +109,38 @@ if (isCI) {
     for (const r of results) {
       lines.push(r.problem
         ? `- ❌ **${r.label}** — ${r.problem}`
-        : `- ${r.stale ? '❌' : '✅'} **${r.label}** — ${r.age.toFixed(1)} days old (limit ${r.maxAgeDays})`);
+        : `- ${r.stale ? '❌' : '✅'} **${r.label}** — ${r.age.toFixed(1)} days old (limit ${limitLabel(r)})`);
     }
-    const { appendFileSync } = await import('fs');
     appendFileSync(summary, lines.join('\n') + '\n');
   }
   for (const r of bad) {
     const msg = r.problem
       ? `${r.file}: ${r.problem}`
-      : `${r.file} is ${r.age.toFixed(1)} days old (limit ${r.maxAgeDays}) — its refresh workflow is probably failing`;
+      : `${r.file} is ${r.age.toFixed(1)} days old (limit ${limitLabel(r)}) — its refresh workflow is probably failing`;
     console.log(`::${warnOnly ? 'warning' : 'error'}::${msg}`);
+  }
+}
+
+// One line per stale feed per day: the refresh jobs run this twice a day each,
+// and whoever reads the inbox needs the news, not four copies of it.
+if (inbox && bad.length) {
+  const today = new Date().toISOString().slice(0, 10);
+  let existing = '';
+  try {
+    existing = readFileSync(inbox, 'utf8');
+  } catch { /* first report */ }
+  const lines = [];
+  for (const r of bad) {
+    const key = `${today} seanpatrickmay.me stale [${r.file}${r.field === 'generated_at' ? '' : ` ${r.field}`}]`;
+    if (existing.includes(key)) continue;
+    const detail = r.problem
+      ? r.problem
+      : `last updated ${r.generatedAt}, ${Math.round(r.age * 24)}h ago (limit ${limitLabel(r)})`;
+    lines.push(`${key} ${r.label}: ${detail}`);
+  }
+  if (lines.length) {
+    appendFileSync(inbox, lines.join('\n') + '\n');
+    console.log(`\nReported ${lines.length} stale feed(s) to ${inbox}.`);
   }
 }
 
