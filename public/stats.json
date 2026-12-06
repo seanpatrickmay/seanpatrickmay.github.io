@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T06:52:36.388296Z",
+  "generated_at": "2026-12-06T14:25:49.213756Z",
   "stats": {
     "combined": {
       "weekly": {
@@ -57,9 +57,9 @@
           {
             "week_start": "2026-11-30",
             "week_end": "2026-12-06",
-            "distance_km": 36.58,
-            "time_hours": 4.21,
-            "calories_kcal": 3684.0
+            "distance_km": 46.3,
+            "time_hours": 5.06,
+            "calories_kcal": 4443.0
           }
         ]
       }
@@ -183,9 +183,9 @@
           {
             "week_start": "2026-11-30",
             "week_end": "2026-12-06",
-            "distance_km": 32.02,
-            "time_hours": 2.83,
-            "calories_kcal": 2538.0
+            "distance_km": 41.73,
+            "time_hours": 3.68,
+            "calories_kcal": 3297.0
           }
         ]
       }
