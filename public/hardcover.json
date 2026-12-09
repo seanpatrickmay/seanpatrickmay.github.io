@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T02:55:33.811Z",
+  "generated_at": "2026-12-09T00:01:36.038Z",
   "currentlyReading": [
     {
       "title": "The Gate of the Feral Gods",
@@ -11,11 +11,11 @@
       "dateRead": null,
       "published": "2021",
       "numPages": 586,
-      "progress": 0.811,
+      "progress": 0.899,
       "imageUrl": "https://assets.hardcover.app/book/446722/d1291f60-f505-4b74-836d-09d70ac5ad05.jpg",
       "bookId": "446722",
       "link": "https://hardcover.app/books/the-gate-of-the-feral-gods",
-      "lastRead": "2026-12-07T19:18:29.847Z"
+      "lastRead": "2026-12-08T07:16:29.651Z"
     },
     {
       "title": "A Game of Thrones",
@@ -116,7 +116,7 @@
       "title": "Dungeon Crawler Carl",
       "author": "Matt Dinniman",
       "rating": 4.5,
-      "avgRating": 4.33,
+      "avgRating": 4.34,
       "dateAdded": "2026-11-05T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-11-09T00:00:00.000Z",
@@ -236,7 +236,7 @@
       "title": "The Picture of Dorian Gray",
       "author": "Oscar Wilde",
       "rating": 3.5,
-      "avgRating": 4.03,
+      "avgRating": 4.02,
       "dateAdded": "2026-03-09T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-07-10T00:00:00.000Z",
@@ -1382,6 +1382,10 @@
       {
         "day": "2026-12-07",
         "pages": 24
+      },
+      {
+        "day": "2026-12-08",
+        "pages": 52
       }
     ]
   }
