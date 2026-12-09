@@ -1,131 +1,151 @@
 {
-  "generated_at": "2026-12-05T07:00:49.472Z",
+  "generated_at": "2026-12-09T08:42:55.666Z",
   "window_days": 28,
-  "plays": 15,
+  "plays": 34,
   "artists": [
     {
-      "name": "Madeon",
-      "image": "/listening/640d38425c40.jpg",
-      "plays": 1
-    },
-    {
-      "name": "Cleveland Orchestra. Christoph von Dohnányi, conductor",
+      "name": "Study Noise",
       "image": null,
+      "plays": 5
+    },
+    {
+      "name": "Stromae",
+      "image": "/listening/68b1c3717400.jpg",
+      "plays": 3
+    },
+    {
+      "name": "Zedd",
+      "image": "/listening/ad63216f261a.jpg",
+      "plays": 2
+    },
+    {
+      "name": "The Beatles",
+      "image": "/listening/1cb96a0da8c1.jpg",
       "plays": 1
     },
     {
-      "name": "Choeur de Chambre de Namur",
-      "image": "/listening/153bdd01b9e5.jpg",
+      "name": "Daft Punk",
+      "image": "/listening/d978204549f9.jpg",
       "plays": 1
     },
     {
-      "name": "Wiener Philharmoniker, Carlos Kleiber",
-      "image": null,
+      "name": "6lack;J. Cole",
+      "image": "/listening/a1df810fc14b.jpg",
       "plays": 1
     },
     {
-      "name": "Gerhard Husch, Hans Udo Muller",
-      "image": "/listening/07b4b2e25b50.jpg",
+      "name": "Snoh Aalegra",
+      "image": "/listening/914f20bc6550.jpg",
       "plays": 1
     },
     {
-      "name": "Keith Jarrett",
-      "image": "/listening/634945775c46.jpg",
+      "name": "Post Malone; Brian Lee; Louis Bell; Young Thug",
+      "image": "/listening/26d37129d6b3.jpg",
       "plays": 1
     },
     {
-      "name": "Philadelphia Orchestra - Hermann Scherchen",
-      "image": null,
+      "name": "Lauryn Hill",
+      "image": "/listening/b335212f61e2.jpg",
       "plays": 1
     },
     {
-      "name": "Samuel Barber",
-      "image": "/listening/5f5f3add25e8.jpg",
-      "plays": 1
-    },
-    {
-      "name": "Antonio Vivaldi",
-      "image": "/listening/d1b23943a7f9.jpg",
-      "plays": 1
-    },
-    {
-      "name": "Khatia Buniatishvili",
-      "image": "/listening/3b854cd5e57b.jpg",
+      "name": "Maurice Ravel",
+      "image": "/listening/55c7725857b9.jpg",
       "plays": 1
     }
   ],
   "tracks": [
     {
-      "name": "Pop Culture",
-      "artist": "Madeon",
-      "image": "/listening/3c391c02c0f1.jpg",
+      "name": "Brown Noise",
+      "artist": "Study Noise",
+      "image": null,
+      "plays": 2
+    },
+    {
+      "name": "Pink Noise",
+      "artist": "Study Noise",
+      "image": null,
+      "plays": 2
+    },
+    {
+      "name": "Alors on danse",
+      "artist": "Stromae",
+      "image": "/listening/e2f09f416d65.jpg",
       "plays": 1
     },
     {
-      "name": "Symfonie č. 9 e-moll «Z Nového světa», Op. 95: II. Largo",
-      "artist": "Cleveland Orchestra. Christoph von Dohnányi, conductor",
+      "name": "Follow You Down (feat. Bright Lights)",
+      "artist": "Zedd",
+      "image": "/listening/4217f73c5b06.jpg",
+      "plays": 1
+    },
+    {
+      "name": "La solassitude",
+      "artist": "Stromae",
+      "image": "/listening/4329c3286ea3.jpg",
+      "plays": 1
+    },
+    {
+      "name": "Here, There & Everywhere",
+      "artist": "The Beatles",
+      "image": "/listening/f00a137eb538.jpg",
+      "plays": 1
+    },
+    {
+      "name": "Clarity (feat. Foxes)",
+      "artist": "Zedd",
+      "image": "/listening/4217f73c5b06.jpg",
+      "plays": 1
+    },
+    {
+      "name": "Veridis Quo",
+      "artist": "Daft Punk",
+      "image": "/listening/f65d6610b051.jpg",
+      "plays": 1
+    },
+    {
+      "name": "40 Hz Gamma Pulse",
+      "artist": "Study Noise",
       "image": null,
       "plays": 1
     },
     {
-      "name": "Requiem in D Minor, K. 626 (Paris 1804 Version): VIII. Lacrimosa",
-      "artist": "Choeur de Chambre de Namur",
-      "image": "/listening/812c829e745f.jpg",
-      "plays": 1
-    },
-    {
-      "name": "Symphonie Nr. 4 e-Moll, Op. 98: I. Allegro non troppo",
-      "artist": "Wiener Philharmoniker, Carlos Kleiber",
-      "image": null,
-      "plays": 1
-    },
-    {
-      "name": "Der Lindenbaum",
-      "artist": "Gerhard Husch, Hans Udo Muller",
-      "image": "/listening/6baa9cd7b81e.jpg",
-      "plays": 1
-    },
-    {
-      "name": "Aria",
-      "artist": "Keith Jarrett",
-      "image": "/listening/5778ddc17fc2.jpg",
-      "plays": 1
-    },
-    {
-      "name": "IV. Adagietto (Sehr langsam)",
-      "artist": "Philadelphia Orchestra - Hermann Scherchen",
-      "image": null,
-      "plays": 1
-    },
-    {
-      "name": "Adagio for String, Op. 11",
-      "artist": "Samuel Barber",
-      "image": null,
-      "plays": 1
-    },
-    {
-      "name": "The Four Seasons: Summer: Concerto in G minor, op. 8 no. 2, RV 315: III. Presto",
-      "artist": "Antonio Vivaldi",
-      "image": "/listening/620f3b839ecb.jpg",
-      "plays": 1
-    },
-    {
-      "name": "Piano Concerto No. 2 in C Minor, Op. 18: I. Moderato",
-      "artist": "Khatia Buniatishvili",
-      "image": "/listening/127bb9a61fca.jpg",
+      "name": "Pretty Little Fears",
+      "artist": "6lack;J. Cole",
+      "image": "/listening/9cec1661ce7c.jpg",
       "plays": 1
     }
   ],
   "genres": [
     {
       "name": "classical",
-      "plays": 9,
-      "share": 90
+      "plays": 11,
+      "share": 37
+    },
+    {
+      "name": "noise",
+      "plays": 5,
+      "share": 17
+    },
+    {
+      "name": "r&b",
+      "plays": 4,
+      "share": 13
+    },
+    {
+      "name": "electro house",
+      "plays": 2,
+      "share": 7
     },
     {
       "name": "rock",
+      "plays": 2,
+      "share": 7
+    },
+    {
+      "name": "french pop",
       "plays": 1,
-      "share": 10
+      "share": 3
     }
   ],
   "podcasts": [
