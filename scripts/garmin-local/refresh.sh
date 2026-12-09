@@ -16,11 +16,24 @@ set -euo pipefail
 ROOT="$HOME/.local/share/garmin-refresh"
 REPO="$ROOT/repo"
 PY="$ROOT/venv/bin/python3"
+NODE="${NODE:-$(command -v node || true)}"
 
+# Desktop notification on failure where there is a desktop; on a headless
+# machine osascript just fails quietly.
 notify() {
   osascript -e "display notification \"$1\" with title \"Garmin refresh\"" >/dev/null 2>&1 || true
 }
-trap 'rc=$?; [ "$rc" -eq 0 ] || notify "Failed (exit $rc) - see ~/Library/Logs/garmin-refresh.log"' EXIT
+
+# After every run, pass or fail, check what is actually on main: a feed more
+# than 36h old gets a line in the HQ inbox (only where ~/.hq exists, i.e. the
+# Mac mini). Covers every feed, the CI ones included.
+HQ_INBOX="${HQ_INBOX:-$HOME/.hq/inbox-website-stale.txt}"
+report_staleness() {
+  [ -d "$(dirname "$HQ_INBOX")" ] && [ -n "${NODE:-}" ] || return 0
+  git -C "$REPO" reset --quiet --hard origin/main 2>/dev/null || true
+  "$NODE" "$REPO/scripts/check_freshness.mjs" --warn --max-age-hours 36 --inbox "$HQ_INBOX" || true
+}
+trap 'rc=$?; [ "$rc" -eq 0 ] || notify "Failed (exit $rc) - see ~/Library/Logs/garmin-refresh.log"; report_staleness' EXIT
 
 echo "=== $(date '+%Y-%m-%d %H:%M:%S %Z')"
 cd "$REPO"
