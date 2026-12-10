@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T00:01:36.038Z",
+  "generated_at": "2026-12-10T04:03:57.724Z",
   "currentlyReading": [
     {
       "title": "The Gate of the Feral Gods",
@@ -11,7 +11,7 @@
       "dateRead": null,
       "published": "2021",
       "numPages": 586,
-      "progress": 0.899,
+      "progress": 0.92,
       "imageUrl": "https://assets.hardcover.app/book/446722/d1291f60-f505-4b74-836d-09d70ac5ad05.jpg",
       "bookId": "446722",
       "link": "https://hardcover.app/books/the-gate-of-the-feral-gods",
@@ -191,7 +191,7 @@
       "title": "A Clockwork Orange",
       "author": "Anthony Burgess",
       "rating": 4.5,
-      "avgRating": 3.98,
+      "avgRating": 3.99,
       "dateAdded": "2026-11-05T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-09-14T00:00:00.000Z",
@@ -236,7 +236,7 @@
       "title": "The Picture of Dorian Gray",
       "author": "Oscar Wilde",
       "rating": 3.5,
-      "avgRating": 4.02,
+      "avgRating": 4.03,
       "dateAdded": "2026-03-09T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-07-10T00:00:00.000Z",
@@ -1385,7 +1385,11 @@
       },
       {
         "day": "2026-12-08",
-        "pages": 52
+        "pages": 64
+      },
+      {
+        "day": "2026-12-09",
+        "pages": 0
       }
     ]
   }
