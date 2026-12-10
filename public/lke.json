@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-09T08:44:04.369Z",
+  "generated_at": "2026-12-10T04:33:53.134Z",
   "v": 1,
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "languages": [
     {
       "code": "fr",
@@ -14,8 +14,8 @@
         "stage": "A1"
       },
       "items_total": 389,
-      "items_known": 4,
-      "last_step_on": "2026-12-08"
+      "items_known": 7,
+      "last_step_on": "2026-12-10"
     },
     {
       "code": "zh",
@@ -29,7 +29,7 @@
       },
       "items_total": 363,
       "items_known": 5,
-      "last_step_on": "2026-12-09"
+      "last_step_on": "2026-12-10"
     },
     {
       "code": "de",
@@ -43,7 +43,7 @@
       },
       "items_total": 390,
       "items_known": 2,
-      "last_step_on": "2026-12-08"
+      "last_step_on": "2026-12-09"
     },
     {
       "code": "es",
@@ -56,8 +56,8 @@
         "stage": "A1"
       },
       "items_total": 375,
-      "items_known": 6,
-      "last_step_on": "2026-12-07"
+      "items_known": 9,
+      "last_step_on": "2026-12-09"
     }
   ]
 }
