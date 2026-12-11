@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T04:03:57.724Z",
+  "generated_at": "2026-12-11T06:32:47.119Z",
   "currentlyReading": [
     {
       "title": "The Gate of the Feral Gods",
@@ -11,11 +11,11 @@
       "dateRead": null,
       "published": "2021",
       "numPages": 586,
-      "progress": 0.92,
+      "progress": 0.93,
       "imageUrl": "https://assets.hardcover.app/book/446722/d1291f60-f505-4b74-836d-09d70ac5ad05.jpg",
       "bookId": "446722",
       "link": "https://hardcover.app/books/the-gate-of-the-feral-gods",
-      "lastRead": "2026-12-08T07:16:29.651Z"
+      "lastRead": "2026-12-10T06:09:08.291Z"
     },
     {
       "title": "A Game of Thrones",
@@ -206,7 +206,7 @@
       "title": "Lonesome Dove",
       "author": "Larry McMurtry",
       "rating": 4,
-      "avgRating": 4.65,
+      "avgRating": 4.64,
       "dateAdded": "2026-04-27T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-08-25T00:00:00.000Z",
@@ -1389,6 +1389,14 @@
       },
       {
         "day": "2026-12-09",
+        "pages": 3
+      },
+      {
+        "day": "2026-12-10",
+        "pages": 3
+      },
+      {
+        "day": "2026-12-11",
         "pages": 0
       }
     ]
