@@ -1,22 +1,6 @@
 {
-  "generated_at": "2026-12-11T06:32:47.119Z",
+  "generated_at": "2026-12-12T06:29:57.692Z",
   "currentlyReading": [
-    {
-      "title": "The Gate of the Feral Gods",
-      "author": "Matt Dinniman",
-      "rating": 0,
-      "avgRating": 4.42,
-      "dateAdded": "2026-11-14T00:00:00.000Z",
-      "dateStarted": "2026-11-14T00:00:00.000Z",
-      "dateRead": null,
-      "published": "2021",
-      "numPages": 586,
-      "progress": 0.93,
-      "imageUrl": "https://assets.hardcover.app/book/446722/d1291f60-f505-4b74-836d-09d70ac5ad05.jpg",
-      "bookId": "446722",
-      "link": "https://hardcover.app/books/the-gate-of-the-feral-gods",
-      "lastRead": "2026-12-10T06:09:08.291Z"
-    },
     {
       "title": "A Game of Thrones",
       "author": "George R.R. Martin",
@@ -68,6 +52,21 @@
   ],
   "recentlyRead": [
     {
+      "title": "The Gate of the Feral Gods",
+      "author": "Matt Dinniman",
+      "rating": 4,
+      "avgRating": 4.42,
+      "dateAdded": "2026-11-14T00:00:00.000Z",
+      "dateStarted": "2026-11-14T00:00:00.000Z",
+      "dateRead": "2026-12-11T00:00:00.000Z",
+      "published": "2021",
+      "numPages": 586,
+      "progress": null,
+      "imageUrl": "https://assets.hardcover.app/book/446722/d1291f60-f505-4b74-836d-09d70ac5ad05.jpg",
+      "bookId": "446722",
+      "link": "https://hardcover.app/books/the-gate-of-the-feral-gods"
+    },
+    {
       "title": "The Dungeon Anarchist's Cookbook",
       "author": "Matt Dinniman",
       "rating": 4,
@@ -86,7 +85,7 @@
       "title": "Post Office",
       "author": "Charles Bukowski",
       "rating": 4,
-      "avgRating": 3.84,
+      "avgRating": 3.85,
       "dateAdded": "2026-12-02T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-11-13T00:00:00.000Z",
@@ -231,26 +230,11 @@
       "imageUrl": "https://assets.hardcover.app/editions/17211389/ac771e09-7e23-4e94-835f-a99fca630ffe.jpg",
       "bookId": "379631",
       "link": "https://hardcover.app/books/the-two-towers"
-    },
-    {
-      "title": "The Picture of Dorian Gray",
-      "author": "Oscar Wilde",
-      "rating": 3.5,
-      "avgRating": 4.03,
-      "dateAdded": "2026-03-09T00:00:00.000Z",
-      "dateStarted": null,
-      "dateRead": "2026-07-10T00:00:00.000Z",
-      "published": "1890",
-      "numPages": 252,
-      "progress": null,
-      "imageUrl": "https://assets.hardcover.app/external_data/40667448/2dde071cd788d325974d7ad4f5179c5df053c465.jpeg",
-      "bookId": "436692",
-      "link": "https://hardcover.app/books/the-picture-of-dorian-gray"
     }
   ],
-  "totalPages": 10223,
-  "yearPagesRead": 8555,
-  "yearBooksRead": 20,
+  "totalPages": 10809,
+  "yearPagesRead": 9141,
+  "yearBooksRead": 21,
   "profileUrl": "https://hardcover.app/@seanmay",
   "activity": {
     "start": "2026-03-01",
@@ -1397,6 +1381,10 @@
       },
       {
         "day": "2026-12-11",
+        "pages": 41
+      },
+      {
+        "day": "2026-12-12",
         "pages": 0
       }
     ]
