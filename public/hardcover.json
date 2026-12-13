@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-12T06:29:57.692Z",
+  "generated_at": "2026-12-13T05:10:41.201Z",
   "currentlyReading": [
     {
       "title": "A Game of Thrones",
       "author": "George R.R. Martin",
       "rating": 0,
-      "avgRating": 4.42,
+      "avgRating": 4.43,
       "dateAdded": "2026-03-07T00:00:00.000Z",
       "dateStarted": "2026-11-05T00:00:00.000Z",
       "dateRead": null,
@@ -205,7 +205,7 @@
       "title": "Lonesome Dove",
       "author": "Larry McMurtry",
       "rating": 4,
-      "avgRating": 4.64,
+      "avgRating": 4.65,
       "dateAdded": "2026-04-27T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-08-25T00:00:00.000Z",
@@ -1385,6 +1385,10 @@
       },
       {
         "day": "2026-12-12",
+        "pages": 0
+      },
+      {
+        "day": "2026-12-13",
         "pages": 0
       }
     ]
