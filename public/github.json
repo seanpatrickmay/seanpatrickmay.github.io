@@ -1,15 +1,8 @@
 {
-  "generated_at": "2026-12-12T06:44:17.787Z",
-  "from": "2025-12-07",
-  "to": "2026-12-12",
+  "generated_at": "2026-12-13T05:21:57.065Z",
+  "from": "2025-12-14",
+  "to": "2026-12-13",
   "days": [
-    6,
-    0,
-    0,
-    1,
-    0,
-    0,
-    0,
     0,
     0,
     0,
@@ -373,16 +366,17 @@
     426,
     124,
     1032,
-    35
+    252,
+    16
   ],
-  "total": 8264,
-  "private_count": 4438,
-  "commits": 2634,
+  "total": 8497,
+  "private_count": 4669,
+  "commits": 2636,
   "pull_requests": 611,
   "reviews": 7,
-  "active_days": 155,
-  "longest_streak": 75,
-  "current_streak": 75,
+  "active_days": 154,
+  "longest_streak": 76,
+  "current_streak": 76,
   "busiest_day": {
     "date": "2026-12-11",
     "count": 1032
