@@ -1,6 +1,54 @@
 {
-  "generated_at": "2026-12-14T04:21:09.330Z",
+  "generated_at": "2026-12-15T10:45:47.950Z",
   "currentlyReading": [
+    {
+      "title": "The Butcher's Masquerade",
+      "author": "Matt Dinniman",
+      "rating": 0,
+      "avgRating": 4.55,
+      "dateAdded": "2026-12-15T00:00:00.000Z",
+      "dateStarted": "2026-12-15T00:00:00.000Z",
+      "dateRead": null,
+      "published": "2022",
+      "numPages": 732,
+      "progress": 0.32,
+      "imageUrl": "https://assets.hardcover.app/editions/31335056/7475815618844706.jpg",
+      "bookId": "637867",
+      "link": "https://hardcover.app/books/the-butchers-masquerade",
+      "lastRead": "2026-12-15T07:24:44.385Z"
+    },
+    {
+      "title": "The Feast of the Goat",
+      "author": "Mario Vargas Llosa",
+      "rating": 0,
+      "avgRating": 4.22,
+      "dateAdded": "2026-12-15T00:00:00.000Z",
+      "dateStarted": "2026-12-15T00:00:00.000Z",
+      "dateRead": null,
+      "published": "2000",
+      "numPages": 480,
+      "progress": 0.021,
+      "imageUrl": "https://assets.hardcover.app/edition/14773418/673829f37c916e21ddf156d30060ce2e752e9e22.jpeg",
+      "bookId": "435664",
+      "link": "https://hardcover.app/books/the-feast-of-the-goat",
+      "lastRead": null
+    },
+    {
+      "title": "The Help",
+      "author": "Kathryn Stockett",
+      "rating": 0,
+      "avgRating": 4.22,
+      "dateAdded": "2026-03-09T00:00:00.000Z",
+      "dateStarted": "2026-12-14T00:00:00.000Z",
+      "dateRead": null,
+      "published": "2009",
+      "numPages": 466,
+      "progress": 0.071,
+      "imageUrl": "https://assets.hardcover.app/edition/18985282/596c746e-35ef-455c-8caa-e2e49dd9b4ba.jpg",
+      "bookId": "373226",
+      "link": "https://hardcover.app/books/the-help",
+      "lastRead": null
+    },
     {
       "title": "A Game of Thrones",
       "author": "George R.R. Martin",
@@ -1390,6 +1438,14 @@
       {
         "day": "2026-12-13",
         "pages": 0
+      },
+      {
+        "day": "2026-12-14",
+        "pages": 0
+      },
+      {
+        "day": "2026-12-15",
+        "pages": 234
       }
     ]
   }
