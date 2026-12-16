@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:45:47.950Z",
+  "generated_at": "2026-12-16T06:29:12.325Z",
   "currentlyReading": [
     {
       "title": "The Butcher's Masquerade",
@@ -11,7 +11,7 @@
       "dateRead": null,
       "published": "2022",
       "numPages": 732,
-      "progress": 0.32,
+      "progress": 0.52,
       "imageUrl": "https://assets.hardcover.app/editions/31335056/7475815618844706.jpg",
       "bookId": "637867",
       "link": "https://hardcover.app/books/the-butchers-masquerade",
@@ -1445,7 +1445,11 @@
       },
       {
         "day": "2026-12-15",
-        "pages": 234
+        "pages": 381
+      },
+      {
+        "day": "2026-12-16",
+        "pages": 0
       }
     ]
   }
