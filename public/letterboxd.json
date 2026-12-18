@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T18:29:42.564Z",
+  "generated_at": "2026-12-18T18:10:21.847Z",
   "profileUrl": "https://letterboxd.com/seanpatrickmay/",
   "recentlyWatched": [
     {
@@ -99,6 +99,18 @@
       "tmdbId": "687163"
     },
     {
+      "title": "Marty Supreme",
+      "year": "2025",
+      "rating": 4.5,
+      "liked": false,
+      "rewatch": false,
+      "watchedDate": "2026-01-23",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/9/7/4/9/9/1197499-marty-supreme-0-150-0-225-crop.jpg?v=b14a26bb43",
+      "link": "https://letterboxd.com/seanpatrickmay/film/marty-supreme/",
+      "filmLink": "https://letterboxd.com/film/marty-supreme/",
+      "tmdbId": "1317288"
+    },
+    {
       "title": "Bugonia",
       "year": "2025",
       "rating": 3.5,
@@ -112,15 +124,15 @@
     }
   ],
   "year": {
-    "films": 9,
+    "films": 10,
     "rewatches": 0,
     "liked": 0,
-    "avgRating": 3.67,
+    "avgRating": 3.75,
     "months": [
       {
         "month": "2026-01",
         "label": "Jan",
-        "films": 1
+        "films": 2
       },
       {
         "month": "2026-02",
@@ -306,6 +318,22 @@
       "link": "https://letterboxd.com/seanpatrickmay/film/project-hail-mary/",
       "filmLink": "https://letterboxd.com/film/project-hail-mary/",
       "tmdbId": "687163",
+      "review": null,
+      "spoilers": false
+    },
+    {
+      "key": "marty-supreme",
+      "title": "Marty Supreme",
+      "year": "2025",
+      "rating": 4.5,
+      "liked": false,
+      "rewatch": false,
+      "watchedDate": "2026-01-23",
+      "loggedAt": "2026-12-18T05:35:29.000Z",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/9/7/4/9/9/1197499-marty-supreme-0-150-0-225-crop.jpg?v=b14a26bb43",
+      "link": "https://letterboxd.com/seanpatrickmay/film/marty-supreme/",
+      "filmLink": "https://letterboxd.com/film/marty-supreme/",
+      "tmdbId": "1317288",
       "review": null,
       "spoilers": false
     },
