@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T18:20:39.652Z",
+  "generated_at": "2026-12-18T18:03:32.974Z",
   "currentlyReading": [
     {
       "title": "The Butcher's Masquerade",
@@ -11,11 +11,11 @@
       "dateRead": null,
       "published": "2022",
       "numPages": 732,
-      "progress": 0.52,
+      "progress": 0.24,
       "imageUrl": "https://assets.hardcover.app/editions/31335056/7475815618844706.jpg",
       "bookId": "637867",
       "link": "https://hardcover.app/books/the-butchers-masquerade",
-      "lastRead": "2026-12-15T07:24:44.385Z"
+      "lastRead": "2026-12-17T21:38:40.589Z"
     },
     {
       "title": "The Feast of the Goat",
@@ -37,7 +37,7 @@
       "title": "The Help",
       "author": "Kathryn Stockett",
       "rating": 0,
-      "avgRating": 4.22,
+      "avgRating": 4.23,
       "dateAdded": "2026-03-09T00:00:00.000Z",
       "dateStarted": "2026-12-14T00:00:00.000Z",
       "dateRead": null,
@@ -69,7 +69,7 @@
       "title": "Les Misérables",
       "author": "Victor Hugo",
       "rating": 0,
-      "avgRating": 4.25,
+      "avgRating": 4.24,
       "dateAdded": "2026-11-05T00:00:00.000Z",
       "dateStarted": "2026-09-13T00:00:00.000Z",
       "dateRead": null,
@@ -133,7 +133,7 @@
       "title": "Post Office",
       "author": "Charles Bukowski",
       "rating": 4,
-      "avgRating": 3.84,
+      "avgRating": 3.85,
       "dateAdded": "2026-12-02T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-11-13T00:00:00.000Z",
@@ -1453,6 +1453,10 @@
       },
       {
         "day": "2026-12-17",
+        "pages": 0
+      },
+      {
+        "day": "2026-12-18",
         "pages": 0
       }
     ]
