@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-18T18:22:39.055Z",
+  "generated_at": "2026-12-19T17:52:42.203Z",
   "v": 1,
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "languages": [
     {
       "code": "fr",
@@ -29,7 +29,7 @@
       },
       "items_total": 363,
       "items_known": 7,
-      "last_step_on": "2026-12-16"
+      "last_step_on": "2026-12-18"
     },
     {
       "code": "de",
@@ -57,7 +57,7 @@
       },
       "items_total": 375,
       "items_known": 11,
-      "last_step_on": "2026-12-17"
+      "last_step_on": "2026-12-18"
     }
   ]
 }
