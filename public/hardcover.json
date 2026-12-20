@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T17:34:06.917Z",
+  "generated_at": "2026-12-20T17:42:01.665Z",
   "currentlyReading": [
     {
       "title": "The Butcher's Masquerade",
@@ -21,7 +21,7 @@
       "title": "The Feast of the Goat",
       "author": "Mario Vargas Llosa",
       "rating": 0,
-      "avgRating": 4.22,
+      "avgRating": 4.23,
       "dateAdded": "2026-12-15T00:00:00.000Z",
       "dateStarted": "2026-12-15T00:00:00.000Z",
       "dateRead": null,
@@ -37,7 +37,7 @@
       "title": "The Help",
       "author": "Kathryn Stockett",
       "rating": 0,
-      "avgRating": 4.23,
+      "avgRating": 4.22,
       "dateAdded": "2026-03-09T00:00:00.000Z",
       "dateStarted": "2026-12-14T00:00:00.000Z",
       "dateRead": null,
@@ -133,7 +133,7 @@
       "title": "Post Office",
       "author": "Charles Bukowski",
       "rating": 4,
-      "avgRating": 3.85,
+      "avgRating": 3.84,
       "dateAdded": "2026-12-02T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-11-13T00:00:00.000Z",
@@ -1462,6 +1462,10 @@
       {
         "day": "2026-12-19",
         "pages": 7
+      },
+      {
+        "day": "2026-12-20",
+        "pages": 0
       }
     ]
   }
