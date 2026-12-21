@@ -17,6 +17,7 @@ import Pinboard from '@/components/Pinboard';
 import Board from '@/components/projects/Board';
 import GitHubActivityCard from '@/components/GitHubActivityCard';
 import { assertValidBoard, boardProps } from '@/lib/board';
+import { CONTACT_EMAIL, CONTACT_MAILTO } from '@/lib/contact';
 
 const projects = validateProjects(rawProjects) ? rawProjects : [];
 
@@ -90,8 +91,8 @@ export async function getStaticProps() {
 const links = {
   github: 'https://github.com/seanpatrickmay',
   linkedin: 'https://linkedin.com/in/seanpatrickmay',
-  email: 'mailto:maypatricksean@gmail.com',
-  emailDisplay: 'maypatricksean@gmail.com',
+  email: CONTACT_MAILTO,
+  emailDisplay: CONTACT_EMAIL,
   website: 'https://seanpatrickmay.me',
 };
 

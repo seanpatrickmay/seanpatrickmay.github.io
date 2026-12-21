@@ -104,7 +104,8 @@ body { @apply min-h-screen bg-gradient-to-b from-white via-slate-50/80 to-stone-
   @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium transition;
   @apply border-line bg-paper text-ink-muted hover:border-accent hover:text-accent;
 }
-.chip[aria-pressed='true'] {
+.chip[aria-pressed='true'],
+.chip[aria-current='page'] {
   @apply border-ink bg-ink text-paper hover:border-ink hover:text-paper;
 }
 }
