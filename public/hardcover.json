@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:42:01.665Z",
+  "generated_at": "2026-12-21T21:38:17.517Z",
   "currentlyReading": [
     {
       "title": "The Butcher's Masquerade",
@@ -21,7 +21,7 @@
       "title": "The Feast of the Goat",
       "author": "Mario Vargas Llosa",
       "rating": 0,
-      "avgRating": 4.23,
+      "avgRating": 4.21,
       "dateAdded": "2026-12-15T00:00:00.000Z",
       "dateStarted": "2026-12-15T00:00:00.000Z",
       "dateRead": null,
@@ -163,7 +163,7 @@
       "title": "Dungeon Crawler Carl",
       "author": "Matt Dinniman",
       "rating": 4.5,
-      "avgRating": 4.33,
+      "avgRating": 4.34,
       "dateAdded": "2026-11-05T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-11-09T00:00:00.000Z",
@@ -193,7 +193,7 @@
       "title": "Blood Meridian: Or the Evening Redness in the West",
       "author": "Cormac McCarthy",
       "rating": 3.5,
-      "avgRating": 4.04,
+      "avgRating": 4.03,
       "dateAdded": "2026-03-07T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-09-29T00:00:00.000Z",
@@ -1465,6 +1465,10 @@
       },
       {
         "day": "2026-12-20",
+        "pages": 0
+      },
+      {
+        "day": "2026-12-21",
         "pages": 0
       }
     ]
