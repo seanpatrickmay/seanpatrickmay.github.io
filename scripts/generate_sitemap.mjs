@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import { FILE_ROUTES } from '../lib/fileRoutes.mjs';
 
 const ROOT = process.cwd();
 const PAGES_DIR = path.join(ROOT, 'pages');
@@ -63,9 +64,11 @@ function projectSlugs() {
 }
 
 // trailingSlash: true in next.config, so every URL needs one to match what
-// the export actually serves — otherwise each entry is a redirect.
-function withTrailingSlash(route) {
+// the export actually serves — otherwise each entry is a redirect. Pages
+// moved to an exact file (FILE_ROUTES) are listed at that file.
+function publicUrl(route) {
   if (route === '/') return '/';
+  if (FILE_ROUTES[route]) return FILE_ROUTES[route];
   return route.endsWith('/') ? route : `${route}/`;
 }
 
@@ -77,7 +80,7 @@ export function buildRoutes() {
   const dynamic = projectSlugs().map(slug => `/projects/${slug}`);
 
   return [...new Set([...staticRoutes, ...dynamic])]
-    .map(withTrailingSlash)
+    .map(publicUrl)
     .sort((a, b) => {
       // Shallow before deep, then alphabetical — stable output, clean diffs.
       const depth = route => route.split('/').filter(Boolean).length;

@@ -7,6 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/clean.mjs --out --next-prod && node scripts/generate_sitemap.mjs",
     "build": "next build",
+    "postbuild": "node scripts/export_file_routes.mjs",
     "start": "npm run preview",
     "preview": "npx serve out -l 4321",
     "clean": "node scripts/clean.mjs --all",
