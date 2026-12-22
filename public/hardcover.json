@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T21:38:17.517Z",
+  "generated_at": "2026-12-22T19:53:07.856Z",
   "currentlyReading": [
     {
       "title": "The Butcher's Masquerade",
@@ -11,11 +11,11 @@
       "dateRead": null,
       "published": "2022",
       "numPages": 732,
-      "progress": 0.26,
+      "progress": 0.27,
       "imageUrl": "https://assets.hardcover.app/editions/31335056/7475815618844706.jpg",
       "bookId": "637867",
       "link": "https://hardcover.app/books/the-butchers-masquerade",
-      "lastRead": "2026-12-19T07:23:29.206Z"
+      "lastRead": "2026-12-22T07:19:01.347Z"
     },
     {
       "title": "The Feast of the Goat",
@@ -103,7 +103,7 @@
       "title": "The Gate of the Feral Gods",
       "author": "Matt Dinniman",
       "rating": 4,
-      "avgRating": 4.42,
+      "avgRating": 4.41,
       "dateAdded": "2026-11-14T00:00:00.000Z",
       "dateStarted": "2026-11-14T00:00:00.000Z",
       "dateRead": "2026-12-11T00:00:00.000Z",
@@ -1465,11 +1465,15 @@
       },
       {
         "day": "2026-12-20",
-        "pages": 0
+        "pages": 3
       },
       {
         "day": "2026-12-21",
-        "pages": 0
+        "pages": 3
+      },
+      {
+        "day": "2026-12-22",
+        "pages": 3
       }
     ]
   }
