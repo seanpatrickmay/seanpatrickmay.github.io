@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T19:53:07.856Z",
+  "generated_at": "2026-12-23T19:33:06.202Z",
   "currentlyReading": [
     {
       "title": "The Butcher's Masquerade",
@@ -11,11 +11,11 @@
       "dateRead": null,
       "published": "2022",
       "numPages": 732,
-      "progress": 0.27,
+      "progress": null,
       "imageUrl": "https://assets.hardcover.app/editions/31335056/7475815618844706.jpg",
       "bookId": "637867",
       "link": "https://hardcover.app/books/the-butchers-masquerade",
-      "lastRead": "2026-12-22T07:19:01.347Z"
+      "lastRead": "2026-12-23T18:10:31.312Z"
     },
     {
       "title": "The Feast of the Goat",
@@ -103,7 +103,7 @@
       "title": "The Gate of the Feral Gods",
       "author": "Matt Dinniman",
       "rating": 4,
-      "avgRating": 4.41,
+      "avgRating": 4.42,
       "dateAdded": "2026-11-14T00:00:00.000Z",
       "dateStarted": "2026-11-14T00:00:00.000Z",
       "dateRead": "2026-12-11T00:00:00.000Z",
@@ -163,7 +163,7 @@
       "title": "Dungeon Crawler Carl",
       "author": "Matt Dinniman",
       "rating": 4.5,
-      "avgRating": 4.34,
+      "avgRating": 4.33,
       "dateAdded": "2026-11-05T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-11-09T00:00:00.000Z",
@@ -193,7 +193,7 @@
       "title": "Blood Meridian: Or the Evening Redness in the West",
       "author": "Cormac McCarthy",
       "rating": 3.5,
-      "avgRating": 4.03,
+      "avgRating": 4.04,
       "dateAdded": "2026-03-07T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-09-29T00:00:00.000Z",
@@ -1474,6 +1474,10 @@
       {
         "day": "2026-12-22",
         "pages": 3
+      },
+      {
+        "day": "2026-12-23",
+        "pages": 0
       }
     ]
   }
