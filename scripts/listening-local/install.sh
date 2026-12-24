@@ -34,8 +34,21 @@ chmod 600 "$ROOT/env"
 
 install -m 755 "$HERE/refresh.sh" "$ROOT/refresh.sh"
 
-# 08:47 and 20:47. A run missed while the Mac sleeps fires on wake, so twice a
-# day keeps a stretch of closed-lid days from leaving the page stale.
+# The mini has no GUI session for this user, so its agents live in the user
+# domain, and launchd there only takes agents limited to the Background
+# session (without it, bootstrap fails with "5: Input/output error").
+# A laptop with someone logged in uses gui and needs neither key.
+DOMAIN="gui/$(id -u)"
+SESSION_KEYS=""
+if ! launchctl print "$DOMAIN" >/dev/null 2>&1; then
+  DOMAIN="user/$(id -u)"
+  SESSION_KEYS="<key>LimitLoadToSessionType</key><string>Background</string><key>ProcessType</key><string>Background</string>"
+fi
+
+# Every 12 hours. StartInterval, not StartCalendarInterval: on the mini
+# (always on, no GUI login) launchd never fires calendar triggers. These jobs
+# ran once, by hand, then not again for four days, while interval jobs
+# beside them kept running.
 cat > "$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -50,20 +63,13 @@ cat > "$PLIST" <<EOF
         <string>$ROOT/refresh.sh</string>
     </array>
 
-    <key>StartCalendarInterval</key>
-    <array>
-        <dict>
-            <key>Hour</key><integer>8</integer>
-            <key>Minute</key><integer>47</integer>
-        </dict>
-        <dict>
-            <key>Hour</key><integer>20</integer>
-            <key>Minute</key><integer>47</integer>
-        </dict>
-    </array>
+    <key>StartInterval</key>
+    <integer>43200</integer>
 
     <key>RunAtLoad</key>
     <false/>
+
+    $SESSION_KEYS
 
     <key>StandardOutPath</key>
     <string>$LOG</string>
@@ -83,6 +89,6 @@ cat > "$PLIST" <<EOF
 </plist>
 EOF
 
-launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
-launchctl bootstrap "gui/$(id -u)" "$PLIST"
-echo "Installed $LABEL. Run now with: launchctl kickstart gui/$(id -u)/$LABEL"
+launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null || true
+launchctl bootstrap "$DOMAIN" "$PLIST"
+echo "Installed $LABEL in $DOMAIN. Run now with: launchctl kickstart $DOMAIN/$LABEL"
