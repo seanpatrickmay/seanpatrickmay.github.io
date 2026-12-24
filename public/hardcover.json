@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T19:33:06.202Z",
+  "generated_at": "2026-12-24T19:29:06.995Z",
   "currentlyReading": [
     {
       "title": "The Butcher's Masquerade",
@@ -11,11 +11,11 @@
       "dateRead": null,
       "published": "2022",
       "numPages": 732,
-      "progress": null,
+      "progress": 0.28,
       "imageUrl": "https://assets.hardcover.app/editions/31335056/7475815618844706.jpg",
       "bookId": "637867",
       "link": "https://hardcover.app/books/the-butchers-masquerade",
-      "lastRead": "2026-12-23T18:10:31.312Z"
+      "lastRead": "2026-12-24T09:06:30.828Z"
     },
     {
       "title": "The Feast of the Goat",
@@ -118,7 +118,7 @@
       "title": "The Dungeon Anarchist's Cookbook",
       "author": "Matt Dinniman",
       "rating": 4,
-      "avgRating": 4.28,
+      "avgRating": 4.27,
       "dateAdded": "2026-11-11T00:00:00.000Z",
       "dateStarted": "2026-11-10T00:00:00.000Z",
       "dateRead": "2026-11-14T00:00:00.000Z",
@@ -148,7 +148,7 @@
       "title": "Carl's Doomsday Scenario",
       "author": "Matt Dinniman",
       "rating": 4.5,
-      "avgRating": 4.36,
+      "avgRating": 4.37,
       "dateAdded": "2026-11-07T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-11-10T00:00:00.000Z",
@@ -1478,6 +1478,10 @@
       {
         "day": "2026-12-23",
         "pages": 0
+      },
+      {
+        "day": "2026-12-24",
+        "pages": 205
       }
     ]
   }
