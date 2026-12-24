@@ -32,6 +32,7 @@ echo "NODE=$NODE_BIN" >> "$ROOT/env.tmp"
 mv "$ROOT/env.tmp" "$ROOT/env"
 chmod 600 "$ROOT/env"
 
+install -m 755 "$HERE/history-sync.sh" "$ROOT/history-sync.sh"
 install -m 755 "$HERE/refresh.sh" "$ROOT/refresh.sh"
 
 # The mini has no GUI session for this user, so its agents live in the user

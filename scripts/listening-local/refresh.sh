@@ -19,6 +19,11 @@ notify() {
 trap 'rc=$?; [ "$rc" -eq 0 ] || notify "Failed (exit $rc) - see ~/Library/Logs/listening-refresh.log"' EXIT
 
 echo "=== $(date '+%Y-%m-%d %H:%M:%S %Z')"
+
+# A separate job on the same timer. It runs before the credentials below are loaded, and a failure is reported
+# here but does not stop the feed refresh.
+"$ROOT/history-sync.sh" || notify "History sync failed (exit $?) - see ~/Library/Logs/listening-refresh.log"
+
 set -a
 # shellcheck disable=SC1091
 . "$ROOT/env"
