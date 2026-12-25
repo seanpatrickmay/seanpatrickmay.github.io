@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T19:29:06.995Z",
+  "generated_at": "2026-12-25T19:16:33.626Z",
   "currentlyReading": [
     {
       "title": "The Butcher's Masquerade",
@@ -103,7 +103,7 @@
       "title": "The Gate of the Feral Gods",
       "author": "Matt Dinniman",
       "rating": 4,
-      "avgRating": 4.42,
+      "avgRating": 4.41,
       "dateAdded": "2026-11-14T00:00:00.000Z",
       "dateStarted": "2026-11-14T00:00:00.000Z",
       "dateRead": "2026-12-11T00:00:00.000Z",
@@ -268,7 +268,7 @@
       "title": "The Two Towers",
       "author": "J.R.R. Tolkien",
       "rating": 3.5,
-      "avgRating": 4.47,
+      "avgRating": 4.48,
       "dateAdded": "2026-05-12T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-07-20T00:00:00.000Z",
@@ -1482,6 +1482,10 @@
       {
         "day": "2026-12-24",
         "pages": 205
+      },
+      {
+        "day": "2026-12-25",
+        "pages": 0
       }
     ]
   }
