@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-26T18:21:18.648Z",
+  "generated_at": "2026-12-27T18:35:38.833Z",
   "v": 1,
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-27",
   "languages": [
     {
       "code": "fr",
@@ -15,7 +15,7 @@
       },
       "items_total": 389,
       "items_known": 9,
-      "last_step_on": "2026-12-22"
+      "last_step_on": "2026-12-27"
     },
     {
       "code": "zh",
@@ -29,7 +29,7 @@
       },
       "items_total": 363,
       "items_known": 7,
-      "last_step_on": "2026-12-18"
+      "last_step_on": "2026-12-27"
     },
     {
       "code": "de",
@@ -57,7 +57,7 @@
       },
       "items_total": 375,
       "items_known": 11,
-      "last_step_on": "2026-12-24"
+      "last_step_on": "2026-12-27"
     }
   ]
 }
