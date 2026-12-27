@@ -1,7 +1,19 @@
 {
-  "generated_at": "2026-12-26T18:10:01.708Z",
+  "generated_at": "2026-12-27T18:30:06.776Z",
   "profileUrl": "https://letterboxd.com/seanpatrickmay/",
   "recentlyWatched": [
+    {
+      "title": "The Hustler",
+      "year": "1961",
+      "rating": 3.5,
+      "liked": false,
+      "rewatch": false,
+      "watchedDate": "2026-12-26",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/1/7/9/51179-the-hustler-0-150-0-225-crop.jpg?v=d989cf6c7a",
+      "link": "https://letterboxd.com/seanpatrickmay/film/the-hustler/",
+      "filmLink": "https://letterboxd.com/film/the-hustler/",
+      "tmdbId": "990"
+    },
     {
       "title": "The Hunger Games",
       "year": "2012",
@@ -37,18 +49,6 @@
       "link": "https://letterboxd.com/seanpatrickmay/film/requiem-for-a-dream/",
       "filmLink": "https://letterboxd.com/film/requiem-for-a-dream/",
       "tmdbId": "641"
-    },
-    {
-      "title": "You Can See Everything",
-      "year": "2026",
-      "rating": 4,
-      "liked": false,
-      "rewatch": false,
-      "watchedDate": "2026-10-24",
-      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-150-0-225-crop.jpg?v=84f6724d74",
-      "link": "https://letterboxd.com/seanpatrickmay/film/you-can-see-everything/",
-      "filmLink": "https://letterboxd.com/film/you-can-see-everything/",
-      "tmdbId": "1765072"
     },
     {
       "title": "The Social Network",
@@ -127,7 +127,7 @@
     "films": 10,
     "rewatches": 0,
     "liked": 0,
-    "avgRating": 3.75,
+    "avgRating": 3.7,
     "months": [
       {
         "month": "2026-01",
@@ -177,7 +177,7 @@
       {
         "month": "2026-10",
         "label": "Oct",
-        "films": 2
+        "films": 1
       },
       {
         "month": "2026-11",
@@ -187,12 +187,28 @@
       {
         "month": "2026-12",
         "label": "Dec",
-        "films": 0
+        "films": 1
       }
     ]
   },
   "latestReview": null,
   "diary": [
+    {
+      "key": "the-hustler",
+      "title": "The Hustler",
+      "year": "1961",
+      "rating": 3.5,
+      "liked": false,
+      "rewatch": false,
+      "watchedDate": "2026-12-26",
+      "loggedAt": "2026-12-27T05:07:53.000Z",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/1/7/9/51179-the-hustler-0-150-0-225-crop.jpg?v=d989cf6c7a",
+      "link": "https://letterboxd.com/seanpatrickmay/film/the-hustler/",
+      "filmLink": "https://letterboxd.com/film/the-hustler/",
+      "tmdbId": "990",
+      "review": null,
+      "spoilers": false
+    },
     {
       "key": "the-hunger-games",
       "title": "The Hunger Games",
@@ -238,22 +254,6 @@
       "link": "https://letterboxd.com/seanpatrickmay/film/requiem-for-a-dream/",
       "filmLink": "https://letterboxd.com/film/requiem-for-a-dream/",
       "tmdbId": "641",
-      "review": null,
-      "spoilers": false
-    },
-    {
-      "key": "you-can-see-everything",
-      "title": "You Can See Everything",
-      "year": "2026",
-      "rating": 4,
-      "liked": false,
-      "rewatch": false,
-      "watchedDate": "2026-10-24",
-      "loggedAt": "2026-12-01T02:30:45.000Z",
-      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-150-0-225-crop.jpg?v=84f6724d74",
-      "link": "https://letterboxd.com/seanpatrickmay/film/you-can-see-everything/",
-      "filmLink": "https://letterboxd.com/film/you-can-see-everything/",
-      "tmdbId": "1765072",
       "review": null,
       "spoilers": false
     },
