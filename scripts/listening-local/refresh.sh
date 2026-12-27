@@ -1,13 +1,13 @@
 #!/bin/bash
 # Refresh public/listening.json from this Mac, run by launchd (com.seanmay.listening-refresh).
 #
-# The music plays (Jellyfin) and podcasts (Audiobookshelf) live on this Mac's
+# The music plays (listening history) and podcasts (Audiobookshelf) live on this Mac's
 # media server, which is not reachable from GitHub's runners, so the feed is
 # built here and pushed, like the Garmin feed (scripts/garmin-local/).
 #
 # Works in its own clone so it never touches the checkout you're editing in.
 # Installed (copied) by install.sh; re-run that after changing this file.
-# Credentials: ~/.local/share/listening-refresh/env (JELLYFIN_API_KEY, ABS_TOKEN; see update_listening.mjs).
+# Credentials: ~/.local/share/listening-refresh/env (ABS_TOKEN, optional JELLYFIN_API_KEY; see update_listening.mjs).
 set -euo pipefail
 
 ROOT="$HOME/.local/share/listening-refresh"
@@ -20,9 +20,13 @@ trap 'rc=$?; [ "$rc" -eq 0 ] || notify "Failed (exit $rc) - see ~/Library/Logs/l
 
 echo "=== $(date '+%Y-%m-%d %H:%M:%S %Z')"
 
-# A separate job on the same timer. It runs before the credentials below are loaded, and a failure is reported
-# here but does not stop the feed refresh.
-"$ROOT/history-sync.sh" || notify "History sync failed (exit $?) - see ~/Library/Logs/listening-refresh.log"
+# A source that fails does not hold back what the others refreshed, but the run then ends with its exit code
+# instead of 0, so the job shows as failed.
+source_rc=0
+
+# Runs before the credentials below are loaded. The feed reads the history it updates, and refuses one that has
+# not been synced for days.
+"$ROOT/history-sync.sh" || { source_rc=$?; echo "History sync failed (exit $source_rc)." >&2; }
 
 set -a
 # shellcheck disable=SC1091
@@ -34,11 +38,12 @@ cd "$REPO"
 git fetch --quiet origin main
 git reset --quiet --hard origin/main
 
-"$NODE" scripts/update_listening.mjs
+# Exit 3: the file is good to publish, but the podcasts are the last ones. Anything else: publish nothing.
+"$NODE" scripts/update_listening.mjs || { rc=$?; [ "$rc" -eq 3 ] || exit "$rc"; source_rc=$rc; }
 
 if [[ -z "$(git status --porcelain public/listening.json public/listening)" ]]; then
   echo "No changes to commit."
-  exit 0
+  exit "$source_rc"
 fi
 
 git add -A public/listening.json public/listening
@@ -48,7 +53,7 @@ git commit --quiet -m "chore(listening): daily refresh"
 for attempt in 1 2 3; do
   if git push --quiet origin HEAD:main; then
     echo "Pushed $(git rev-parse --short HEAD)."
-    exit 0
+    exit "$source_rc"
   fi
   echo "Push rejected (attempt $attempt/3), rebasing..."
   git pull --quiet --rebase origin main

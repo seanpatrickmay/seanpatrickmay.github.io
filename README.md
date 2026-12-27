@@ -87,7 +87,8 @@ node scripts/update_listening.mjs
 
 The Garmin script expects cached Garmin tokens or valid credentials in the environment. The listening script expects:
 
-- `JELLYFIN_API_KEY` (and `JELLYFIN_URL`, default `http://localhost:8096`; Jellyfin needs the Playback Reporting plugin)
+- the listening history at `~/.hq/listening/history.sqlite` (or `LISTENING_HISTORY`), read-only
+- `JELLYFIN_URL` for artwork (default `http://localhost:8096`); `JELLYFIN_API_KEY` is optional and finds more of it
 - `ABS_TOKEN`, an Audiobookshelf API key (and `ABS_URL`, default `http://localhost:13378`); podcasts are skipped without it
 
 ## Deployment

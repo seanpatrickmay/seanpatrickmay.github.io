@@ -24,7 +24,7 @@ git -C "$REPO" config user.email "sean.may101@gmail.com"
 # launchd's PATH has no node (it comes from mise here): record the real binary.
 NODE_BIN="$(mise which node 2>/dev/null || command -v node)"
 if [ ! -f "$ROOT/env" ]; then
-  echo "Missing $ROOT/env (JELLYFIN_API_KEY=..., ABS_TOKEN=...): create it, then re-run." >&2
+  echo "Missing $ROOT/env (ABS_TOKEN=..., optional JELLYFIN_API_KEY=...): create it, then re-run." >&2
   exit 1
 fi
 grep -v '^NODE=' "$ROOT/env" > "$ROOT/env.tmp"
@@ -34,6 +34,13 @@ chmod 600 "$ROOT/env"
 
 install -m 755 "$HERE/history-sync.sh" "$ROOT/history-sync.sh"
 install -m 755 "$HERE/refresh.sh" "$ROOT/refresh.sh"
+
+# The mini runs this job from a system LaunchDaemon. It calls the scripts just
+# copied, so there is nothing to load; an agent would run everything twice.
+if [ -f "/Library/LaunchDaemons/$LABEL.plist" ]; then
+  echo "Updated the scripts in $ROOT; the LaunchDaemon $LABEL runs them."
+  exit 0
+fi
 
 # The mini has no GUI session for this user, so its agents live in the user
 # domain, and launchd there only takes agents limited to the Background
