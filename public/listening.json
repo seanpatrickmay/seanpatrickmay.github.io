@@ -1,151 +1,151 @@
 {
-  "generated_at": "2026-12-09T13:43:07.059Z",
+  "generated_at": "2026-12-28T16:36:10.140Z",
   "window_days": 28,
-  "plays": 34,
+  "plays": 307,
   "artists": [
-    {
-      "name": "Study Noise",
-      "image": null,
-      "plays": 5
-    },
     {
       "name": "Stromae",
       "image": "/listening/68b1c3717400.jpg",
-      "plays": 3
-    },
-    {
-      "name": "Zedd",
-      "image": "/listening/ad63216f261a.jpg",
-      "plays": 2
+      "plays": 15
     },
     {
       "name": "The Beatles",
       "image": "/listening/1cb96a0da8c1.jpg",
-      "plays": 1
+      "plays": 13
     },
     {
-      "name": "Daft Punk",
-      "image": "/listening/d978204549f9.jpg",
-      "plays": 1
+      "name": "Adele",
+      "image": "/listening/f014fd791528.jpg",
+      "plays": 13
     },
     {
-      "name": "6lack;J. Cole",
-      "image": "/listening/a1df810fc14b.jpg",
-      "plays": 1
+      "name": "Dominic Fike",
+      "image": "/listening/6c357e8beaa5.jpg",
+      "plays": 9
     },
     {
-      "name": "Snoh Aalegra",
-      "image": "/listening/914f20bc6550.jpg",
-      "plays": 1
+      "name": "Billy Joel",
+      "image": "/listening/7abadd601ee6.jpg",
+      "plays": 6
     },
     {
-      "name": "Post Malone; Brian Lee; Louis Bell; Young Thug",
-      "image": "/listening/26d37129d6b3.jpg",
-      "plays": 1
+      "name": "Study Noise",
+      "image": null,
+      "plays": 6
     },
     {
-      "name": "Lauryn Hill",
-      "image": "/listening/b335212f61e2.jpg",
-      "plays": 1
+      "name": "Swedish House Mafia",
+      "image": "/listening/13898b3aa5b5.jpg",
+      "plays": 5
     },
     {
-      "name": "Maurice Ravel",
-      "image": "/listening/55c7725857b9.jpg",
-      "plays": 1
+      "name": "Billie Eilish",
+      "image": "/listening/6f463da3670f.jpg",
+      "plays": 5
+    },
+    {
+      "name": "Clairo",
+      "image": "/listening/d5823c71b942.jpg",
+      "plays": 5
+    },
+    {
+      "name": "Curtis Mayfield",
+      "image": "/listening/07fc3c4b826f.jpg",
+      "plays": 5
     }
   ],
   "tracks": [
     {
-      "name": "Brown Noise",
-      "artist": "Study Noise",
-      "image": null,
-      "plays": 2
-    },
-    {
-      "name": "Pink Noise",
-      "artist": "Study Noise",
-      "image": null,
-      "plays": 2
-    },
-    {
-      "name": "Alors on danse",
-      "artist": "Stromae",
-      "image": "/listening/e2f09f416d65.jpg",
-      "plays": 1
-    },
-    {
-      "name": "Follow You Down (feat. Bright Lights)",
-      "artist": "Zedd",
-      "image": "/listening/4217f73c5b06.jpg",
-      "plays": 1
-    },
-    {
-      "name": "La solassitude",
-      "artist": "Stromae",
-      "image": "/listening/4329c3286ea3.jpg",
-      "plays": 1
-    },
-    {
-      "name": "Here, There & Everywhere",
+      "name": "The End (Instrumental)",
       "artist": "The Beatles",
-      "image": "/listening/f00a137eb538.jpg",
-      "plays": 1
+      "image": "/listening/ae7d7e42c656.jpg",
+      "plays": 3
     },
     {
-      "name": "Clarity (feat. Foxes)",
-      "artist": "Zedd",
-      "image": "/listening/4217f73c5b06.jpg",
-      "plays": 1
+      "name": "She Wants My Money",
+      "artist": "Dominic Fike",
+      "image": "/listening/3f9741af3c96.jpg",
+      "plays": 3
     },
     {
-      "name": "Veridis Quo",
-      "artist": "Daft Punk",
-      "image": "/listening/f65d6610b051.jpg",
-      "plays": 1
+      "name": "Can I Get It",
+      "artist": "Adele",
+      "image": "/listening/1a940c60a72d.jpg",
+      "plays": 3
     },
     {
-      "name": "40 Hz Gamma Pulse",
-      "artist": "Study Noise",
-      "image": null,
-      "plays": 1
+      "name": "Love Maze",
+      "artist": "BTS",
+      "image": "/listening/3845bf800a7c.jpg",
+      "plays": 3
     },
     {
-      "name": "Pretty Little Fears",
-      "artist": "6lack;J. Cole",
-      "image": "/listening/9cec1661ce7c.jpg",
-      "plays": 1
+      "name": "All The Good Girls Go To Hell",
+      "artist": "Billie Eilish",
+      "image": "/listening/298bda8a62fc.jpg",
+      "plays": 3
+    },
+    {
+      "name": "Pas vraiment",
+      "artist": "Stromae",
+      "image": "/listening/2872976f648e.jpg",
+      "plays": 3
+    },
+    {
+      "name": "Formidable",
+      "artist": "Stromae",
+      "image": "/listening/5a4c65fbb863.jpg",
+      "plays": 3
+    },
+    {
+      "name": "Melt My Heart to Stone",
+      "artist": "Adele",
+      "image": "/listening/a58f8392715b.jpg",
+      "plays": 3
+    },
+    {
+      "name": "Move on Up",
+      "artist": "Curtis Mayfield",
+      "image": "/listening/87361c2e0d74.jpg",
+      "plays": 3
+    },
+    {
+      "name": "Life On Mars?",
+      "artist": "David Bowie",
+      "image": "/listening/a77249b5f23a.jpg",
+      "plays": 3
     }
   ],
   "genres": [
     {
-      "name": "classical",
-      "plays": 11,
-      "share": 37
-    },
-    {
-      "name": "noise",
-      "plays": 5,
-      "share": 17
-    },
-    {
-      "name": "r&b",
-      "plays": 4,
-      "share": 13
-    },
-    {
-      "name": "electro house",
-      "plays": 2,
-      "share": 7
-    },
-    {
       "name": "rock",
-      "plays": 2,
-      "share": 7
+      "plays": 53,
+      "share": 16
     },
     {
-      "name": "french pop",
-      "plays": 1,
-      "share": 3
+      "name": "pop",
+      "plays": 46,
+      "share": 14
+    },
+    {
+      "name": "classical",
+      "plays": 26,
+      "share": 8
+    },
+    {
+      "name": "hip-hop",
+      "plays": 20,
+      "share": 6
+    },
+    {
+      "name": "alternative",
+      "plays": 14,
+      "share": 4
+    },
+    {
+      "name": "alternative & indie",
+      "plays": 12,
+      "share": 4
     }
   ],
   "podcasts": [
@@ -153,9 +153,9 @@
       "title": "The Rest Is History",
       "author": "Goalhanger",
       "image": "/listening/1902cfdabac2.jpg",
-      "episode": "723. The Charge of the Light Brigade: Crushing the Russians (Part 3)",
-      "progress": 0,
-      "listened_on": "2026-12-01"
+      "episode": "The Vietnam War: How America Walked Into Disaster (Part 1)",
+      "progress": 0.03,
+      "listened_on": "2026-12-11"
     }
   ]
 }
