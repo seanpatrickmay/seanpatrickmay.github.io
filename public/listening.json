@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28T19:12:00.103Z",
+  "generated_at": "2026-12-29T07:12:14.955Z",
   "window_days": 28,
-  "plays": 307,
+  "plays": 320,
   "artists": [
     {
       "name": "Stromae",
@@ -34,23 +34,23 @@
       "plays": 6
     },
     {
+      "name": "Zedd",
+      "image": "/listening/ad63216f261a.jpg",
+      "plays": 5
+    },
+    {
+      "name": "Bruno Mars",
+      "image": "/listening/9c8f2d21dd1f.jpg",
+      "plays": 5
+    },
+    {
+      "name": "Daft Punk",
+      "image": "/listening/d978204549f9.jpg",
+      "plays": 5
+    },
+    {
       "name": "Swedish House Mafia",
       "image": "/listening/13898b3aa5b5.jpg",
-      "plays": 5
-    },
-    {
-      "name": "Billie Eilish",
-      "image": "/listening/6f463da3670f.jpg",
-      "plays": 5
-    },
-    {
-      "name": "Clairo",
-      "image": "/listening/d5823c71b942.jpg",
-      "plays": 5
-    },
-    {
-      "name": "Curtis Mayfield",
-      "image": "/listening/07fc3c4b826f.jpg",
       "plays": 5
     }
   ],
@@ -120,17 +120,17 @@
     {
       "name": "rock",
       "plays": 53,
-      "share": 16
+      "share": 15
     },
     {
       "name": "pop",
-      "plays": 46,
-      "share": 14
+      "plays": 45,
+      "share": 13
     },
     {
       "name": "classical",
       "plays": 26,
-      "share": 8
+      "share": 7
     },
     {
       "name": "hip-hop",
@@ -138,13 +138,13 @@
       "share": 6
     },
     {
-      "name": "alternative",
-      "plays": 14,
-      "share": 4
+      "name": "electronic",
+      "plays": 16,
+      "share": 5
     },
     {
-      "name": "alternative & indie",
-      "plays": 12,
+      "name": "alternative",
+      "plays": 14,
       "share": 4
     }
   ],
