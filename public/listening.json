@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-29T07:12:14.955Z",
+  "generated_at": "2026-12-29T19:12:31.725Z",
   "window_days": 28,
-  "plays": 320,
+  "plays": 315,
   "artists": [
     {
       "name": "Stromae",
@@ -129,8 +129,8 @@
     },
     {
       "name": "classical",
-      "plays": 26,
-      "share": 7
+      "plays": 22,
+      "share": 6
     },
     {
       "name": "hip-hop",
