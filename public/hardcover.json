@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T20:44:11.907Z",
+  "generated_at": "2026-12-30T23:29:07.023Z",
   "currentlyReading": [
     {
       "title": "The Butcher's Masquerade",
@@ -11,11 +11,11 @@
       "dateRead": null,
       "published": "2022",
       "numPages": 732,
-      "progress": 0.301,
+      "progress": 0.32,
       "imageUrl": "https://assets.hardcover.app/editions/31335056/7475815618844706.jpg",
       "bookId": "637867",
       "link": "https://hardcover.app/books/the-butchers-masquerade",
-      "lastRead": "2026-12-27T06:22:12.573Z"
+      "lastRead": "2026-12-30T07:39:05.832Z"
     },
     {
       "title": "The Feast of the Goat",
@@ -133,7 +133,7 @@
       "title": "Post Office",
       "author": "Charles Bukowski",
       "rating": 4,
-      "avgRating": 3.84,
+      "avgRating": 3.83,
       "dateAdded": "2026-12-02T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-11-13T00:00:00.000Z",
@@ -253,7 +253,7 @@
       "title": "Lonesome Dove",
       "author": "Larry McMurtry",
       "rating": 4,
-      "avgRating": 4.65,
+      "avgRating": 4.64,
       "dateAdded": "2026-04-27T00:00:00.000Z",
       "dateStarted": null,
       "dateRead": "2026-08-25T00:00:00.000Z",
@@ -1497,11 +1497,15 @@
       },
       {
         "day": "2026-12-28",
-        "pages": 0
+        "pages": 5
       },
       {
         "day": "2026-12-29",
-        "pages": 0
+        "pages": 5
+      },
+      {
+        "day": "2026-12-30",
+        "pages": 5
       }
     ]
   }
