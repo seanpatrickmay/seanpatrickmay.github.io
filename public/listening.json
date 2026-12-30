@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-29T19:12:31.725Z",
+  "generated_at": "2026-12-30T07:12:46.471Z",
   "window_days": 28,
-  "plays": 315,
+  "plays": 312,
   "artists": [
     {
       "name": "Stromae",
@@ -119,7 +119,7 @@
   "genres": [
     {
       "name": "rock",
-      "plays": 53,
+      "plays": 52,
       "share": 15
     },
     {
@@ -129,7 +129,7 @@
     },
     {
       "name": "classical",
-      "plays": 22,
+      "plays": 21,
       "share": 6
     },
     {
