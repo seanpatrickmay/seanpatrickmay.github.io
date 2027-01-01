@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T20:35:06.548Z",
+  "generated_at": "2027-01-01T20:54:06.260Z",
   "profileUrl": "https://letterboxd.com/seanpatrickmay/",
   "recentlyWatched": [
     {
@@ -130,11 +130,6 @@
     "avgRating": 3.7,
     "months": [
       {
-        "month": "2026-01",
-        "label": "Jan",
-        "films": 2
-      },
-      {
         "month": "2026-02",
         "label": "Feb",
         "films": 0
@@ -188,6 +183,11 @@
         "month": "2026-12",
         "label": "Dec",
         "films": 1
+      },
+      {
+        "month": "2027-01",
+        "label": "Jan",
+        "films": 0
       }
     ]
   },
