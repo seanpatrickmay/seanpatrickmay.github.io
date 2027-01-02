@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T19:13:57.808Z",
+  "generated_at": "2027-01-02T07:14:10.078Z",
   "window_days": 28,
-  "plays": 310,
+  "plays": 316,
   "artists": [
     {
       "name": "Stromae",
@@ -24,6 +24,21 @@
       "plays": 9
     },
     {
+      "name": "Daft Punk",
+      "image": "/listening/d978204549f9.jpg",
+      "plays": 7
+    },
+    {
+      "name": "Bruno Mars",
+      "image": "/listening/9c8f2d21dd1f.jpg",
+      "plays": 7
+    },
+    {
+      "name": "Zedd",
+      "image": "/listening/ad63216f261a.jpg",
+      "plays": 6
+    },
+    {
       "name": "Billy Joel",
       "image": "/listening/7abadd601ee6.jpg",
       "plays": 6
@@ -34,27 +49,24 @@
       "plays": 6
     },
     {
-      "name": "Zedd",
-      "image": "/listening/ad63216f261a.jpg",
-      "plays": 5
-    },
-    {
-      "name": "Bruno Mars",
-      "image": "/listening/9c8f2d21dd1f.jpg",
-      "plays": 5
-    },
-    {
-      "name": "Daft Punk",
-      "image": "/listening/d978204549f9.jpg",
-      "plays": 5
-    },
-    {
       "name": "Swedish House Mafia",
       "image": "/listening/13898b3aa5b5.jpg",
       "plays": 5
     }
   ],
   "tracks": [
+    {
+      "name": "Veridis Quo",
+      "artist": "Daft Punk",
+      "image": "/listening/19471123fe34.jpg",
+      "plays": 3
+    },
+    {
+      "name": "Locked Out Of Heaven",
+      "artist": "Bruno Mars",
+      "image": "/listening/c8a47b6d1476.jpg",
+      "plays": 3
+    },
     {
       "name": "The End (Instrumental)",
       "artist": "The Beatles",
@@ -102,18 +114,6 @@
       "artist": "Adele",
       "image": "/listening/a58f8392715b.jpg",
       "plays": 3
-    },
-    {
-      "name": "Move on Up",
-      "artist": "Curtis Mayfield",
-      "image": "/listening/87361c2e0d74.jpg",
-      "plays": 3
-    },
-    {
-      "name": "Life On Mars?",
-      "artist": "David Bowie",
-      "image": "/listening/a77249b5f23a.jpg",
-      "plays": 3
     }
   ],
   "genres": [
@@ -124,7 +124,7 @@
     },
     {
       "name": "pop",
-      "plays": 45,
+      "plays": 46,
       "share": 13
     },
     {
@@ -135,11 +135,11 @@
     {
       "name": "hip-hop",
       "plays": 19,
-      "share": 6
+      "share": 5
     },
     {
       "name": "electronic",
-      "plays": 16,
+      "plays": 18,
       "share": 5
     },
     {
@@ -155,7 +155,31 @@
       "image": "/listening/1902cfdabac2.jpg",
       "episode": "The Vietnam War: How America Walked Into Disaster (Part 1)",
       "progress": 0.03,
-      "listened_on": "2026-12-11"
+      "listened_on": "2027-01-02"
+    },
+    {
+      "title": "Explaining History",
+      "author": "Nick Shepley",
+      "image": "/listening/862ebff49c03.jpg",
+      "episode": null,
+      "progress": null,
+      "listened_on": null
+    },
+    {
+      "title": "History Unwritten",
+      "author": "Cody Michaels",
+      "image": "/listening/647cd4cc983d.jpg",
+      "episode": null,
+      "progress": null,
+      "listened_on": null
+    },
+    {
+      "title": "In Our Time",
+      "author": "BBC Radio 4",
+      "image": "/listening/65e67ef6315e.jpg",
+      "episode": null,
+      "progress": null,
+      "listened_on": null
     }
   ]
 }
